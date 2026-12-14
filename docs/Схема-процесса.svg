@@ -41,9 +41,9 @@
 
   <!-- 1. Шортлист -->
   <rect x="230" y="350" width="480" height="96" fill="#ebf8ff" stroke="#2b6cb0" class="box"/>
-  <text x="250" y="382" class="t">1 · ШОРТЛИСТ КОНКУРЕНТОВ (15+ студий)</text>
-  <text x="250" y="408" class="s">Москва · Санкт-Петербург · Минск · Брест</text>
-  <text x="250" y="430" class="s">Таблица со ссылками → knowledge/konkurenty/_КАНДИДАТЫ.md</text>
+  <text x="250" y="382" class="t">1 · ШОРТЛИСТ КОНКУРЕНТОВ (15+ страниц услуг)</text>
+  <text x="250" y="408" class="s">Москва · Санкт-Петербург · Минск · Брест · только страницы, которые ранжируются</text>
+  <text x="250" y="430" class="s">→ knowledge/konkurenty/_КАНДИДАТЫ.md (выдача → knowledge/serp/)</text>
 
   <path d="M470,446 L470,486" class="arrow"/>
 
@@ -124,6 +124,8 @@
   <text x="778" y="636" class="s">не хватает —</text>
   <text x="778" y="656" class="s">подтягивает</text>
   <text x="778" y="676" class="s">и сохраняет</text>
+  <text x="778" y="712" class="s">serp/ — кто в топе</text>
+  <text x="778" y="732" class="s">по запросам темы</text>
 
   <rect x="970" y="350" width="170" height="440" fill="#faf5ff" stroke="#6b46c1" class="box"/>
   <text x="988" y="382" class="t" fill="#6b46c1">📝 logs/</text>
