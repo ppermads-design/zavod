@@ -68,3 +68,12 @@
 - **Файлы:** путь — что изменилось.
 - **Статус / дальше:** что ждём от владельца или какой следующий шаг.
 ```
+
+### 12:28 — правка шортлиста: не главные, а конкретные страницы, которые ранжируются
+
+- **Событие:** владелец: «мне не нравится, что в списке студий-конкурентов указаны главные страницы сайта. Меня интересуют конкретные страницы, которые ранжируются в поиске по интересующим меня запросам».
+- **Действие:** 9 веб-поисков: 4 запроса владельца («перманентный макияж волосков», «волосковый перманентный макияж», «перманентный макияж бровей волосковая техника», «волосковый перманент») + гео-запросы «волосковая техника бровей Москва / Санкт-Петербург / Минск / Брест цена» + добор по вариациям и проверка URL.
+- **Проверка страниц живьём (fetch_page):** открылись — yudinastudio.ru (Мск), enibrow.ru, facultetkrasoti.ru (услуга), mymanikuroff.ru, eyes-n-lips.ru, allsymmetry.ru/brovi; СПб — permanent-makeup.ru (страница техники), dobryakovastudio.ru/tatuazh-brovey/voloskovy, brovi.spb.ru/service/brovi/voloskovaya-tekhnika/, e-rusina.ru/imitaciya-naturalnyh-voloskov/, face-art.ru; Минск — permanent-barishni.by/uslugi/voloskovaya, safina.by/services/brows/makeup/permanent, beauty-permanent.by/voloskovaya-tekhnika-brovei, permanent.by/service/permanentnyj-makiyazh-brovej/; Брест — freestyle-brest.by/permanent/, mnous.by/servise.php, brovee.by/цены/. Не открылись роботу (HTTP 500): tv-browbar.by/permanent-brovej/, sm-estetica.ru (без www и с www), magiclashes.ru/pmvt (только поиск), permanent.spb.ru, infiniti-salon.by, romazanova.studio — по ним данные из сниппетов выдачи.
+- **Результат:** `knowledge/serp/voloskovaya-tehnika.md` — выдача по каждому запросу с типами страниц (услуга / статья / главная / агрегатор). `knowledge/konkurenty/_КАНДИДАТЫ.md` переписан (v2): 23 конкретные страницы-услуги с URL, запросом, по которому страница выпала, и ценой; главные страницы, статьи, прайсы и агрегаторы вынесены отдельно как «не берём».
+- **Файлы:** `knowledge/serp/voloskovaya-tehnika.md` (новый), `knowledge/konkurenty/_КАНДИДАТЫ.md` (переписан), `docs/Схема-процесса.html` (обновлено число страниц в статусе заявки), этот журнал.
+- **Статус / дальше:** ⏸ ждём галочек владельца (10 из 23). Анализ не начинается до галочек.
