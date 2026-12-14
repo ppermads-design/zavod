@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Выбор конкурентов для разбора — волосковая техника</title>
+<style>
+  body{margin:0;background:#f7fafc;font-family:Arial,Helvetica,sans-serif;color:#1a202c;line-height:1.4}
+  .wrap{max-width:1100px;margin:0 auto;padding:22px 16px 120px}
+  h1{font-size:24px;margin:0 0 4px}
+  .sub{color:#4a5568;margin:0 0 14px}
+  h2{font-size:18px;margin:26px 0 10px;padding-bottom:4px;border-bottom:2px solid #cbd5e0}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+  .card{position:relative;display:block;background:#fff;border:2px solid #cbd5e0;border-radius:12px;padding:12px 14px;cursor:pointer;transition:.12s}
+  .card:hover{border-color:#2b6cb0}
+  .card input{position:absolute;opacity:0}
+  .card.sel{background:#ebf8ff;border-color:#2b6cb0;box-shadow:0 0 0 2px #bee3f8 inset}
+  .top{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:15px}
+  .num{display:inline-block;min-width:26px;text-align:center;background:#2d3748;color:#fff;border-radius:6px;font-weight:bold;padding:2px 5px;font-size:13px}
+  .card.sel .num{background:#2b6cb0}
+  .ok{background:#c6f6d5;color:#22543d;border-radius:6px;padding:1px 6px;font-size:11px}
+  .arch{background:#fefcbf;color:#744210;border-radius:6px;padding:1px 6px;font-size:11px}
+  .price{font-weight:bold;color:#2f855a;margin:6px 0 4px;font-size:14px}
+  .why{font-size:13px;color:#2d3748}
+  .q{font-size:12px;color:#718096;margin-top:4px}
+  .card a{display:block;font-size:11px;color:#2b6cb0;word-break:break-all;margin-top:6px}
+  .bar{position:fixed;left:0;right:0;bottom:0;background:#1a202c;color:#fff;padding:10px 16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;z-index:10}
+  .bar b{font-size:16px}
+  .bar button{background:#2b6cb0;color:#fff;border:0;border-radius:8px;padding:9px 14px;font-size:14px;cursor:pointer}
+  .bar button:hover{background:#2c5282}
+  .bar button.ghost{background:#4a5568}
+  .bar .hint{font-size:12px;color:#a0aec0;flex:1 1 200px}
+  textarea{width:100%;box-sizing:border-box;height:86px;margin-top:8px;border-radius:8px;border:1px solid #cbd5e0;padding:8px;font-size:13px;display:none}
+  .copybox{background:#fff;border:2px solid #2b6cb0;border-radius:12px;padding:10px 14px;margin:16px 0;display:none}
+  .legend{font-size:12px;color:#4a5568;margin-bottom:6px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Выбор конкурентов для разбора</h1>
+  <p class="sub">Волосковая техника бровей · 14.12.2026 · <b>кликните 10 карточек</b> (можно больше; можно 1–2 из «Главных»)</p>
+  <p class="legend">Кликните по карточке — она выделится. Потом нажмите «Скопировать выбор» и пришлите текст в чат.</p>
+  <h2>Москва</h2><div class="grid">
+<div class="card" data-num="1">
+  <input type="checkbox" value="1">
+  <div class="top"><span class="num">1</span><b>Студия Екатерины Юдиной</b><span class="ok">открылась</span></div>
+  <div class="price">от 5 000 ₽ (аппаратная «Волоски» — от 6 500 ₽)</div>
+  <div class="why">Страница под техники: карточки «волосковая + тень», цены по мастерам, запись</div>
+  <div class="q">запрос: волосковая техника бровей Москва цена · волосковый татуаж бровей Москва цена</div>
+  <a href="https://yudinastudio.ru/uslugi/tatuazh-brovej-voloskovaya-tehnika/" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">https://yudinastudio.ru/uslugi/tatuazh-brovej-voloskovaya-tehnika/</a>
+</div>
+<div class="card" data-num="2">
+  <input type="checkbox" value="2">
+  <div class="top"><span class="num">2</span><b>Факультет Красоты</b><span class="ok">открылась</span></div>
+  <div class="price">12 000 – 25 000 ₽, коррекция 5 000 – 15 000 ₽</div>
+  <div class="why">Большая структура: кому подходит, европейская/восточная, таблица цен, гарантия с условиями</div>
+  <div class="q">запрос: волосковая техника бровей Москва цена</div>
+  <a href="https://facultetkrasoti.ru/voloskovyj-permanentnyj-makiyazh-brovey" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">https://facultetkrasoti.ru/voloskovyj-permanentnyj-makiyazh-brovey</a>
+</div>
+<div class="card" data-num="3">
+  <input type="checkbox" value="3">
+  <div class="top"><span class="num">3</span><b>Маникюрофф</b><span class="ok">открылась</span></div>
+  <div class="price">первичная 8 500 ₽, коррекция 6 500 ₽</div>
+  <div class="why">Простая страница сети салонов: цена в первом блоке, этапы, уход</div>
+  <div class="q">запрос: волосковая техника бровей Москва цена</div>
+  <a href="https://mymanikuroff.ru/services/permanentnyj-makiyazh/brovey/voloskovaya-tekhnika/" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">https://mymanikuroff.ru/services/permanentnyj-makiyazh/brovey/voloskovaya-tekhnika/</a>
+</div>
+<div class="card" data-num="4">
+  <input type="checkbox" value="4">
+  <div class="top"><span class="num">4</span><b>СМ-Косметология</b><span class="arch">через веб-архив</span></div>
+  <div class="price">перманент бровей от 18 000 ₽ (консультация 2 500 ₽, эскиз 700 ₽)</div>
+  <div class="why">Клиника: медицинский тон, противопоказания, прайс таблицей</div>
+  <div class="q">запрос: волосковый татуаж бровей Москва цена страница услуги</div>
+  <a href="https://sm-estetica.ru/services/beauty/permanent_makeup/tatuazh-brovey/voloskovy/" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">https://sm-estetica.ru/services/beauty/permanent_makeup/tatuazh-brovey/voloskovy/</a>
+</div>
+<div class="card" data-num="5">
+  <input type="checkbox" value="5">
+  <div class="top"><span class="num">5</span><b>Eyes-N-Lips</b><span class="ok">открылась</span></div>
+  <div class="price">8 000 / 10 000 / 12 000 ₽ по уровню мастера</div>
+  <div class="why">Цены по мастерам, 108 страниц галереи работ, FAQ-текст</div>
+  <div class="q">запрос: волосковый татуаж бровей Москва цена страница услуги</div>
+  <a href="http://eyes-n-lips.ru/service/voloskovyj-tatuazh-brovej.php" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">http://eyes-n-lips.ru/service/voloskovyj-tatuazh-brovej.php</a>
+</div>
+<div class="card" data-num="6">
+  <input type="checkbox" value="6">
+  <div class="top"><span class="num">6</span><b>SYMMETRY</b><span class="ok">открылась</span></div>
+  <div class="price">волосковая от 12 000 ₽</div>
+  <div class="why">Страница зоны «Брови»: сравнение техник, тренды 2026, противопоказания, уход</div>
+  <div class="q">запрос: волосковый татуаж бровей Москва цена страница услуги</div>
+  <a href="https://allsymmetry.ru/brovi" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">https://allsymmetry.ru/brovi</a>
+</div>
+<div class="card" data-num="7">
+  <input type="checkbox" value="7">
+  <div class="top"><span class="num">7</span><b>EniBrow</b><span class="ok">открылась</span></div>
+  <div class="price">18 000 – 21 000 ₽ (ТОП-мастер)</div>
+  <div class="why">Эталон по структуре: плюсы/минусы, таблица цен по мастерам, галерея, акции, FAQ, якорное меню</div>
+  <div class="q">запрос: перманентный макияж волосков · перманентный макияж бровей волосковая техника</div>
+  <a href="https://enibrow.ru/tatuazh-brovei/voloskovyj-tatuazh-brovej/" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">https://enibrow.ru/tatuazh-brovei/voloskovyj-tatuazh-brovej/</a>
+</div>
+<div class="card" data-num="8">
+  <input type="checkbox" value="8">
+  <div class="top"><span class="num">8</span><b>MagicLashes</b><span class="arch">через веб-архив</span></div>
+  <div class="price">21 900 ₽ (премиум), коррекция 15 700 ₽, обновление 18 400 ₽, фрагментарно 11 000 ₽</div>
+  <div class="why">Страница именно под волосковую технику, цены + длительность рядом</div>
+  <div class="q">запрос: волосковый перманентный макияж бровей</div>
+  <a href="https://magiclashes.ru/pmvt" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">https://magiclashes.ru/pmvt</a>
+</div>
+</div>
+<h2>Санкт-Петербург</h2><div class="grid">
+<div class="card" data-num="9">
+  <input type="checkbox" value="9">
+  <div class="top"><span class="num">9</span><b>Студия Ольги Добряковой</b><span class="ok">открылась</span></div>
+  <div class="price">11 000 ₽ (коррекция 5 500 ₽)</div>
+  <div class="why">Вкладки «Описание / Противопоказания / Плюсы и минусы / Подготовка / Уход», цена по мастеру</div>
+  <div class="q">запрос: волосковая техника бровей Санкт-Петербург цена · волосковый перманент</div>
+  <a href="https://dobryakovastudio.ru/tatuazh-brovey/voloskovy" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">https://dobryakovastudio.ru/tatuazh-brovey/voloskovy</a>
+</div>
+<div class="card" data-num="10">
+  <input type="checkbox" value="10">
+  <div class="top"><span class="num">10</span><b>Kramer PMU Studio</b><span class="ok">открылась</span></div>
+  <div class="price">20 990 ₽ (топ-мастер; в тексте — «от 15 990 ₽»)</div>
+  <div class="why">Премиум-страница: преимущества, этапы, уход, разбор «волосковая vs пудра»</div>
+  <div class="q">запрос: волосковая техника бровей Санкт-Петербург цена</div>
+  <a href="https://permanent-makeup.ru/tatuaj-brovey/voloskovaya-tekhnika/" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">https://permanent-makeup.ru/tatuaj-brovey/voloskovaya-tekhnika/</a>
+</div>
+<div class="card" data-num="11">
+  <input type="checkbox" value="11">
+  <div class="top"><span class="num">11</span><b>БРОВИ Permanent Make Up</b><span class="ok">открылась</span></div>
+  <div class="price">от 7 990 ₽</div>
+  <div class="why">Массовый сегмент, цена в таблице, много вопросов-ответов, про ручную и аппаратную технику</div>
+  <div class="q">запрос: перманентный макияж волосков</div>
+  <a href="https://brovi.spb.ru/service/brovi/voloskovaya-tekhnika/" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">https://brovi.spb.ru/service/brovi/voloskovaya-tekhnika/</a>
+</div>
+<div class="card" data-num="12">
+  <input type="checkbox" value="12">
+  <div class="top"><span class="num">12</span><b>Студия Екатерины Русиной</b><span class="ok">открылась</span></div>
+  <div class="price">11 000 – 16 000 ₽ (по мастеру), коррекция 3 500 – 4 000 ₽</div>
+  <div class="why">Сильный текст про «натуральные волоски», отзывы с ссылками на источник</div>
+  <div class="q">запрос: волосковая техника брови перманент цена студия</div>
+  <a href="https://e-rusina.ru/imitaciya-naturalnyh-voloskov/" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">https://e-rusina.ru/imitaciya-naturalnyh-voloskov/</a>
+</div>
+<div class="card" data-num="13">
+  <input type="checkbox" value="13">
+  <div class="top"><span class="num">13</span><b>Face Art (Валида Мамедова)</b><span class="arch">через веб-архив</span></div>
+  <div class="price">18 000 ₽</div>
+  <div class="why">Мастер топ-уровня, страница в общей сетке услуг бровей</div>
+  <div class="q">запрос: волосковая техника бровей Санкт-Петербург цена</div>
+  <a href="https://face-art.ru/tatuazh_brovej/voloskovyj_tatuazh/" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">https://face-art.ru/tatuazh_brovej/voloskovyj_tatuazh/</a>
+</div>
+<div class="card" data-num="14">
+  <input type="checkbox" value="14">
+  <div class="top"><span class="num">14</span><b>EMC (Екатерина Петрякова)</b><span class="arch">через веб-архив</span></div>
+  <div class="price">от 19 800 ₽ (ручная техника, микроблейдинг)</div>
+  <div class="why">Ручная техника как отдельный продукт, прайс на коррекции</div>
+  <div class="q">запрос: волосковый татуаж бровей СПб цена студия услуга</div>
+  <a href="https://permanent.spb.ru/uslugi-po-permanentnomu-makiyazhu/mikrobleyding-brovey.html" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">https://permanent.spb.ru/uslugi-po-permanentnomu-makiyazhu/mikrobleyding-brovey.html</a>
+</div>
+<div class="card" data-num="15">
+  <input type="checkbox" value="15">
+  <div class="top"><span class="num">15</span><b>Студия Екатерины Юдиной (СПб)</b><span class="ok">открылась</span></div>
+  <div class="price">от 5 000 ₽ (комбинированная 5 500 ₽, аппаратная 6 500 ₽, мануальная 12 500 ₽)</div>
+  <div class="why">Та же сеть в СПб — видно, как один шаблон работает в двух городах</div>
+  <div class="q">запрос: волосковая техника бровей Санкт-Петербург цена</div>
+  <a href="https://yudinastudio.ru/sankt-peterburg/s-uslugi/s-tatuazh-brovej-voloskovaya-tehnika/" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">https://yudinastudio.ru/sankt-peterburg/s-uslugi/s-tatuazh-brovej-voloskovaya-tehnika/</a>
+</div>
+</div>
+<h2>Минск</h2><div class="grid">
+<div class="card" data-num="16">
+  <input type="checkbox" value="16">
+  <div class="top"><span class="num">16</span><b>PERMANENTKIZINO (Алина Кизино)</b><span class="ok">открылась</span></div>
+  <div class="price">320 BYN, коррекция 160 BYN, 3-я коррекция 0 BYN, рефреш 270 BYN, удаление от 100 BYN</div>
+  <div class="why">**Новый конкурент, добавлен 14.12:** отдельная страница под аппаратную волосковую: H1 с ценой, 7 кейсов «до/после», честные минусы (жирная кожа, 7–14 день «прятания»), кому подходит, фиксированный прайс; 5.0 на Я.Картах и Google</div>
+  <div class="q">запрос: волосковая техника бровей (первая позиция рекламы Google по «…Минск цена», 14.12)</div>
+  <a href="https://permanentkizino.by/voloskovaya_tehnika" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">https://permanentkizino.by/voloskovaya_tehnika</a>
+</div>
+<div class="card" data-num="17">
+  <input type="checkbox" value="17">
+  <div class="top"><span class="num">17</span><b>Студия «Барышни»</b><span class="ok">открылась</span></div>
+  <div class="price">от 350 BYN, коррекция 130 BYN</div>
+  <div class="why">**Самый прямой конкурент по теме:** отдельная страница под волосковую, таблица «волосковая vs пудровое», FAQ, уход, противопоказания, мастера</div>
+  <div class="q">запрос: волосковая техника бровей Минск цена · перманентный макияж волосков</div>
+  <a href="https://permanent-barishni.by/uslugi/voloskovaya" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">https://permanent-barishni.by/uslugi/voloskovaya</a>
+</div>
+<div class="card" data-num="18">
+  <input type="checkbox" value="18">
+  <div class="top"><span class="num">18</span><b>GUD LAB (Инна Гудкова)</b><span class="ok">открылась</span></div>
+  <div class="price">350 BYN (топ-мастер), коррекция 150 BYN через 1–3 мес.</div>
+  <div class="why">**Новый конкурент, добавлен 14.12:** страница «Волосковый перманентный макияж „Гиперреализм“», этапы, заживление ~5 дней, мастера, видео, портфолио</div>
+  <div class="q">запрос: волосковая техника бровей Минск</div>
+  <a href="https://permanent-gudlab.by/permanentnyj-makiyazh/tatuazh-brovej-v-voloskovoj-tehnike/" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">https://permanent-gudlab.by/permanentnyj-makiyazh/tatuazh-brovej-v-voloskovoj-tehnike/</a>
+</div>
+<div class="card" data-num="19">
+  <input type="checkbox" value="19">
+  <div class="top"><span class="num">19</span><b>Kuks.Beauty (Ксения Сотникова)</b><span class="ok">открылась</span></div>
+  <div class="price">300 BYN, коррекция 70 BYN</div>
+  <div class="why">Личный бренд мастера, FAQ с подробными противопоказаниями</div>
+  <div class="q">запрос: волосковый перманентный макияж Минск</div>
+  <a href="https://beauty-permanent.by/voloskovaya-tekhnika-brovei" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">https://beauty-permanent.by/voloskovaya-tekhnika-brovei</a>
+</div>
+<div class="card" data-num="20">
+  <input type="checkbox" value="20">
+  <div class="top"><span class="num">20</span><b>Safina</b><span class="ok">открылась</span></div>
+  <div class="price">210 BYN (только аппарат)</div>
+  <div class="why">Страница зоны с таблицей цен, объясняет разницу татуаж/перманент</div>
+  <div class="q">запрос: волосковая техника бровей Минск цена</div>
+  <a href="https://safina.by/services/brows/makeup/permanent" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">https://safina.by/services/brows/makeup/permanent</a>
+</div>
+<div class="card" data-num="21">
+  <input type="checkbox" value="21">
+  <div class="top"><span class="num">21</span><b>PERMANENT.BY</b><span class="ok">открылась</span></div>
+  <div class="price">цена на странице не указана — по запросу</div>
+  <div class="why">Сравнение трёх техник, подготовка, уход, противопоказания списком</div>
+  <div class="q">запрос: волосковый перманентный макияж Минск</div>
+  <a href="https://permanent.by/service/permanentnyj-makiyazh-brovej/" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">https://permanent.by/service/permanentnyj-makiyazh-brovej/</a>
+</div>
+<div class="card" data-num="22">
+  <input type="checkbox" value="22">
+  <div class="top"><span class="num">22</span><b>Infiniti</b><span class="arch">через веб-архив</span></div>
+  <div class="price">139 BYN (со скидкой 112 ₽), первая коррекция 0</div>
+  <div class="why">Салон красоты: низкий ценник, скидки, бесплатная коррекция</div>
+  <div class="q">запрос: волосковый перманентный макияж Минск</div>
+  <a href="https://www.infiniti-salon.by/permanentnyj-makiyazh/tatuazh-brovej" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">https://www.infiniti-salon.by/permanentnyj-makiyazh/tatuazh-brovej</a>
+</div>
+</div>
+<h2>Брест</h2><div class="grid">
+<div class="card" data-num="23">
+  <input type="checkbox" value="23">
+  <div class="top"><span class="num">23</span><b>TV Brow Bar (Татьяна Высоцкая)</b><span class="arch">через веб-архив</span></div>
+  <div class="price">перманент бровей 150 BYN, коррекция 70 BYN, рефреш 150 BYN</div>
+  <div class="why">Земляк-конкурент с отдельной страницей «Перманент бровей» и FAQ</div>
+  <div class="q">запрос: волосковый перманент брови Брест</div>
+  <a href="https://tv-browbar.by/permanent-brovej/" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">https://tv-browbar.by/permanent-brovej/</a>
+</div>
+<div class="card" data-num="24">
+  <input type="checkbox" value="24">
+  <div class="top"><span class="num">24</span><b>FreeStyle</b><span class="ok">открылась</span></div>
+  <div class="price">280 BYN (топ-мастер), волосковый метод — отдельной карточкой</div>
+  <div class="why">Страница услуг салона: 6 шагов процедуры, работы, отзывы, сертификат</div>
+  <div class="q">запрос: волосковая техника бровей Брест перманент цена</div>
+  <a href="https://freestyle-brest.by/permanent/" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">https://freestyle-brest.by/permanent/</a>
+</div>
+<div class="card" data-num="25">
+  <input type="checkbox" value="25">
+  <div class="top"><span class="num">25</span><b>МНОУС</b><span class="ok">открылась</span></div>
+  <div class="price">микроблейдинг 200 BYN (пудра и смешанная — тоже 200 BYN)</div>
+  <div class="why">Страница услуг с описанием каждой техники, прайс, противопоказания</div>
+  <div class="q">запрос: микроблейдинг бровей Брест студия цена</div>
+  <a href="https://mnous.by/servise.php" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">https://mnous.by/servise.php</a>
+</div>
+</div>
+<h2>Главная (лендинг)</h2><div class="grid">
+<div class="card" data-num="Л1">
+  <input type="checkbox" value="Л1">
+  <div class="top"><span class="num">Л1</span><b>Мария Грибкова</b><span class="ok">открылась</span></div>
+  <div class="price">главная-лендинг: «натуральный перманентный макияж без эффекта татуажа», галерея «Брови „Волоски“», скидка 30% на первый визит</div>
+  <div class="why">Пример подачи оффера и галереи техники на первом экране</div>
+  <div class="q">запрос: волосковый перманентный макияж Москва</div>
+  <a href="https://mariagribkova.ru/" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">https://mariagribkova.ru/</a>
+</div>
+<div class="card" data-num="Л2">
+  <input type="checkbox" value="Л2">
+  <div class="top"><span class="num">Л2</span><b>Оксана Беляева (Delicate Art)</b><span class="ok">открылась</span></div>
+  <div class="price">главная-лендинг: аппаратные волоски 20 000 ₽, смешанная 20 000 ₽, пудра 14 000–15 000 ₽, FAQ (волоски не расплываются, про серый/оранжевый цвет)</div>
+  <div class="why">Цены и FAQ прямо на главной; хороший тон «деликатного ПМ»</div>
+  <div class="q">запрос: волосковый перманентный макияж Москва</div>
+  <a href="https://delicateart.ru/" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">https://delicateart.ru/</a>
+</div>
+<div class="card" data-num="Л3">
+  <input type="checkbox" value="Л3">
+  <div class="top"><span class="num">Л3</span><b>PMU Moscow</b><span class="arch">через веб-архив</span></div>
+  <div class="price">главная студии ПМ</div>
+  <div class="why">Смотреть, если откроется в браузере</div>
+  <div class="q">запрос: волосковый перманентный макияж Москва</div>
+  <a href="https://pmu.moscow/" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">https://pmu.moscow/</a>
+</div>
+<div class="card" data-num="Л4">
+  <input type="checkbox" value="Л4">
+  <div class="top"><span class="num">Л4</span><b>Татьяна Нифонтова</b><span class="ok">открылась</span></div>
+  <div class="price">главная-лендинг: «волосковые техники» в оффере, скидка 1 000 ₽, консультация онлайн</div>
+  <div class="why">Пример лендинга мастера под запрос</div>
+  <div class="q">запрос: волосковый татуаж бровей СПб</div>
+  <a href="https://brovkispb.ru/" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">https://brovkispb.ru/</a>
+</div>
+<div class="card" data-num="Л5">
+  <input type="checkbox" value="Л5">
+  <div class="top"><span class="num">Л5</span><b>Kramer PMU Studio</b><span class="ok">открылась</span></div>
+  <div class="price">главная студии: прайс-таблица, волосковая техника 20 990 ₽ (топ-мастер)</div>
+  <div class="why">Видно, что у них есть и отдельная страница техники — сравнить, как устроены обе</div>
+  <div class="q">запрос: волосковая техника бровей Санкт-Петербург</div>
+  <a href="https://permanent-makeup.ru/" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">https://permanent-makeup.ru/</a>
+</div>
+<div class="card" data-num="Л6">
+  <input type="checkbox" value="Л6">
+  <div class="top"><span class="num">Л6</span><b>Алла Ромазанова</b><span class="arch">через веб-архив</span></div>
+  <div class="price">главная студии (Минск, Захарова 29А): волосковая 825 руб. / 1 305 руб. VIP</div>
+  <div class="why">Прайс на главной; отдельной страницы под волосковую нет</div>
+  <div class="q">запрос: волосковый перманентный макияж Минск</div>
+  <a href="https://romazanova.studio/" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">https://romazanova.studio/</a>
+</div>
+<div class="card" data-num="Л7">
+  <input type="checkbox" value="Л7">
+  <div class="top"><span class="num">Л7</span><b>Graffit / Pro Permanent</b><span class="ok">открылась</span></div>
+  <div class="price">главная-лендинг (Брест): от 160 BYN, тест на скидку, мастера; у мастера Ирины — «гиперреалистичные брови в волосковой технике»</div>
+  <div class="why">Земляк-конкурент: как продаёт ПМ в Бресте; отдельной страницы под волосковую у них нет</div>
+  <div class="q">запрос: перманентный макияж в Бресте</div>
+  <a href="https://permanentbrest.by/" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">https://permanentbrest.by/</a>
+</div>
+</div>
+  <div class="copybox" id="copybox">
+    <div style="font-size:13px;margin-bottom:4px;">Ваш выбор — скопируйте и пришлите в чат:</div>
+    <textarea id="out" readonly></textarea>
+  </div>
+</div>
+<div class="bar">
+  <b>Выбрано: <span id="cnt">0</span></b>
+  <span class="hint">Цель — 10 страниц</span>
+  <button id="copy">Скопировать выбор</button>
+  <button class="ghost" id="reset">Сбросить</button>
+</div>
+<script>
+(function(){
+  var cards=[].slice.call(document.querySelectorAll('.card'));
+  var out=document.getElementById('out'), box=document.getElementById('copybox');
+  function build(){
+    var nums=cards.filter(function(c){return c.querySelector('input').checked}).map(function(c){return c.dataset.num});
+    var services=nums.filter(function(n){return /^\d+$/.test(n)});
+    var mains=nums.filter(function(n){return !/^\d+$/.test(n)});
+    var t='Выбор конкурентов (волосковая техника), 14.12.2026. Страниц услуг: '+services.length+' -> '+services.join(', ');
+    if(mains.length) t+=' | главные-лендинги: '+mains.join(', ');
+    return {t:t, n:nums.length};
+  }
+  function upd(){
+    var r=build();
+    document.getElementById('cnt').textContent=r.n;
+    out.value=r.t; box.style.display=r.n? 'block':'none';
+  }
+  cards.forEach(function(c){
+    var inp=c.querySelector('input');
+    c.addEventListener('click',function(e){
+      if(e.target.tagName==='A') return;
+      inp.checked=!inp.checked; c.classList.toggle('sel',inp.checked); upd();
+    });
+    inp.addEventListener('change',function(){c.classList.toggle('sel',inp.checked); upd();});
+  });
+  document.getElementById('copy').addEventListener('click',function(){
+    out.style.display='block'; out.select();
+    try{document.execCommand('copy');}catch(e){}
+    if(navigator.clipboard) navigator.clipboard.writeText(out.value).catch(function(){});
+    this.textContent='Скопировано ✓'; var b=this; setTimeout(function(){b.textContent='Скопировать выбор'},1500);
+  });
+  document.getElementById('reset').addEventListener('click',function(){
+    cards.forEach(function(c){c.querySelector('input').checked=false; c.classList.remove('sel');}); upd();
+  });
+  upd();
+})();
+</script>
+</body>
+</html>
