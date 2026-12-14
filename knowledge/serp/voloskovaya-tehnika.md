@@ -103,6 +103,7 @@
 | https://romazanova.studio/ | Перманентный макияж в Минске, татуаж цена (Алла Ромазанова) | главная |
 | https://www.relax.by/list/tattoo-tatuazh-voloskovoj-tehnikoj/minsk/ | Волосковый татуаж бровей в Минске - цены, отзывы | агрегатор |
 | https://www.relax.by/list/tattoo-tatuazh-brovej/minsk/ | Перманентный макияж бровей в Минске - цены, фото, адреса | агрегатор |
+| https://permanent-gudlab.by/permanentnyj-makiyazh/tatuazh-brovej-v-voloskovoj-tehnike/ | Волосковый перманентный макияж «Гиперреализм» — GUD LAB (Инна Гудкова), Минск | услуга (добавлено при доборе 16:00 МСК) |
 
 ### Брест — «волосковый перманент брови Брест», «волосковая техника бровей Брест перманент цена», «микроблейдинг бровей Брест студия цена»
 
@@ -119,6 +120,12 @@
 | https://www.103.by/cat/beauty/tatuazh-brovej/brest/ | Татуаж бровей в Бресте – 5 салонов красоты | агрегатор |
 
 ---
+
+## Добор 16:00 МСК (по запросу владельца: проверить все ссылки лично)
+
+- **Найдено дополнительно:** `permanent-gudlab.by/permanentnyj-makiyazh/tatuazh-brovej-v-voloskovoj-tehnike/` (Минск, «Гиперреализм», 350 BYN, коррекция 150 BYN) — добавлено в шортлист v3.
+- **Повторная проверка ссылок, которые не открылись роботу (fetch_page, 16:00 МСК):** по-прежнему ошибка — `sm-estetica.ru/…/voloskovy/` (и второй URL `/permanent_makeup/voloskovy/`), `face-art.ru/tatuazh_brovej/voloskovyj_tatuazh/`, `permanent.spb.ru/…/mikrobleyding-brovey.html`, `infiniti-salon.by/permanentnyj-makiyazh/tatuazh-brovej`, `romazanova.studio/` (в т.ч. `www`), `tv-browbar.by/permanent-brovej/`, `pmu.moscow/`. Открылись: `eyes-n-lips.ru/service/voloskovyj-tatuazh-brovej.php` (повторно), `permanent-makeup.ru/` (главная), `brovee.by/` (главная, микроблейдинг), `permanentbrest.by/` (главная, Брест).
+- **Важно:** «не открылась роботу» ≠ «сайта нет». Все ⚠️-страницы есть в выдаче (заголовок + цена в сниппете); в браузере они, как правило, открываются. В шортлисте v3 это так и помечено.
 
 ## Что из этого следует для нашей страницы
 
