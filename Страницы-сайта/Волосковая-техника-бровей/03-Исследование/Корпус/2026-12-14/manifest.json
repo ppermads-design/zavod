@@ -1,0 +1,115 @@
+{
+  "pilot": "text-analysis-voloskovaya-2026-12-14",
+  "created_at": "2026-12-14",
+  "purpose": "Пилот текстового анализа 5 страниц конкурентов и публичной части черновика. Не финальный SEO-отчёт.",
+  "method": {
+    "extraction": "очищенный Markdown через доступный загрузчик страниц; сырой HTML не сохранялся",
+    "analysis": "БАР (bar-relevance-analyzer), локальный API /api/analyze-run, режим текста",
+    "bar_repository": "https://github.com/mekotenkov-ux/bar-relevance-analyzer",
+    "bar_commit": "c99a55f",
+    "bar_license": "MIT",
+    "language": "ru",
+    "morphology": "Az.Morph (OpenCorpora), словарная лемматизация",
+    "ngrams": "1–3 слова внутри предложений",
+    "queries": [
+      "волосковая техника бровей",
+      "аппаратная волосковая техника бровей",
+      "волосковый перманент бровей",
+      "волосковая техника бровей цена"
+    ],
+    "serp_query": "волосковая техника бровей Брест",
+    "evidence_level": "текстовые кандидаты; связь с выдачей и видимость не подтверждены"
+  },
+  "documents": [
+    {
+      "id": "barishni",
+      "name": "Студия «Барышни»",
+      "city": "Минск",
+      "url": "https://permanent-barishni.by/uslugi/voloskovaya",
+      "retrieved_at": "2026-12-14",
+      "status": "полный основной текст + FAQ",
+      "words": 796,
+      "chars": 5806,
+      "sha256_16": "efe6109939bbba93"
+    },
+    {
+      "id": "gudlab",
+      "name": "GUD LAB",
+      "city": "Минск",
+      "url": "https://permanent-gudlab.by/permanentnyj-makiyazh/tatuazh-brovej-v-voloskovoj-tehnike/",
+      "retrieved_at": "2026-12-14",
+      "status": "вся страница",
+      "words": 370,
+      "chars": 2996,
+      "sha256_16": "dc71c0ce57f9c7e5"
+    },
+    {
+      "id": "enibrow",
+      "name": "EniBrow",
+      "city": "Москва",
+      "url": "https://enibrow.ru/tatuazh-brovei/voloskovyj-tatuazh-brovej/",
+      "retrieved_at": "2026-12-14",
+      "status": "первый содержательный блок; страница продолжается",
+      "words": 319,
+      "chars": 2432,
+      "sha256_16": "5b611818e59d64b0"
+    },
+    {
+      "id": "facultet",
+      "name": "Факультет Красоты",
+      "city": "Москва",
+      "url": "https://facultetkrasoti.ru/voloskovyj-permanentnyj-makiyazh-brovey",
+      "retrieved_at": "2026-12-14",
+      "status": "основной блок; страница продолжается",
+      "words": 599,
+      "chars": 4735,
+      "sha256_16": "6caa35de8089dbe6"
+    },
+    {
+      "id": "dobryakova",
+      "name": "Студия Ольги Добряковой",
+      "city": "Санкт-Петербург",
+      "url": "https://dobryakovastudio.ru/tatuazh-brovey/voloskovy",
+      "retrieved_at": "2026-12-14",
+      "status": "основной блок; страница продолжается",
+      "words": 698,
+      "chars": 5703,
+      "sha256_16": "ecb1ab16cd207362"
+    },
+    {
+      "id": "own-public",
+      "name": "Наша страница — публичная часть черновика",
+      "city": "Брест",
+      "url": "",
+      "source": "Страницы-сайта/Волосковая-техника-бровей/05-Текст-страницы.md",
+      "retrieved_at": "2026-12-14",
+      "status": "очищено от редакторских пометок и заглушек; 16 строк удалено",
+      "words": 420,
+      "chars": 3173,
+      "sha256_16": "c1a6738decfc0cd5"
+    }
+  ],
+  "metrics": {
+    "own_public": {
+      "words": 420,
+      "content_words": 306,
+      "unique_lemmas": 149,
+      "weighted_coverage": 62.6,
+      "weighted_density": 50.6
+    },
+    "competitor_median": {
+      "words": 599,
+      "content_words": 429,
+      "unique_lemmas": 218,
+      "weighted_coverage": 89.3,
+      "weighted_density": 76.7
+    }
+  },
+  "limitations": [
+    "Нет сырого HTML: зоны title/H1/anchors не анализировались.",
+    "Часть страниц извлечена не полностью, их абсолютные объёмы занижены.",
+    "Охват и плотность — внутренние метрики БАР, не факторы ранжирования.",
+    "Нет XMLRiver и живого SERP-среза: связь с выдачей не подтверждена.",
+    "Полные тексты конкурентов не коммитятся в публичный репозиторий; для повторного расчёта нужен повторный сбор."
+  ]
+}
