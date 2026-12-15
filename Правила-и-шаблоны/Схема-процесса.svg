@@ -1,0 +1,153 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="1560" viewBox="0 0 1180 1560" font-family="Arial, Helvetica, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#4a5568"/>
+    </marker>
+    <style>
+      .box { stroke-width: 2; rx: 12; }
+      .t { fill: #1a202c; font-size: 19px; font-weight: bold; }
+      .s { fill: #2d3748; font-size: 14px; }
+      .tag { fill: #fff; font-size: 14px; font-weight: bold; }
+      .lbl { fill: #4a5568; font-size: 13px; }
+      .arrow { stroke: #4a5568; stroke-width: 3; fill: none; marker-end: url(#arrow); }
+    </style>
+  </defs>
+
+  <rect x="0" y="0" width="1180" height="1560" fill="#f7fafc"/>
+  <text x="590" y="48" text-anchor="middle" font-size="30" font-weight="bold" fill="#1a202c">Контент-завод permanent-brest: как устроен процесс</text>
+  <text x="590" y="78" text-anchor="middle" font-size="16" fill="#4a5568">Одна заявка владельца = одна страница · Завод сам подтягивает недостающее в базу знаний · Всё пишется в журнал событий</text>
+
+  <!-- Легенда -->
+  <rect x="40" y="100" width="250" height="74" fill="#fff5f5" stroke="#c53030" class="box"/>
+  <text x="56" y="128" class="t" fill="#c53030">👤 ВЛАДЕЛЕЦ</text>
+  <text x="56" y="152" class="s">решает, выбирает, публикует</text>
+  <rect x="300" y="100" width="250" height="74" fill="#ebf8ff" stroke="#2b6cb0" class="box"/>
+  <text x="316" y="128" class="t" fill="#2b6cb0">🤖 ЗАВОД (агент)</text>
+  <text x="316" y="152" class="s">анализирует, пишет, проверяет</text>
+  <rect x="560" y="100" width="260" height="74" fill="#f0fff4" stroke="#2f855a" class="box"/>
+  <text x="576" y="128" class="t" fill="#2f855a">📚 БАЗА ЗНАНИЙ · Страницы-сайта/&lt;client&gt;/pages/&lt;date&gt;-&lt;slug&gt;/03-Исследование/; подтверждённые факты — Студия/</text>
+  <text x="576" y="152" class="s">копится между заявками</text>
+  <rect x="830" y="100" width="310" height="74" fill="#faf5ff" stroke="#6b46c1" class="box"/>
+  <text x="846" y="128" class="t" fill="#6b46c1">📝 ЖУРНАЛ СОБЫТИЙ · Управление/</text>
+  <text x="846" y="152" class="s">каждое действие — с датой и файлом</text>
+
+  <!-- 0. Заявка -->
+  <rect x="230" y="210" width="480" height="96" fill="#fff5f5" stroke="#c53030" class="box"/>
+  <text x="250" y="242" class="t">0 · ЗАЯВКА</text>
+  <text x="250" y="268" class="s">Владелец говорит: «Хочу страницу про волосковую технику»</text>
+  <text x="250" y="290" class="s">Завод задаёт анкету: зона, цель, цена, фото (≤ 5 вопросов)</text>
+
+  <path d="M470,306 L470,346" class="arrow"/>
+
+  <!-- 1. Шортлист -->
+  <rect x="230" y="350" width="480" height="96" fill="#ebf8ff" stroke="#2b6cb0" class="box"/>
+  <text x="250" y="382" class="t">1 · ШОРТЛИСТ КОНКУРЕНТОВ (15+ страниц услуг)</text>
+  <text x="250" y="408" class="s">Москва · Санкт-Петербург · Минск · Брест · только страницы, которые ранжируются</text>
+  <text x="250" y="430" class="s">→ Страницы-сайта/Волосковая-техника-бровей/03-Исследование/Список-конкурентов.md (выдача → Страницы-сайта/<название страницы>/03-Исследование/)</text>
+
+  <path d="M470,446 L470,486" class="arrow"/>
+
+  <!-- STOP 1 -->
+  <rect x="230" y="490" width="480" height="74" fill="#fff5f5" stroke="#c53030" stroke-width="3" class="box"/>
+  <text x="250" y="520" class="t" fill="#c53030">⏸ ОСТАНОВКА 1 — ВЫБОР ВЛАДЕЛЬЦА</text>
+  <text x="250" y="546" class="s">Владелец открывает ссылки, ставит галочки на 10 студиях</text>
+
+  <path d="M470,564 L470,604" class="arrow"/>
+
+  <!-- 2. Анализ -->
+  <rect x="230" y="608" width="480" height="110" fill="#ebf8ff" stroke="#2b6cb0" class="box"/>
+  <text x="250" y="640" class="t">2 · АНАЛИЗ ПОД ТЕМУ</text>
+  <text x="250" y="666" class="s">N ≥ 10 выбранных страниц: анализ структуры и блоков</text>
+  <text x="250" y="688" class="s">Запросы · выдача · отзывы/вопросы · цены и обещания</text>
+  <text x="250" y="710" class="s">→ всё в Страницы-сайта/&lt;client&gt;/pages/&lt;date&gt;-&lt;slug&gt;/03-Исследование/; подтверждённые факты — Студия/ (каждое утверждение с URL и датой)</text>
+
+  <path d="M470,718 L470,758" class="arrow"/>
+
+  <!-- 3. Структура -->
+  <rect x="230" y="762" width="480" height="86" fill="#ebf8ff" stroke="#2b6cb0" class="box"/>
+  <text x="250" y="794" class="t">3 · БРИФ И СТРУКТУРА — ГОТОВО</text>
+  <text x="250" y="820" class="s">Порядок блоков = порядок вопросов клиента · матрица блоков</text>
+  <text x="250" y="840" class="s">→ Страницы-сайта/&lt;client&gt;/pages/&lt;date&gt;-&lt;slug&gt;/04-Структура-страницы.md</text>
+
+  <path d="M470,848 L470,888" class="arrow"/>
+
+  <!-- 4. Текст -->
+  <rect x="230" y="892" width="480" height="86" fill="#fffaf0" stroke="#dd6b20" class="box"/>
+  <text x="250" y="924" class="t">4 · ТЕКСТ И ОБВЯЗКА — ТЕКУЩИЙ ЧЕРНОВИК</text>
+  <text x="250" y="950" class="s">Текст по блокам · title/description/H1 · FAQ · JSON-LD · перелинковка</text>
+  <text x="250" y="970" class="s">→ Страницы-сайта/&lt;client&gt;/pages/&lt;date&gt;-&lt;slug&gt;/05-Текст-страницы.md</text>
+
+  <path d="M470,978 L470,1018" class="arrow"/>
+
+  <!-- 5. Гейты -->
+  <rect x="230" y="1022" width="480" height="110" fill="#ebf8ff" stroke="#2b6cb0" class="box"/>
+  <text x="250" y="1054" class="t">5 · ГЕЙТЫ КАЧЕСТВА (4 фильтра)</text>
+  <text x="250" y="1080" class="s">Фактчек → Анти-нейрослоп → Фокус-группа (5 портретов)</text>
+  <text x="250" y="1102" class="s">→ Чек-лист приёмки. Не прошло — возврат на шаг 4</text>
+  <text x="250" y="1124" class="s">→ Страницы-сайта/&lt;client&gt;/pages/&lt;date&gt;-&lt;slug&gt;/06-Проверка/Отчёт-независимого-ревью.md</text>
+
+  <path d="M470,1132 L470,1172" class="arrow"/>
+
+  <!-- 6. Пакет -->
+  <rect x="230" y="1176" width="480" height="86" fill="#ebf8ff" stroke="#2b6cb0" class="box"/>
+  <text x="250" y="1208" class="t">6 · ПАКЕТ ДЛЯ JOOMLA</text>
+  <text x="250" y="1234" class="s">страница + мета + разметка + инструкция «что куда вставить»</text>
+  <text x="250" y="1254" class="s">→ Страницы-сайта/&lt;client&gt;/pages/&lt;date&gt;-&lt;slug&gt;/README.md</text>
+
+  <path d="M470,1262 L470,1302" class="arrow"/>
+
+  <!-- STOP 2 -->
+  <rect x="230" y="1306" width="480" height="74" fill="#fff5f5" stroke="#c53030" stroke-width="3" class="box"/>
+  <text x="250" y="1336" class="t" fill="#c53030">⏸ ОСТАНОВКА 2 — ПУБЛИКАЦИЯ</text>
+  <text x="250" y="1362" class="s">Владелец переносит страницу в Joomla руками</text>
+
+  <path d="M470,1380 L470,1420" class="arrow"/>
+
+  <!-- 7. Замер -->
+  <rect x="230" y="1424" width="480" height="86" fill="#ebf8ff" stroke="#2b6cb0" class="box"/>
+  <text x="250" y="1456" class="t">7 · ЗАМЕР</text>
+  <text x="250" y="1482" class="s">Индексация · показы · поведение · заявки</text>
+  <text x="250" y="1502" class="s">→ назад в Страницы-сайта/&lt;client&gt;/pages/&lt;date&gt;-&lt;slug&gt;/03-Исследование/; подтверждённые факты — Студия/ и в журнал</text>
+
+  <!-- Правая колонка: база знаний и журнал -->
+  <rect x="760" y="350" width="180" height="440" fill="#f0fff4" stroke="#2f855a" class="box"/>
+  <text x="778" y="382" class="t" fill="#2f855a">📚 Страницы-сайта/&lt;client&gt;/pages/&lt;date&gt;-&lt;slug&gt;/03-Исследование/; подтверждённые факты — Студия/</text>
+  <text x="778" y="412" class="s">semantics/</text>
+  <text x="778" y="436" class="s">serp/</text>
+  <text x="778" y="460" class="s">konkurenty/</text>
+  <text x="778" y="484" class="s">reviews/</text>
+  <text x="778" y="508" class="s">portrety/</text>
+  <text x="778" y="532" class="s">fakty-studiya.md</text>
+  <text x="778" y="576" class="s">Завод ДО начала</text>
+  <text x="778" y="596" class="s">работы сам</text>
+  <text x="778" y="616" class="s">проверяет: чего</text>
+  <text x="778" y="636" class="s">не хватает —</text>
+  <text x="778" y="656" class="s">подтягивает</text>
+  <text x="778" y="676" class="s">и сохраняет</text>
+  <text x="778" y="712" class="s">serp/ — кто в топе</text>
+  <text x="778" y="732" class="s">по запросам темы</text>
+
+  <rect x="970" y="350" width="170" height="440" fill="#faf5ff" stroke="#6b46c1" class="box"/>
+  <text x="988" y="382" class="t" fill="#6b46c1">📝 Управление/</text>
+  <text x="988" y="412" class="s">agent-log.md</text>
+  <text x="988" y="456" class="s">Каждый шаг:</text>
+  <text x="988" y="480" class="s">· дата/время</text>
+  <text x="988" y="504" class="s">· что сделано</text>
+  <text x="988" y="528" class="s">· что вышло</text>
+  <text x="988" y="552" class="s">· какие файлы</text>
+  <text x="988" y="576" class="s">· что дальше</text>
+  <text x="988" y="616" class="s">Нужен, чтобы</text>
+  <text x="988" y="640" class="s">видеть, где</text>
+  <text x="988" y="664" class="s">процесс можно</text>
+  <text x="988" y="688" class="s">улучшить</text>
+
+  <!-- стрелки к базе и журналу -->
+  <path d="M710,660 L760,600" stroke="#2f855a" stroke-width="2.5" fill="none" stroke-dasharray="6 5" marker-end="url(#arrow)"/>
+  <path d="M710,270 L830,180" stroke="#6b46c1" stroke-width="2.5" fill="none" stroke-dasharray="6 5" marker-end="url(#arrow)"/>
+
+  <!-- Возврат на доработку -->
+  <path d="M710,1080 L740,1080 L740,935 L710,935" stroke="#c53030" stroke-width="2.5" fill="none" stroke-dasharray="6 5" marker-end="url(#arrow)"/>
+  <text x="748" y="1010" class="lbl" transform="rotate(90 748 1010)">доработка</text>
+
+  <text x="590" y="1540" text-anchor="middle" class="lbl">Подробно словами — в Правила-и-шаблоны/Процесс-контент-завода.md · Анкета заявки — Правила-и-шаблоны/Анкета-запроса.md · Лог — Управление/Журнал-событий.md</text>
+</svg>
