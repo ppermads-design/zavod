@@ -1,0 +1,710 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Временная схема: что уже умеет БАР, чего не хватает контент-заводу и в каком порядке это реализовывать.">
+<title>Временная схема: текстовый анализ конкурентов</title>
+<style>
+:root{
+  --ink:#172433;--muted:#5d6b7a;--line:#d9e1e8;--blue:#145b9e;--bluebg:#edf5fc;
+  --gold:#8a5300;--goldbg:#fff6e4;--green:#176b43;--greenbg:#eaf7ef;
+  --red:#a13c27;--redbg:#fff0ed;--paper:#fff;--wash:#f4f7fa;--violet:#5b3f8f;--violetbg:#f2eefb;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--wash);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:1180px;margin:auto;padding:0 18px 48px}
+a{color:var(--blue)}
+code{font:.86em/1.45 ui-monospace,SFMono-Regular,Consolas,monospace;background:#f1f5f8;border-radius:5px;padding:2px 5px;overflow-wrap:anywhere}
+.hero{background:linear-gradient(135deg,#102a44 0%,#145b9e 68%,#2f7fc4 100%);color:#fff;padding:26px 0 30px;margin-bottom:24px}
+.hero-inner{max-width:1180px;margin:auto;padding:0 18px}
+.ribbon{display:inline-flex;align-items:center;gap:8px;background:#ffffff1c;border:1px solid #ffffff42;border-radius:99px;padding:5px 12px;font-size:.76rem;font-weight:750;letter-spacing:.09em;text-transform:uppercase}
+.ribbon::before{content:"";width:8px;height:8px;border-radius:50%;background:#ffd166;box-shadow:0 0 0 4px #ffd1662e}
+h1{font-size:clamp(1.85rem,4.2vw,3.1rem);line-height:1.08;margin:.55rem 0 .6rem;max-width:900px}
+.hero p.lead{max-width:820px;margin:0;color:#dbe9f6;font-size:1.03rem}
+.hero-tags{display:flex;gap:7px;flex-wrap:wrap;margin-top:14px}
+.hero-tags span{background:#ffffff17;border:1px solid #ffffff30;border-radius:999px;padding:5px 10px;font-size:.8rem;color:#eaf4fc}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:11px;margin-top:20px}
+.kpi{background:#ffffff14;border:1px solid #ffffff2e;border-radius:13px;padding:12px 14px}
+.kpi b{display:block;font-size:1.65rem;line-height:1.1;letter-spacing:-.02em}
+.kpi span{display:block;color:#cfe3f4;font-size:.8rem;margin-top:4px}
+.hero-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.hero-actions button,.hero-actions a{border:1px solid #ffffff55;background:#ffffff12;color:#fff;border-radius:9px;padding:8px 12px;font:inherit;font-size:.88rem;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:7px}
+.hero-actions button:hover,.hero-actions a:hover{background:#ffffff22}
+.section{margin-top:26px}
+.section-head{display:flex;gap:14px;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;margin-bottom:12px}
+h2{font-size:clamp(1.3rem,2.6vw,1.75rem);line-height:1.2;margin:0}
+.section-head p{margin:4px 0 0;color:var(--muted);max-width:760px}
+.legend{display:flex;gap:6px;flex-wrap:wrap}
+.chip{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:3px 9px;font-size:.76rem;font-weight:700;white-space:nowrap}
+.chip::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor;opacity:.8}
+.c-ref{background:var(--greenbg);color:var(--green)}
+.c-partial{background:var(--bluebg);color:var(--blue)}
+.c-gap{background:var(--redbg);color:var(--red)}
+.c-decision{background:var(--goldbg);color:var(--gold)}
+.c-opt{background:var(--violetbg);color:var(--violet)}
+.c-none{background:#eef2f5;color:#586776}
+.map{display:grid;grid-template-columns:1fr 390px;gap:16px;align-items:start}
+.flow{display:grid;gap:8px;position:relative}
+.work{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;background:var(--paper);border:1px solid var(--line);border-left:4px solid #b9c6d2;border-radius:12px;padding:11px 13px;cursor:pointer;font:inherit;color:var(--ink);transition:box-shadow .15s,border-color .15s,transform .15s}
+.work:hover{box-shadow:0 6px 20px #20354b12;transform:translateY(-1px)}
+.work[aria-current="true"]{border-color:var(--blue);border-left-color:var(--blue);box-shadow:0 0 0 3px #145b9e1f,0 8px 22px #20354b14}
+.work:focus-visible,.inv-tools button:focus-visible,.filters button:focus-visible,.hero-actions button:focus-visible,.copy:focus-visible,.reset:focus-visible{outline:3px solid #67a8e4;outline-offset:2px}
+.work .num{flex:0 0 30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#e9eff4;color:var(--blue);font-weight:800;font-size:.82rem}
+.work.st-ref{border-left-color:var(--green)}
+.work.st-partial{border-left-color:var(--blue)}
+.work.st-gap{border-left-color:var(--red)}
+.work.st-decision{border-left-color:#c98a12}
+.work .body{display:block;min-width:0;flex:1}
+.work .top{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.work .wt{display:block;font-weight:700;font-size:.97rem;line-height:1.3}
+.work .short{display:block;margin-top:3px;color:var(--muted);font-size:.86rem;line-height:1.4}
+.work .meta{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap}
+.work .meta span{font-size:.72rem;color:#536272;background:#f2f6f9;border-radius:5px;padding:2px 6px}
+.detail{position:sticky;top:12px;background:var(--paper);border:1px solid var(--line);border-radius:16px;box-shadow:0 10px 30px #20354b0d;overflow:hidden}
+.detail-head{padding:16px 18px 14px;border-bottom:1px solid var(--line);background:linear-gradient(135deg,#edf5fc,#fff)}
+.detail-head h3{margin:6px 0 0;font-size:1.16rem;line-height:1.3}
+.detail-body{padding:15px 18px 18px;max-height:calc(100vh - 150px);overflow:auto}
+.detail .lead{margin:0 0 12px;color:var(--muted);font-size:.9rem}
+.dl{display:grid;gap:9px;margin:0}
+.dl div{border:1px solid var(--line);border-radius:10px;padding:9px 11px}
+.dl dt{font-size:.7rem;text-transform:uppercase;letter-spacing:.07em;font-weight:800;color:var(--muted);margin-bottom:3px}
+.dl dd{margin:0;font-size:.88rem;line-height:1.45}
+.dl .bar-box{background:var(--bluebg);border-color:#cfe2f4}
+.dl .need-box{background:var(--redbg);border-color:#f0cfc7}
+.dl .out-box{background:var(--greenbg);border-color:#c4e0cf}
+.dl .gate-box{background:var(--goldbg);border-color:#efd9ad}
+.dl .risk-box{background:#f7f9fa;border-color:var(--line)}
+.dl code{display:inline-block;margin-top:2px}
+.empty{padding:22px 18px;color:var(--muted);font-size:.9rem}
+.targets{display:grid;grid-template-columns:repeat(5,1fr);gap:9px;margin-top:12px}
+.target{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:11px 12px}
+.target .label{font-size:.75rem;color:var(--muted);min-height:2.5em}
+.target .nums{display:flex;align-items:baseline;gap:7px;margin-top:6px}
+.target .now{font-size:1.25rem;font-weight:800;color:#93a1ae}
+.target .arrow{color:#aab6c1;font-size:.85rem}
+.target .then{font-size:1.45rem;font-weight:800;color:var(--green);line-height:1}
+.target small{display:block;color:var(--muted);font-size:.72rem;margin-top:5px}
+.note{background:#fff;border:1px solid var(--line);border-radius:12px;padding:11px 13px;color:var(--muted);font-size:.85rem;margin-top:10px}
+.note b{color:var(--ink)}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:16px;box-shadow:0 8px 24px #20354b08;padding:18px}
+.filters{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.filters button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 11px;font:inherit;font-size:.8rem;cursor:pointer;color:var(--ink)}
+.filters button[aria-pressed="true"]{background:var(--blue);border-color:var(--blue);color:#fff}
+.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:12px}
+table{width:100%;border-collapse:collapse;font-size:.86rem;background:#fff;min-width:840px}
+th,td{text-align:left;vertical-align:top;padding:9px 10px;border-top:1px solid var(--line)}
+thead th{position:sticky;top:0;background:#f7fafc;z-index:1;font-size:.74rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);border-top:0}
+tbody tr:hover{background:#fbfdff}
+td.cap{font-weight:650;min-width:190px}
+td .who{display:block;font-size:.78rem;color:var(--muted);margin-top:2px}
+.prio{font-weight:800;font-size:.75rem;border-radius:5px;padding:2px 6px;background:#eef2f5;color:#4b5a68}
+.prio.p0{background:var(--redbg);color:var(--red)}
+.prio.p1{background:var(--goldbg);color:var(--gold)}
+.prio.p2{background:#eef2f5;color:#586776}
+.count{color:var(--muted);font-size:.82rem;margin:8px 0 0}
+.road{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.phase{background:#fff;border:1px solid var(--line);border-top:4px solid #c3d0db;border-radius:13px;padding:13px 14px}
+.phase.current{border-top-color:#c98a12;box-shadow:0 0 0 2px #c98a1226}
+.phase .pn{font-size:.72rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.phase h3{margin:4px 0 6px;font-size:1rem;line-height:1.3}
+.phase p{margin:0 0 8px;font-size:.84rem;color:var(--muted)}
+.phase ul{margin:0;padding-left:17px;font-size:.83rem}
+.phase li{margin:3px 0}
+.phase .gate{display:block;margin-top:9px;background:var(--goldbg);border:1px solid #efd9ad;border-radius:8px;padding:7px 9px;font-size:.78rem;color:#6f4300}
+.phase .gate b{display:block;color:var(--gold);font-size:.7rem;text-transform:uppercase;letter-spacing:.06em;margin-bottom:2px}
+.decisions{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.decision{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px}
+.decision h3{margin:0;font-size:1rem;line-height:1.3}
+.decision .why{margin:4px 0 10px;color:var(--muted);font-size:.83rem}
+.opt{display:flex;gap:9px;align-items:flex-start;border:1px solid var(--line);border-radius:9px;padding:8px 9px;margin:6px 0;cursor:pointer;font-size:.85rem}
+.opt:hover{border-color:#b9d3e8;background:#fbfdff}
+.opt input{margin:3px 0 0;accent-color:var(--blue)}
+.opt .txt{flex:1}
+.opt b{display:block;font-weight:650}
+.opt small{display:block;color:var(--muted);font-size:.77rem;margin-top:1px}
+.opt:has(input:checked){border-color:var(--blue);background:var(--bluebg)}
+.rec{display:inline-block;margin-left:6px;background:var(--greenbg);color:var(--green);border-radius:99px;padding:1px 6px;font-size:.66rem;font-weight:800;text-transform:uppercase;letter-spacing:.04em;vertical-align:1px}
+.decision-foot{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-top:12px;border-top:1px solid var(--line);padding-top:10px}
+.decision-foot span{font-size:.8rem;color:var(--muted)}
+.copy,.reset{border:1px solid var(--blue);background:var(--blue);color:#fff;border-radius:9px;padding:8px 11px;font:inherit;font-size:.83rem;cursor:pointer}
+.reset{background:#fff;color:var(--ink);border-color:var(--line)}
+.decision-foot .copy{background:#fff;color:var(--blue)}
+.evidence{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.ev{background:#fff;border:1px solid var(--line);border-radius:13px;padding:14px}
+.ev .level{font-size:1.5rem;font-weight:900;color:#c9d5df;line-height:1}
+.ev h3{margin:6px 0 5px;font-size:.95rem}
+.ev p{margin:0;font-size:.84rem;color:var(--muted)}
+.ev b{color:var(--ink)}
+.ev.l1{border-top:4px solid #9aa9b6}
+.ev.l2{border-top:4px solid var(--blue)}
+.ev.l3{border-top:4px solid var(--green)}
+.notdo{display:grid;grid-template-columns:1fr 1fr;gap:6px 18px;margin:0;padding-left:18px;font-size:.87rem}
+.notdo li{margin:3px 0}
+.footer{margin-top:28px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px;color:var(--muted);font-size:.84rem}
+.footer b{color:var(--ink)}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%) translateY(20px);background:#102a44;color:#fff;border-radius:10px;padding:10px 15px;font-size:.87rem;opacity:0;pointer-events:none;transition:.2s;z-index:10;max-width:90vw}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+noscript{display:block;background:var(--goldbg);border:1px solid #efd9ad;border-radius:10px;padding:12px;margin-top:12px;font-size:.9rem}
+@media(max-width:980px){.map{grid-template-columns:1fr}.detail{position:static;order:-1}.detail-body{max-height:none}.road{grid-template-columns:1fr 1fr}.decisions{grid-template-columns:1fr}.kpis{grid-template-columns:1fr 1fr}.targets{grid-template-columns:1fr 1fr}.evidence{grid-template-columns:1fr}}
+@media(max-width:620px){main{padding:0 11px 34px}.hero-inner{padding:0 11px}h1{font-size:1.75rem}.kpis{grid-template-columns:1fr 1fr;gap:8px}.kpi b{font-size:1.35rem}.road{grid-template-columns:1fr}.targets{grid-template-columns:1fr 1fr}.notdo{grid-template-columns:1fr}.panel{padding:13px}.section-head{align-items:flex-start}}
+@media print{body{background:#fff}main{max-width:none;padding:0}.hero{background:#102a44 !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}.hero-actions,.filters,.copy,.reset,.toast{display:none !important}.detail{position:static;box-shadow:none}.map{grid-template-columns:1fr}.work,.phase,.decision,.ev,.panel{break-inside:avoid;box-shadow:none}.detail-body{max-height:none;overflow:visible}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="hero-inner">
+    <span class="ribbon">Временный артефакт · не внедрено</span>
+    <h1>Текстовый анализ конкурентов: что уже есть и над чем работать</h1>
+    <p class="lead">БАР Максима Котенкова закрывает сбор страниц, очистку, русские леммы, N-граммы и метрики. Контент-заводу пока не хватает постоянного корпуса, сущностей, триплетов, доказательности ключей и встраивания в процесс. Кликните шаг — справа появятся детали.</p>
+    <div class="hero-tags">
+      <span>Источник: github.com/mekotenkov-ux/bar-relevance-analyzer</span>
+      <span>MIT · снимок c99a55f</span>
+      <span>Срез 14.12.2026</span>
+    </div>
+    <div class="kpis" id="kpis"></div>
+    <div class="hero-actions">
+      <button type="button" id="printBtn">Печать / PDF</button>
+      <a href="#decisions">Перейти к решениям ↓</a>
+      <a href="#roadmap">План этапов ↓</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="section" aria-labelledby="mapTitle">
+    <div class="section-head">
+      <div>
+        <h2 id="mapTitle">Карта работ: 10 шагов</h2>
+        <p>Слева — путь от проверки инструмента до встроенного этапа. Справа — что даёт БАР, что нужно сделать именно нам и когда шаг можно считать закрытым.</p>
+      </div>
+      <div class="legend" aria-label="Обозначения статусов">
+        <span class="chip c-ref">есть референс в БАР</span>
+        <span class="chip c-partial">частично вручную</span>
+        <span class="chip c-gap">нужно построить</span>
+        <span class="chip c-decision">нужно решение</span>
+      </div>
+    </div>
+    <div class="map">
+      <div class="flow" id="flow" aria-label="Шаги текстового анализа"></div>
+      <aside class="detail" aria-live="polite" aria-atomic="true">
+        <div id="detail"></div>
+      </aside>
+    </div>
+    <div class="targets" id="targets" aria-label="Цель пилота в цифрах"></div>
+    <div class="note"><b>Это цель пилота, а не обещание результата.</b> Цифры показывают, что должно появиться в проекте, чтобы отчёт можно было проверить. Если пилот покажет, что часть не нужна, цель меняется вместе с решением.</div>
+  </section>
+
+  <section class="section panel" aria-labelledby="capsTitle">
+    <div class="section-head">
+      <div>
+        <h2 id="capsTitle">Матрица возможностей: БАР ↔ наш завод</h2>
+        <p>18 возможностей. «БАР» — что реально заявлено и найдено в коде; «у нас» — что уже есть в проекте сейчас. Приоритет относится к внедрению, а не к важности темы.</p>
+      </div>
+    </div>
+    <div class="filters" id="capFilters" aria-label="Фильтр возможностей"></div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Возможность</th><th>БАР</th><th>У нас сейчас</th><th>Что делать</th><th>Приоритет</th></tr></thead>
+        <tbody id="capRows"></tbody>
+      </table>
+    </div>
+    <p class="count" id="capCount"></p>
+    <div class="note"><b>Важно:</b> наличие функции в БАР не означает, что её результат доказан для конкретной страницы. Частоты и «ориентиры вхождений» — это наблюдения по корпусу, а не подтверждённые поисковые запросы и не фактор ранжирования.</div>
+  </section>
+
+  <section class="section" aria-labelledby="evidenceTitle">
+    <div class="section-head">
+      <div>
+        <h2 id="evidenceTitle">Три уровня доказательности</h2>
+        <p>Их нельзя смешивать в одном списке «ключей». Отчёт должен явно говорить, что именно мы знаем.</p>
+      </div>
+    </div>
+    <div class="evidence">
+      <article class="ev l1"><div class="level">1</div><h3>Слово на странице</h3><p><b>Что видно:</b> термин или фраза встречается в HTML конкурента. <b>Чего не доказывает:</b> что по нему страница ранжируется или что его нужно вставлять нам.</p></article>
+      <article class="ev l2"><div class="level">2</div><h3>Страница найдена по запросу</h3><p><b>Что видно:</b> URL попал в зафиксированный срез выдачи по запросу, городу, поисковику и дате. <b>Чего не доказывает:</b> позицию и видимость без выгрузки из системы.</p></article>
+      <article class="ev l3"><div class="level">3</div><h3>Подтверждённая видимость</h3><p><b>Что видно:</b> есть выгрузка с URL, запросом, датой и позицией/показами. <b>Ограничение:</b> это срез сторонней системы, а не намерение автора страницы.</p></article>
+    </div>
+  </section>
+
+  <section class="section panel" aria-labelledby="roadTitle" id="roadmap">
+    <div class="section-head">
+      <div>
+        <h2 id="roadTitle">План: от схемы до встроенного этапа</h2>
+        <p>Каждый этап заканчивается проверяемым результатом. Пока не закрыт гейт, следующий этап не начинается.</p>
+      </div>
+    </div>
+    <div class="road" id="road"></div>
+  </section>
+
+  <section class="section" aria-labelledby="decTitle" id="decisions">
+    <div class="section-head">
+      <div>
+        <h2 id="decTitle">Решения, которые нужны от вас</h2>
+        <p>Рекомендованные варианты уже выбраны — поменяйте, если не согласны, и скопируйте итог в чат. Ничего не отправляется автоматически.</p>
+      </div>
+    </div>
+    <div class="decisions" id="decisionsList"></div>
+    <div class="panel" style="margin-top:11px">
+      <div class="decision-foot" style="border-top:0;padding-top:0;margin-top:0">
+        <span id="decCount" aria-live="polite"></span>
+        <span style="display:flex;gap:7px;flex-wrap:wrap">
+          <button type="button" class="reset" id="resetBtn">Сбросить</button>
+          <button type="button" class="copy" id="copyBtn">Скопировать решения</button>
+        </span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section panel" aria-labelledby="notdoTitle">
+    <div class="section-head">
+      <div>
+        <h2 id="notdoTitle">Чего сознательно не делаем</h2>
+        <p>Эти ограничения — часть метода, а не технические мелочи.</p>
+      </div>
+    </div>
+    <ul class="notdo">
+      <li>Не копируем тексты конкурентов на сайт студии.</li>
+      <li>Не считаем средний объём или плотность нормой.</li>
+      <li>Не вставляем фразы только потому, что они частые.</li>
+      <li>Не выдаём триплеты за медицинские факты о процедуре.</li>
+      <li>Не публикуем конкурентные цены, уход и противопоказания как факты студии.</li>
+      <li>Не коммитим ключи XMLRiver, приватные данные и сырые снапшоты.</li>
+      <li>Не заменяем ручную проверку автоматическим списком.</li>
+      <li>Не смешиваем страницы разных городов и интентов в одну «норму».</li>
+    </ul>
+  </section>
+
+  <section class="section footer" aria-labelledby="srcTitle">
+    <h2 id="srcTitle" style="font-size:1.05rem;margin-bottom:8px">Источники и статус</h2>
+    <p style="margin:0 0 8px">Схема опирается на <b>исследовательскую записку</b> <code>Правила-и-шаблоны/Исследование-анализа-текстов-конкурентов.md</code>, 13 карточек конкурентов и черновик <code>Страницы-сайта/Волосковая-техника-бровей/05-Текст-страницы.md</code> (10 мест с <code>{{...}}</code>).</p>
+    <p style="margin:0 0 8px"><b>БАР:</b> <code>github.com/mekotenkov-ux/bar-relevance-analyzer</code>, снимок <code>c99a55f</code>, лицензия MIT, автор SEO Мясо / Максим Котенков. Код в проект не переносился; инструмент ещё не запускался на наших страницах.</p>
+    <p style="margin:0"><b>Статус:</b> временная схема для согласования, 14.12.2026. После решения и пилота её нужно заменить постоянным описанием этапа в скилле и карте — или удалить, если подход не подойдёт.</p>
+  </section>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<noscript><div class="panel" style="margin:18px auto;max-width:900px">Для интерактивной карты нужен JavaScript. Содержание шагов и решений также зафиксировано в <code>Правила-и-шаблоны/Исследование-анализа-текстов-конкурентов.md</code>.</div></noscript>
+
+<script>
+const works = [
+  {
+    id: "check", n: 1, title: "Проверить БАР вживую", status: "decision", priority: "P0", effort: "S",
+    short: "Запустить локально и прогнать 1–2 страницы без платных ключей.",
+    bar: "БАР — Next.js ≥ 22.13, MIT, автор SEO Мясо / Максим Котенков. Основной отчёт работает без Python и LLM. XMLRiver нужен для поиска выдачи, Firecrawl и E5 — опционально.",
+    need: "Проверить установку, анализ по URL или вставленному тексту без XMLRiver, качество очистки, воспроизводимость и удобство отчёта. Записать, что инструмент закрывает, а что нет.",
+    out: "Заметка «Проверка БАР» в исследовании + решение D1.",
+    done: "Одна страница проанализирована локально; ограничения записаны; понятно, нужен ли форк.",
+    dep: "Node 22; доступ к репозиторию; решение D1.",
+    risk: "Сборка может занять время. Интерфейс поиска требует XMLRiver — проверить отдельно режим вставки текста или API."
+  },
+  {
+    id: "corpus", n: 2, title: "Собрать постоянный корпус", status: "gap", priority: "P0", effort: "M",
+    short: "3–5 страниц: текст, дата, статус, хэш; не пересказы карточек.",
+    bar: "БАР загружает URL по HTTP, умеет Firecrawl-fallback и отсеивает пустые/антибот-страницы. Но отчёт и снапшот живут в браузере (sessionStorage) и в репозиторий ничего не пишут.",
+    need: "Папка корпуса на дату: manifest.json + очищенный текст каждой страницы. Для каждого документа — URL, дата снимка, статус извлечения, язык, город, группа, хэш. Сырой HTML — по решению D3.",
+    out: "Страницы-сайта/Волосковая-техника-бровей/03-Исследование/Корпус/",
+    done: "Повторный запуск даёт тот же список документов; ни одна страница не «исчезает» молча.",
+    dep: "Решение по пилотным URL (D4) и месту хранения (D3).",
+    risk: "Антибот, JS-контент, архивные снимки. Пустой текст нельзя трактовать как отсутствие темы у конкурента."
+  },
+  {
+    id: "zones", n: 3, title: "Очистка и зоны страницы", status: "partial", priority: "P0", effort: "M",
+    short: "Title, H1, H2–H6, основной текст, ссылки — плюс FAQ и таблицы.",
+    bar: "Шесть зон: all, title, h1, headings, text, anchors. Очистка main/article, оценка качества, сохранение исходных словоформ.",
+    need: "Добавить отдельно FAQ, таблицы цен, списки и CTA. Шаблонные меню/футер не смешивать с основным текстом; фиксировать ошибки очистки, а не молча терять блок.",
+    out: "Зоны в JSON корпуса + журнал ошибок очистки на 3–5 страницах.",
+    done: "Ручная сверка 5 страниц: заголовки и цены совпадают со страницей; меню не попало в текст.",
+    dep: "Корпус (шаг 2).",
+    risk: "Сложная вёрстка, скрытые блоки, куки-баннеры, текст из JavaScript."
+  },
+  {
+    id: "lemmas", n: 4, title: "Леммы и стоп-термины", status: "ref", priority: "P0", effort: "S",
+    short: "Проверить нормализацию на терминах услуги и брендах.",
+    bar: "Az.Morph на OpenCorpora для русского; Snowball для других языков. Встроенные стоп-листы по языкам, стоп-фразы и пресеты; исходные формы сохраняются.",
+    need: "Проверить на наших словах: «волосковая», «микроблейдинг», «пудровое напыление», названия студий. Убедиться, что лемматизация не склеивает лишнее и не теряет бренд.",
+    out: "Контрольный список 20 терминов: лемма + исходные формы + ошибки.",
+    done: "Список проверен вручную; спорные случаи записаны, а не «исправлены молча».",
+    dep: "Решение D2 (стек).",
+    risk: "Омонимия и бренды. Лемма не равна смыслу: «техника» и «техника выполнения» могут быть разными понятиями."
+  },
+  {
+    id: "ngrams", n: 5, title: "N-граммы и метрики", status: "ref", priority: "P0", effort: "M",
+    short: "1–3-граммы: частота, охват документов, зона, контекст.",
+    bar: "Униграммы, биграммы и триграммы внутри предложений; частоты, document frequency, TF-IDF, взвешенный охват и плотность, важность, вложенность фраз, облака слов.",
+    need: "Для каждой фразы показывать абсолютную частоту, частоту на 1 000 слов, число документов, зону и пример контекста. Ориентиры БАР не превращать в обязательные нормы.",
+    out: "03-Исследование/Текстовые-метрики.md + CSV с исходными числами.",
+    done: "3–5 страниц посчитаны; выборочная ручная проверка 20 строк совпадает.",
+    dep: "Корпус и зоны; решение D1.",
+    risk: "Маленькая выборка, шаблонные повторы, разные объёмы страниц. TF-IDF на 5 документах нестабилен."
+  },
+  {
+    id: "entities", n: 6, title: "Сущности и понятия", status: "gap", priority: "P0", effort: "M",
+    short: "Процедуры, техники, аппараты, этапы, цены, уход, доказательства.",
+    bar: "NER и типизации сущностей в БАР нет: только термы, леммы и фразы. Список понятий инструмент не строит.",
+    need: "Карта понятий с типом, синонимами, зонами упоминания, числом страниц и контекстами. Отдельно — статус для нашей страницы: обязательно рассмотреть / полезно / не относится / проверить у владельца.",
+    out: "03-Исследование/Карта-сущностей.md + JSON.",
+    done: "На пилоте 30–50 сущностей; точность на ручной выборке не меньше 0,8 или все ошибки явно перечислены.",
+    dep: "Корпус; решение D2.",
+    risk: "Бренд можно спутать с процедурой, популярное соседнее понятие — с релевантным. Не добавлять сущности «по ассоциации»."
+  },
+  {
+    id: "triples", n: 7, title: "Триплеты и утверждения", status: "gap", priority: "P1", effort: "L",
+    short: "«Субъект — отношение — объект» с цитатой, URL и датой.",
+    bar: "Извлечения отношений в БАР нет. Инструмент сравнивает термы и зоны, но не сохраняет смысловые утверждения.",
+    need: "Таблица наблюдаемых утверждений конкурентов: процедура — длится — значение; страница — различает — техники; конкурент — указывает цену — сумма. У каждого — исходное предложение, URL, дата, уверенность.",
+    out: "03-Исследование/Утверждения-конкурентов.md.",
+    done: "20–30 триплетов с цитатами; выборочная проверка 10 не находит выдуманных связей.",
+    dep: "Сущности (шаг 6).",
+    risk: "Ложные причинности и галлюцинации. Медицинские утверждения конкурентов нельзя переносить как правила студии."
+  },
+  {
+    id: "coverage", n: 8, title: "Интент и матрица покрытия", status: "gap", priority: "P0", effort: "M",
+    short: "Понятие/вопрос × документ: покрыто, частично, нет, неприменимо.",
+    bar: "Сравнивает нашу страницу с конкурентами по термам и зонам, считает ориентиры вхождений. Интент не понимает, ключи не подтверждает, матрицу «вопрос × страница» не строит.",
+    need: "Матрица покрытия по интентам: определение, выбор техники, цена, подготовка, процедура, уход, результат, безопасность, запись. Отдельно — уровни доказательности ключей и пометка «неприменимо к нашей студии».",
+    out: "03-Исследование/Матрица-покрытия.md.",
+    done: "По каждому пробелу есть источник и решение: добавить / проверить у владельца / не использовать.",
+    dep: "Сущности и триплеты.",
+    risk: "Подмена интента частотой; средние по разным городам и типам страниц; соблазн закрыть всё сразу."
+  },
+  {
+    id: "report", n: 9, title: "Отчёт и редакторские решения", status: "partial", priority: "P0", effort: "S",
+    short: "Один отчёт с источниками и колонкой решения, а не простыня.",
+    bar: "Формирует Markdown-ТЗ по зонам: сначала фразы, затем леммы. Это ориентир по вхождениям, а не редакторское решение.",
+    need: "Наш отчёт: паспорт корпуса, структура, n-граммы, сущности, триплеты, ключи по уровням, пробелы, решения. У каждой рекомендации — источник, дата и статус: применяем / проверить у владельца / не используем.",
+    out: "03-Исследование/Отчёт-текстового-анализа.md.",
+    done: "Владелец проходит отчёт без чтения кода и принимает решения по каждому пункту.",
+    dep: "Шаги 2–8.",
+    risk: "Отчёт ради отчёта. Если нет приоритетов и решений, это снова «много текста»."
+  },
+  {
+    id: "process", n: 10, title: "Встроить в скилл и процесс", status: "gap", priority: "P1", effort: "M",
+    short: "Новый этап в анализе конкурентов, а не отдельный эксперимент.",
+    bar: "БАР — самостоятельный инструмент вне нашего завода. Сам по себе он не меняет процесс и не знает наших гейтов.",
+    need: "Обновить скилл анализа конкурентов, методику, карту документов и HTML-схему. Добавить этап «текстовый анализ», артефакты и критерий готовности. Следующая заявка должна пройти по новому этапу.",
+    out: "Скиллы/Анализ-конкурентов/SKILL.md, методика, карта, схема процесса.",
+    done: "Следующая заявка использует новый этап; старые карточки не считаются корпусом.",
+    dep: "Принятый отчёт и решение владельца.",
+    risk: "Раздувание процесса и дублирование БАР. Если этап не даёт решений, его нужно убрать, а не «для полноты» оставить."
+  }
+];
+
+const capabilities = [
+  { cap: "Свежий срез выдачи", bar: "yes", barText: "XMLRiver, BYOK", ours: "partial", oursText: "ручной срез 32 страниц", action: "Подключить XMLRiver, когда будет ключ. Пилот можно делать по сохранённым URL.", priority: "P1" },
+  { cap: "Загрузка и очистка страниц", bar: "yes", barText: "HTTP + Firecrawl fallback", ours: "no", oursText: "вручную, карточки", action: "Зафиксировать снимки и ошибки загрузки в корпусе.", priority: "P0" },
+  { cap: "Постоянный корпус", bar: "no", barText: "только sessionStorage", ours: "no", oursText: "нет", action: "Создать папку корпуса с manifest.json и текстами.", priority: "P0" },
+  { cap: "Разбор по зонам HTML", bar: "yes", barText: "6 зон", ours: "partial", oursText: "структурные карточки", action: "Добавить FAQ, таблицы, CTA; отделить шаблон.", priority: "P0" },
+  { cap: "Русские леммы", bar: "yes", barText: "Az.Morph / OpenCorpora", ours: "no", oursText: "нет", action: "Проверить на терминах услуги и брендах.", priority: "P0" },
+  { cap: "N-граммы 1–3", bar: "yes", barText: "внутри предложений", ours: "no", oursText: "нет", action: "Считать частоту, DF, зону и контекст.", priority: "P0" },
+  { cap: "TF-IDF, охват, плотность", bar: "yes", barText: "есть", ours: "no", oursText: "нет", action: "Использовать как ориентир, не как норму.", priority: "P1" },
+  { cap: "Облака и графики", bar: "yes", barText: "3 облака", ours: "no", oursText: "нет", action: "Опционально: только если помогает решениям.", priority: "P2" },
+  { cap: "Семантическое сходство фраз", bar: "opt", barText: "E5, опционально", ours: "no", oursText: "нет", action: "Позже, после прозрачного baseline.", priority: "P2" },
+  { cap: "Пересчёт по сохранённому снапшоту", bar: "yes", barText: "есть", ours: "no", oursText: "нет", action: "Нужен для проверяемости без повторной загрузки.", priority: "P1" },
+  { cap: "Сущности и их типы", bar: "no", barText: "нет NER", ours: "partial", oursText: "вручную в карточках", action: "Построить карту понятий с ручной проверкой.", priority: "P0" },
+  { cap: "Триплеты с цитатой", bar: "no", barText: "нет", ours: "no", oursText: "нет", action: "Извлекать утверждения конкурентов с источником.", priority: "P1" },
+  { cap: "Уровни доказательности ключей", bar: "no", barText: "нет", ours: "partial", oursText: "заявлено в методике", action: "Формализовать 3 уровня и показывать в отчёте.", priority: "P0" },
+  { cap: "Матрица интента и покрытия", bar: "no", barText: "сравнение термов", ours: "partial", oursText: "матрица блоков", action: "Расширить до «вопрос × документ».", priority: "P0" },
+  { cap: "Markdown-отчёт", bar: "yes", barText: "ТЗ по зонам", ours: "partial", oursText: "карточки и матрица", action: "Сделать свой отчёт с колонкой решений.", priority: "P0" },
+  { cap: "Тесты и регрессия", bar: "yes", barText: "13 тестов", ours: "no", oursText: "нет", action: "Контрольный набор строк и ожидаемых чисел.", priority: "P1" },
+  { cap: "Лицензия и приватность", bar: "partial", barText: "MIT, ключи BYOK", ours: "no", oursText: "правил нет", action: "Зафиксировать атрибуцию и хранение данных.", priority: "P0" },
+  { cap: "Встроенность в процесс", bar: "no", barText: "отдельный сервис", ours: "partial", oursText: "скилл без этапа", action: "Обновить скилл, карту, схему и гейты.", priority: "P1" }
+];
+
+const targets = [
+  { label: "Полнотекстовые снимки", now: "0", then: "5", note: "с датой и хэшем" },
+  { label: "N-граммы в отчёте", now: "0", then: "топ-100", note: "с DF и контекстом" },
+  { label: "Сущности с источником", now: "0", then: "30", note: "после ручной проверки" },
+  { label: "Триплеты с цитатой", now: "0", then: "20", note: "только утверждения конкурентов" },
+  { label: "Решения по черновику", now: "0 из 10", then: "10 из 10", note: "по местам {{...}}" }
+];
+
+const phases = [
+  { n: "Этап 0", title: "Согласовать схему", time: "сегодня", current: true, items: ["Ответить на 4 решения", "Выбрать пилотные URL", "Зафиксировать место корпуса"], gate: "4 решения приняты; пилотный набор назван." },
+  { n: "Этап 1", title: "Проверить БАР", time: "0,5 дня", items: ["Локальный запуск", "1–2 страницы", "Записать ограничения"], gate: "Понятно, что берём из БАР, а что строим сами." },
+  { n: "Этап 2", title: "Пилотный корпус", time: "1 день", items: ["3–5 снимков", "manifest + зоны", "Ошибки очистки"], gate: "Корпус воспроизводим; ошибки записаны, а не скрыты." },
+  { n: "Этап 3", title: "Сущности и триплеты", time: "1–2 дня", items: ["30 сущностей", "20 триплетов", "Ручная проверка"], gate: "Точность проверена; выдуманных связей нет." },
+  { n: "Этап 4", title: "Матрица и новый текст", time: "1 день", items: ["Покрытие по интентам", "Решения по 10 местам", "Новый черновик"], gate: "Владелец принял решения; старый текст не считается принятым." },
+  { n: "Этап 5", title: "Встроить в процесс", time: "0,5 дня", items: ["Скилл и методика", "Карта и схема", "Гейт следующего цикла"], gate: "Следующая заявка идёт по обновлённому этапу." }
+];
+
+const decisions = [
+  {
+    id: "d1", title: "Как использовать БАР",
+    why: "От этого зависит, пишем ли мы свой анализатор или используем готовый.",
+    options: [
+      { id: "a", label: "Внешний локальный инструмент", desc: "Запускаем БАР у себя, переносим отчёт в проект. Код не меняем.", rec: true },
+      { id: "b", label: "Форк и доработка", desc: "Добавляем сущности и триплеты прямо в БАР. Дольше, зато один интерфейс." },
+      { id: "c", label: "Только идеи", desc: "Повторяем подход в своём контуре. Больше контроля, но и больше работы." }
+    ]
+  },
+  {
+    id: "d2", title: "Чем делать сущности и триплеты",
+    why: "В БАР этого нет. Нужен отдельный слой, который читает корпус и не ломает основной отчёт.",
+    options: [
+      { id: "a", label: "Python-надстройка", desc: "Отдельный скрипт: Natasha/pymorphy, JSON корпуса на входе, отчёт на выходе.", rec: true },
+      { id: "b", label: "Расширение форка БАР", desc: "Всё на TypeScript в одном приложении. Сложнее поддерживать NLP-часть." },
+      { id: "c", label: "Вручную + LLM в чате", desc: "Быстро для пилота, но воспроизводимость ниже. Каждый вывод проверяется глазами." }
+    ]
+  },
+  {
+    id: "d3", title: "Где хранить корпус",
+    why: "Нужен баланс между проверяемостью и весом репозитория.",
+    options: [
+      { id: "a", label: "Текст и manifest — в Git, сырой HTML — вне Git", desc: "Проверяемость есть, репозиторий не разрастается.", rec: true },
+      { id: "b", label: "Всё в Git", desc: "Максимальная воспроизводимость, но сотни килобайт HTML на каждую страницу." },
+      { id: "c", label: "Всё вне Git", desc: "Легко, но отчёт перестаёт быть проверяемым из репозитория." }
+    ]
+  },
+  {
+    id: "d4", title: "Какие URL взять в пилот",
+    why: "Пилот нужен для проверки метода, а не для полного анализа всех 13 страниц.",
+    options: [
+      { id: "a", label: "5 из уже выбранных 13", desc: "Не меняет согласованный список. Меньше локального контекста.", rec: false },
+      { id: "b", label: "3 из 13 + 2 брестских из шортлиста", desc: "Добавляет прямых земляков: FreeStyle и МНОУС. Нужно ваше разрешение.", rec: true },
+      { id: "c", label: "Только 3 брестских", desc: "Максимально близко к рынку, но мало сравнения структур." }
+    ]
+  }
+];
+
+const state = { active: "check", capFilter: "all" };
+
+function el(id) { return document.getElementById(id); }
+function escapeHtml(value) {
+  return String(value).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+}
+function statusChip(status) {
+  const map = {
+    ref: ["c-ref", "есть референс в БАР"],
+    partial: ["c-partial", "частично вручную"],
+    gap: ["c-gap", "нужно построить"],
+    decision: ["c-decision", "нужно решение"]
+  };
+  const item = map[status] || ["c-none", "не указано"];
+  return '<span class="chip ' + item[0] + '">' + item[1] + "</span>";
+}
+
+function renderKpis() {
+  const ref = works.filter((w) => w.status === "ref").length;
+  const partial = works.filter((w) => w.status === "partial").length;
+  const gap = works.filter((w) => w.status === "gap").length;
+  const decision = works.filter((w) => w.status === "decision").length;
+  const barYes = capabilities.filter((c) => c.bar === "yes").length;
+  const barNo = capabilities.filter((c) => c.bar === "no").length;
+  const kpis = [
+    { b: "13", s: "карточек конкурентов — структурные пересказы, не корпус" },
+    { b: "0", s: "полнотекстовых снимков в проекте" },
+    { b: "10", s: "открытых мест {{...}} в черновике страницы" },
+    { b: barYes + " из " + capabilities.length, s: "возможностей уже есть в БАР; " + barNo + " отсутствуют" }
+  ];
+  el("kpis").innerHTML = kpis.map((k) => '<div class="kpi"><b>' + k.b + "</b><span>" + k.s + "</span></div>").join("");
+  const summary = el("mapTitle");
+  if (summary) summary.textContent = "Карта работ: " + works.length + " шагов · в БАР: " + ref + " · частично: " + partial + " · построить: " + gap + " · решений: " + decision;
+}
+
+function renderFlow() {
+  el("flow").innerHTML = works.map((w) =>
+    '<button type="button" class="work st-' + w.status + '" data-work="' + w.id + '" aria-current="' + (w.id === state.active) + '">' +
+      '<span class="num">' + w.n + "</span>" +
+      '<span class="body">' +
+        '<span class="top"><span class="wt">' + escapeHtml(w.title) + "</span>" + statusChip(w.status) + "</span>" +
+        '<span class="short">' + escapeHtml(w.short) + "</span>" +
+        '<span class="meta"><span>' + w.priority + '</span><span>объём ' + w.effort + "</span></span>" +
+      "</span>" +
+    "</button>"
+  ).join("");
+  el("flow").querySelectorAll("[data-work]").forEach((node) => {
+    node.addEventListener("click", () => {
+      state.active = node.dataset.work;
+      renderFlow();
+      renderDetail();
+      const selected = el("flow").querySelector('[data-work="' + state.active + '"]');
+      if (selected) selected.focus({ preventScroll: true });
+    });
+  });
+}
+
+function renderDetail() {
+  const w = works.find((item) => item.id === state.active) || works[0];
+  el("detail").innerHTML =
+    '<div class="detail-head">' +
+      '<span class="chip c-none">Шаг ' + w.n + " из " + works.length + " · " + w.priority + " · объём " + w.effort + "</span> " + statusChip(w.status) +
+      "<h3>" + escapeHtml(w.title) + "</h3>" +
+    "</div>" +
+    '<div class="detail-body">' +
+      '<p class="lead">' + escapeHtml(w.short) + "</p>" +
+      '<dl class="dl">' +
+        '<div class="bar-box"><dt>Что даёт БАР</dt><dd>' + escapeHtml(w.bar) + "</dd></div>" +
+        '<div class="need-box"><dt>Что нужно сделать у нас</dt><dd>' + escapeHtml(w.need) + "</dd></div>" +
+        '<div class="out-box"><dt>Результат</dt><dd><code>' + escapeHtml(w.out) + "</code></dd></div>" +
+        '<div class="gate-box"><dt>Готово, когда</dt><dd>' + escapeHtml(w.done) + "</dd></div>" +
+        '<div><dt>Зависит от</dt><dd>' + escapeHtml(w.dep) + "</dd></div>" +
+        '<div class="risk-box"><dt>Риск / ограничение</dt><dd>' + escapeHtml(w.risk) + "</dd></div>" +
+      "</dl>" +
+    "</div>";
+}
+
+function renderTargets() {
+  el("targets").innerHTML = targets.map((t) =>
+    '<div class="target"><div class="label">' + escapeHtml(t.label) + "</div>" +
+    '<div class="nums"><span class="now">' + escapeHtml(t.now) + '</span><span class="arrow">→</span><span class="then">' + escapeHtml(t.then) + "</span></div>" +
+    "<small>" + escapeHtml(t.note) + "</small></div>"
+  ).join("");
+}
+
+function barChip(value) {
+  if (value === "yes") return '<span class="chip c-ref">да</span>';
+  if (value === "opt") return '<span class="chip c-opt">опционально</span>';
+  if (value === "partial") return '<span class="chip c-partial">частично</span>';
+  return '<span class="chip c-gap">нет</span>';
+}
+function oursChip(value) {
+  if (value === "yes") return '<span class="chip c-ref">есть</span>';
+  if (value === "partial") return '<span class="chip c-partial">частично</span>';
+  return '<span class="chip c-gap">нет</span>';
+}
+function renderCapFilters() {
+  const filters = [
+    ["all", "Все " + capabilities.length],
+    ["p0", "P0"],
+    ["p1", "P1"],
+    ["p2", "P2"],
+    ["absent", "Нет и в БАР"]
+  ];
+  el("capFilters").innerHTML = filters.map(([key, label]) =>
+    '<button type="button" data-cap-filter="' + key + '" aria-pressed="' + (state.capFilter === key) + '">' + label + "</button>"
+  ).join("");
+  el("capFilters").querySelectorAll("[data-cap-filter]").forEach((button) => {
+    button.addEventListener("click", () => {
+      state.capFilter = button.dataset.capFilter;
+      renderCapFilters();
+      renderCaps();
+    });
+  });
+}
+function renderCaps() {
+  const list = capabilities.filter((c) => {
+    if (state.capFilter === "all") return true;
+    if (state.capFilter === "absent") return c.bar === "no";
+    return c.priority.toLowerCase() === state.capFilter;
+  });
+  el("capRows").innerHTML = list.map((c) =>
+    "<tr>" +
+      '<td class="cap">' + escapeHtml(c.cap) + "</td>" +
+      "<td>" + barChip(c.bar) + '<span class="who">' + escapeHtml(c.barText) + "</span></td>" +
+      "<td>" + oursChip(c.ours) + '<span class="who">' + escapeHtml(c.oursText) + "</span></td>" +
+      "<td>" + escapeHtml(c.action) + "</td>" +
+      '<td><span class="prio ' + c.priority.toLowerCase() + '">' + c.priority + "</span></td>" +
+    "</tr>"
+  ).join("");
+  el("capCount").textContent = "Показано " + list.length + " из " + capabilities.length + " возможностей.";
+}
+
+function renderPhases() {
+  el("road").innerHTML = phases.map((p) =>
+    '<article class="phase' + (p.current ? " current" : "") + '">' +
+      '<div class="pn">' + escapeHtml(p.n) + " · " + escapeHtml(p.time) + "</div>" +
+      "<h3>" + escapeHtml(p.title) + "</h3>" +
+      "<ul>" + p.items.map((item) => "<li>" + escapeHtml(item) + "</li>").join("") + "</ul>" +
+      '<span class="gate"><b>Гейт</b>' + escapeHtml(p.gate) + "</span>" +
+    "</article>"
+  ).join("");
+}
+
+function loadChoices() {
+  try {
+    const raw = localStorage.getItem("zavod-text-scheme-decisions");
+    return raw ? JSON.parse(raw) : {};
+  } catch (error) { return {}; }
+}
+function saveChoices(choices) {
+  try { localStorage.setItem("zavod-text-scheme-decisions", JSON.stringify(choices)); } catch (error) { /* локальное сохранение необязательно */ }
+}
+let choices = loadChoices();
+
+function renderDecisions() {
+  el("decisionsList").innerHTML = decisions.map((d) => {
+    if (!d.options.some((o) => o.id === choices[d.id])) {
+      const rec = d.options.find((o) => o.rec) || d.options[0];
+      choices[d.id] = rec.id;
+    }
+    return '<article class="decision" data-decision="' + d.id + '">' +
+      "<h3>" + escapeHtml(d.title) + "</h3>" +
+      '<p class="why">' + escapeHtml(d.why) + "</p>" +
+      d.options.map((o) =>
+        '<label class="opt"><input type="radio" name="' + d.id + '" value="' + o.id + '"' + (choices[d.id] === o.id ? " checked" : "") + ">" +
+          '<span class="txt"><b>' + escapeHtml(o.label) + (o.rec ? '<span class="rec">рекомендую</span>' : "") + "</b><small>" + escapeHtml(o.desc) + "</small></span>" +
+        "</label>"
+      ).join("") +
+    "</article>";
+  }).join("");
+  el("decisionsList").querySelectorAll("input[type=radio]").forEach((input) => {
+    input.addEventListener("change", () => {
+      choices[input.name] = input.value;
+      saveChoices(choices);
+      updateDecCount();
+    });
+  });
+  updateDecCount();
+}
+function updateDecCount() {
+  const answered = decisions.filter((d) => choices[d.id]).length;
+  el("decCount").textContent = "Заполнено " + answered + " из " + decisions.length + ": по умолчанию выбраны рекомендованные варианты — их можно изменить.";
+}
+
+function summaryText() {
+  const lines = ["Временная схема текстового анализа конкурентов, 14.12.2026.", "Решения:"];
+  decisions.forEach((d, index) => {
+    const option = d.options.find((o) => o.id === choices[d.id]);
+    lines.push((index + 1) + ". " + d.title + " — " + (option ? option.label : "не выбрано"));
+  });
+  lines.push("Следующий шаг: этап 1 — локальная проверка БАР и пилотный корпус.");
+  return lines.join("\n");
+}
+function showToast(text) {
+  const toast = el("toast");
+  toast.textContent = text;
+  toast.classList.add("show");
+  clearTimeout(showToast.timer);
+  showToast.timer = setTimeout(() => toast.classList.remove("show"), 2600);
+}
+async function copySummary() {
+  const text = summaryText();
+  try {
+    await navigator.clipboard.writeText(text);
+    showToast("Решения скопированы — вставьте их в чат.");
+  } catch (error) {
+    const area = document.createElement("textarea");
+    area.value = text;
+    area.setAttribute("readonly", "");
+    area.style.position = "fixed";
+    area.style.opacity = "0";
+    document.body.appendChild(area);
+    area.select();
+    try { document.execCommand("copy"); showToast("Решения скопированы — вставьте их в чат."); }
+    catch (fallbackError) { showToast("Не удалось скопировать. Выделите текст вручную."); }
+    document.body.removeChild(area);
+  }
+}
+
+el("printBtn").addEventListener("click", () => window.print());
+el("copyBtn").addEventListener("click", copySummary);
+el("resetBtn").addEventListener("click", () => {
+  choices = {};
+  try { localStorage.removeItem("zavod-text-scheme-decisions"); } catch (error) { /* ignore */ }
+  renderDecisions();
+  showToast("Выбор сброшен к рекомендациям.");
+});
+
+renderKpis();
+renderFlow();
+renderDetail();
+renderTargets();
+renderCapFilters();
+renderCaps();
+renderPhases();
+renderDecisions();
+</script>
+</body>
+</html>
