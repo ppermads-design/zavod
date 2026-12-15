@@ -1,0 +1,74 @@
+{
+  "pilot": "voloskovaya-text-analysis-2026-12-14",
+  "analysis_run": "2026-12-14",
+  "source_texts_committed": false,
+  "note": "Тексты конкурентов не коммитятся в публичный репозиторий. Здесь только метаданные; для повторного расчёта нужен новый сбор страниц.",
+  "documents": [
+    {
+      "id": "barishni",
+      "name": "Студия «Барышни»",
+      "city": "Минск",
+      "url": "https://permanent-barishni.by/uslugi/voloskovaya",
+      "words": 735,
+      "content_words": 542,
+      "unique_lemmas": 250,
+      "headings": 18,
+      "completeness": "реконструкция по структуре и выдержкам; не дословная копия"
+    },
+    {
+      "id": "gudlab",
+      "name": "GUD LAB",
+      "city": "Минск",
+      "url": "https://permanent-gudlab.by/permanentnyj-makiyazh/tatuazh-brovej-v-voloskovoj-tehnike/",
+      "words": 354,
+      "content_words": 263,
+      "unique_lemmas": 152,
+      "headings": 4,
+      "completeness": "вся страница"
+    },
+    {
+      "id": "enibrow",
+      "name": "EniBrow",
+      "city": "Москва",
+      "url": "https://enibrow.ru/tatuazh-brovei/voloskovyj-tatuazh-brovej/",
+      "words": 298,
+      "content_words": 220,
+      "unique_lemmas": 148,
+      "headings": 5,
+      "completeness": "первый содержательный блок; страница продолжается"
+    },
+    {
+      "id": "facultet",
+      "name": "Факультет Красоты",
+      "city": "Москва",
+      "url": "https://facultetkrasoti.ru/voloskovyj-permanentnyj-makiyazh-brovey",
+      "words": 546,
+      "content_words": 414,
+      "unique_lemmas": 210,
+      "headings": 15,
+      "completeness": "основной блок; страница продолжается"
+    },
+    {
+      "id": "dobryakova",
+      "name": "Студия Добряковой",
+      "city": "Санкт-Петербург",
+      "url": "https://dobryakovastudio.ru/tatuazh-brovey/voloskovy",
+      "words": 681,
+      "content_words": 516,
+      "unique_lemmas": 290,
+      "headings": 9,
+      "completeness": "основной блок; страница продолжается"
+    },
+    {
+      "id": "own-public",
+      "name": "Наша страница (публичная часть)",
+      "city": "Брест",
+      "url": "local://own-public",
+      "words": 395,
+      "content_words": 285,
+      "unique_lemmas": 141,
+      "headings": 0,
+      "completeness": "публичная часть черновика без редакторских пометок"
+    }
+  ]
+}

@@ -1,0 +1,361 @@
+﻿source_url,representation,n,phrase,count_in_page,document_frequency,tfidf_relative_within_ngram_order
+https://permanent-barishni.by/uslugi/voloskovaya,surface,2,волосковая техника,15,5,0.05076909
+https://permanent-barishni.by/uslugi/voloskovaya,surface,3,коррекция через недель,6,1,0.04120908
+https://permanent-barishni.by/uslugi/voloskovaya,surface,1,года,9,1,0.03693054
+https://permanent-barishni.by/uslugi/voloskovaya,surface,1,техника,18,6,0.03278689
+https://permanent-barishni.by/uslugi/voloskovaya,surface,1,byn,10,3,0.0284083
+https://permanent-barishni.by/uslugi/voloskovaya,surface,3,волосковая техника бровей,5,2,0.02816003
+https://permanent-barishni.by/uslugi/voloskovaya,surface,1,волосковая,15,6,0.0273224
+https://permanent-barishni.by/uslugi/voloskovaya,surface,1,брови,15,6,0.0273224
+https://permanent-barishni.by/uslugi/voloskovaya,surface,2,техника бровей,5,2,0.02708648
+https://permanent-barishni.by/uslugi/voloskovaya,surface,2,пудровое напыление,5,2,0.02708648
+https://permanent-barishni.by/uslugi/voloskovaya,surface,1,минске,6,1,0.02462036
+https://permanent-barishni.by/uslugi/voloskovaya,surface,1,недель,6,1,0.02462036
+https://permanent-barishni.by/uslugi/voloskovaya,surface,1,кожа,6,1,0.02462036
+https://permanent-barishni.by/uslugi/voloskovaya,surface,3,дней без корочек,3,1,0.02060454
+https://permanent-barishni.by/uslugi/voloskovaya,surface,1,лучше,5,1,0.02051697
+https://permanent-barishni.by/uslugi/voloskovaya,surface,2,держится года,3,1,0.01981903
+https://permanent-barishni.by/uslugi/voloskovaya,surface,2,гомеле byn,3,1,0.01981903
+https://permanent-barishni.by/uslugi/voloskovaya,surface,1,цвет,6,3,0.01704498
+https://permanent-barishni.by/uslugi/voloskovaya,surface,1,эскиз,5,2,0.01682421
+https://permanent-barishni.by/uslugi/voloskovaya,surface,1,пудровое,5,2,0.01682421
+https://permanent-barishni.by/uslugi/voloskovaya,surface,1,напыление,5,2,0.01682421
+https://permanent-barishni.by/uslugi/voloskovaya,surface,1,держится,4,1,0.01641357
+https://permanent-barishni.by/uslugi/voloskovaya,surface,1,гомеле,4,1,0.01641357
+https://permanent-barishni.by/uslugi/voloskovaya,surface,1,бровей,9,6,0.01639344
+https://permanent-barishni.by/uslugi/voloskovaya,surface,1,коррекция,7,5,0.01471595
+https://permanent-barishni.by/uslugi/voloskovaya,surface,1,штрихи,5,3,0.01420415
+https://permanent-barishni.by/uslugi/voloskovaya,surface,3,напыление или комбинированная,2,1,0.01373636
+https://permanent-barishni.by/uslugi/voloskovaya,surface,3,старый тёмный татуаж,2,1,0.01373636
+https://permanent-barishni.by/uslugi/voloskovaya,surface,3,первые дни брови,2,1,0.01373636
+https://permanent-barishni.by/uslugi/voloskovaya,surface,3,дни брови ярче,2,1,0.01373636
+https://permanent-gudlab.by/permanentnyj-makiyazh/tatuazh-brovej-v-voloskovoj-tehnike/,surface,3,смешанная и пудровая,4,1,0.05776315
+https://permanent-gudlab.by/permanentnyj-makiyazh/tatuazh-brovej-v-voloskovoj-tehnike/,surface,2,гиперреализм смешанная,4,1,0.05596927
+https://permanent-gudlab.by/permanentnyj-makiyazh/tatuazh-brovej-v-voloskovoj-tehnike/,surface,1,гиперреализм,6,1,0.0502475
+https://permanent-gudlab.by/permanentnyj-makiyazh/tatuazh-brovej-v-voloskovoj-tehnike/,surface,3,осветление и удаление,3,1,0.04332236
+https://permanent-gudlab.by/permanentnyj-makiyazh/tatuazh-brovej-v-voloskovoj-tehnike/,surface,2,удаление перманента,3,1,0.04197695
+https://permanent-gudlab.by/permanentnyj-makiyazh/tatuazh-brovej-v-voloskovoj-tehnike/,surface,1,смешанная,4,1,0.03349833
+https://permanent-gudlab.by/permanentnyj-makiyazh/tatuazh-brovej-v-voloskovoj-tehnike/,surface,1,пудровая,4,1,0.03349833
+https://permanent-gudlab.by/permanentnyj-makiyazh/tatuazh-brovej-v-voloskovoj-tehnike/,surface,1,студии,5,3,0.02898914
+https://permanent-gudlab.by/permanentnyj-makiyazh/tatuazh-brovej-v-voloskovoj-tehnike/,surface,3,волосковый гиперреализм смешанная,2,1,0.02888158
+https://permanent-gudlab.by/permanentnyj-makiyazh/tatuazh-brovej-v-voloskovoj-tehnike/,surface,3,работы в техниках,2,1,0.02888158
+https://permanent-gudlab.by/permanentnyj-makiyazh/tatuazh-brovej-v-voloskovoj-tehnike/,surface,3,техниках гиперреализм смешанная,2,1,0.02888158
+https://permanent-gudlab.by/permanentnyj-makiyazh/tatuazh-brovej-v-voloskovoj-tehnike/,surface,2,живые брови,2,1,0.02798463
+https://permanent-gudlab.by/permanentnyj-makiyazh/tatuazh-brovej-v-voloskovoj-tehnike/,surface,2,топ-мастера студии,2,1,0.02798463
+https://permanent-gudlab.by/permanentnyj-makiyazh/tatuazh-brovej-v-voloskovoj-tehnike/,surface,2,повышение квалификации,2,1,0.02798463
+https://permanent-gudlab.by/permanentnyj-makiyazh/tatuazh-brovej-v-voloskovoj-tehnike/,surface,2,волосковый гиперреализм,2,1,0.02798463
+https://permanent-gudlab.by/permanentnyj-makiyazh/tatuazh-brovej-v-voloskovoj-tehnike/,surface,2,пудровая техники,2,1,0.02798463
+https://permanent-gudlab.by/permanentnyj-makiyazh/tatuazh-brovej-v-voloskovoj-tehnike/,surface,2,коррекция осветление,2,1,0.02798463
+https://permanent-gudlab.by/permanentnyj-makiyazh/tatuazh-brovej-v-voloskovoj-tehnike/,surface,2,техниках гиперреализм,2,1,0.02798463
+https://permanent-gudlab.by/permanentnyj-makiyazh/tatuazh-brovej-v-voloskovoj-tehnike/,surface,1,топ-мастера,3,1,0.02512375
+https://permanent-gudlab.by/permanentnyj-makiyazh/tatuazh-brovej-v-voloskovoj-tehnike/,surface,1,осветление,3,1,0.02512375
+https://permanent-gudlab.by/permanentnyj-makiyazh/tatuazh-brovej-v-voloskovoj-tehnike/,surface,1,перманента,3,2,0.02060183
+https://permanent-gudlab.by/permanentnyj-makiyazh/tatuazh-brovej-v-voloskovoj-tehnike/,surface,1,техника,5,6,0.01858736
+https://permanent-gudlab.by/permanentnyj-makiyazh/tatuazh-brovej-v-voloskovoj-tehnike/,surface,1,топ-мастер,3,3,0.01739348
+https://permanent-gudlab.by/permanentnyj-makiyazh/tatuazh-brovej-v-voloskovoj-tehnike/,surface,1,коррекция,4,5,0.01716209
+https://permanent-gudlab.by/permanentnyj-makiyazh/tatuazh-brovej-v-voloskovoj-tehnike/,surface,1,живые,2,1,0.01674917
+https://permanent-gudlab.by/permanentnyj-makiyazh/tatuazh-brovej-v-voloskovoj-tehnike/,surface,1,быстрое,2,1,0.01674917
+https://permanent-gudlab.by/permanentnyj-makiyazh/tatuazh-brovej-v-voloskovoj-tehnike/,surface,1,эстетику,2,1,0.01674917
+https://permanent-gudlab.by/permanentnyj-makiyazh/tatuazh-brovej-v-voloskovoj-tehnike/,surface,1,многих,2,1,0.01674917
+https://permanent-gudlab.by/permanentnyj-makiyazh/tatuazh-brovej-v-voloskovoj-tehnike/,surface,1,растут,2,1,0.01674917
+https://permanent-gudlab.by/permanentnyj-makiyazh/tatuazh-brovej-v-voloskovoj-tehnike/,surface,1,повышение,2,1,0.01674917
+https://enibrow.ru/tatuazh-brovei/voloskovyj-tatuazh-brovej/,surface,2,волосковый татуаж,4,3,0.04520625
+https://enibrow.ru/tatuazh-brovei/voloskovyj-tatuazh-brovej/,surface,1,акция,4,1,0.04022791
+https://enibrow.ru/tatuazh-brovei/voloskovyj-tatuazh-brovej/,surface,3,бровей в москве,2,1,0.03465789
+https://enibrow.ru/tatuazh-brovei/voloskovyj-tatuazh-brovej/,surface,1,волосковый,5,4,0.02983197
+https://enibrow.ru/tatuazh-brovei/voloskovyj-tatuazh-brovej/,surface,1,бровей,6,6,0.02678571
+https://enibrow.ru/tatuazh-brovei/voloskovyj-tatuazh-brovej/,surface,1,особенно,3,2,0.0247406
+https://enibrow.ru/tatuazh-brovei/voloskovyj-tatuazh-brovej/,surface,1,коже,3,2,0.0247406
+https://enibrow.ru/tatuazh-brovei/voloskovyj-tatuazh-brovej/,surface,3,волосковый татуаж бровей,2,3,0.02399409
+https://enibrow.ru/tatuazh-brovei/voloskovyj-tatuazh-brovej/,surface,1,техника,5,6,0.02232143
+https://enibrow.ru/tatuazh-brovei/voloskovyj-tatuazh-brovej/,surface,1,татуаж,4,5,0.02060983
+https://enibrow.ru/tatuazh-brovei/voloskovyj-tatuazh-brovej/,surface,1,вручную,2,1,0.02011396
+https://enibrow.ru/tatuazh-brovei/voloskovyj-tatuazh-brovej/,surface,1,плюсы,2,1,0.02011396
+https://enibrow.ru/tatuazh-brovei/voloskovyj-tatuazh-brovej/,surface,1,скидка,2,1,0.02011396
+https://enibrow.ru/tatuazh-brovei/voloskovyj-tatuazh-brovej/,surface,1,зоны,2,1,0.02011396
+https://enibrow.ru/tatuazh-brovei/voloskovyj-tatuazh-brovej/,surface,2,татуаж бровей,2,4,0.01936916
+https://enibrow.ru/tatuazh-brovei/voloskovyj-tatuazh-brovej/,surface,2,волосковой техники,2,4,0.01936916
+https://enibrow.ru/tatuazh-brovei/voloskovyj-tatuazh-brovej/,surface,1,мастер,4,6,0.01785714
+https://enibrow.ru/tatuazh-brovei/voloskovyj-tatuazh-brovej/,surface,3,москве особенность метода,1,1,0.01732895
+https://enibrow.ru/tatuazh-brovei/voloskovyj-tatuazh-brovej/,surface,3,метода в имитации,1,1,0.01732895
+https://enibrow.ru/tatuazh-brovei/voloskovyj-tatuazh-brovej/,surface,3,имитации настоящих волосков,1,1,0.01732895
+https://enibrow.ru/tatuazh-brovei/voloskovyj-tatuazh-brovej/,surface,3,волосков каждая линия,1,1,0.01732895
+https://enibrow.ru/tatuazh-brovei/voloskovyj-tatuazh-brovej/,surface,3,линия прорисовывается вручную,1,1,0.01732895
+https://enibrow.ru/tatuazh-brovei/voloskovyj-tatuazh-brovej/,surface,3,вручную с учётом,1,1,0.01732895
+https://enibrow.ru/tatuazh-brovei/voloskovyj-tatuazh-brovej/,surface,3,учётом роста ваших,1,1,0.01732895
+https://enibrow.ru/tatuazh-brovei/voloskovyj-tatuazh-brovej/,surface,3,роста ваших бровей,1,1,0.01732895
+https://enibrow.ru/tatuazh-brovei/voloskovyj-tatuazh-brovej/,surface,3,стоимость от руб,1,1,0.01732895
+https://enibrow.ru/tatuazh-brovei/voloskovyj-tatuazh-brovej/,surface,3,стойкость от месяцев,1,1,0.01732895
+https://enibrow.ru/tatuazh-brovei/voloskovyj-tatuazh-brovej/,surface,3,такое волосковый татуаж,1,1,0.01732895
+https://enibrow.ru/tatuazh-brovei/voloskovyj-tatuazh-brovej/,surface,3,татуаж это техника,1,1,0.01732895
+https://enibrow.ru/tatuazh-brovei/voloskovyj-tatuazh-brovej/,surface,3,макияжа при которой,1,1,0.01732895
+https://facultetkrasoti.ru/voloskovyj-permanentnyj-makiyazh-brovey,surface,1,бровей,22,6,0.05250597
+https://facultetkrasoti.ru/voloskovyj-permanentnyj-makiyazh-brovey,surface,2,бровей руб,4,1,0.03374926
+https://facultetkrasoti.ru/voloskovyj-permanentnyj-makiyazh-brovey,surface,1,руб,10,4,0.03189671
+https://facultetkrasoti.ru/voloskovyj-permanentnyj-makiyazh-brovey,surface,1,техника,12,6,0.02863962
+https://facultetkrasoti.ru/voloskovyj-permanentnyj-makiyazh-brovey,surface,1,татуажа,7,3,0.02605563
+https://facultetkrasoti.ru/voloskovyj-permanentnyj-makiyazh-brovey,surface,2,руб удаление,3,1,0.02531194
+https://facultetkrasoti.ru/voloskovyj-permanentnyj-makiyazh-brovey,surface,2,аппаратный метод,3,1,0.02531194
+https://facultetkrasoti.ru/voloskovyj-permanentnyj-makiyazh-brovey,surface,2,волосковый татуаж,4,3,0.02336503
+https://facultetkrasoti.ru/voloskovyj-permanentnyj-makiyazh-brovey,surface,1,хочет,4,1,0.02150609
+https://facultetkrasoti.ru/voloskovyj-permanentnyj-makiyazh-brovey,surface,3,перманентного макияжа бровей,3,2,0.02148021
+https://facultetkrasoti.ru/voloskovyj-permanentnyj-makiyazh-brovey,surface,2,макияжа бровей,3,2,0.02075616
+https://facultetkrasoti.ru/voloskovyj-permanentnyj-makiyazh-brovey,surface,2,татуаж бровей,4,4,0.02002206
+https://facultetkrasoti.ru/voloskovyj-permanentnyj-makiyazh-brovey,surface,2,волосковой технике,4,4,0.02002206
+https://facultetkrasoti.ru/voloskovyj-permanentnyj-makiyazh-brovey,surface,1,метод,7,5,0.01928175
+https://facultetkrasoti.ru/voloskovyj-permanentnyj-makiyazh-brovey,surface,3,волосковый татуаж бровей,3,3,0.01813507
+https://facultetkrasoti.ru/voloskovyj-permanentnyj-makiyazh-brovey,surface,1,бесплатно,4,2,0.0176353
+https://facultetkrasoti.ru/voloskovyj-permanentnyj-makiyazh-brovey,surface,2,волоскового татуажа,3,3,0.01752377
+https://facultetkrasoti.ru/voloskovyj-permanentnyj-makiyazh-brovey,surface,3,естественного и аккуратного,2,1,0.01746328
+https://facultetkrasoti.ru/voloskovyj-permanentnyj-makiyazh-brovey,surface,3,аккуратного вида бровей,2,1,0.01746328
+https://facultetkrasoti.ru/voloskovyj-permanentnyj-makiyazh-brovey,surface,3,волосковая аппаратная техника,2,1,0.01746328
+https://facultetkrasoti.ru/voloskovyj-permanentnyj-makiyazh-brovey,surface,3,тех кто хочет,2,1,0.01746328
+https://facultetkrasoti.ru/voloskovyj-permanentnyj-makiyazh-brovey,surface,3,руб удаление татуажа,2,1,0.01746328
+https://facultetkrasoti.ru/voloskovyj-permanentnyj-makiyazh-brovey,surface,3,техники волоскового татуажа,2,1,0.01746328
+https://facultetkrasoti.ru/voloskovyj-permanentnyj-makiyazh-brovey,surface,2,аккуратного вида,2,1,0.01687463
+https://facultetkrasoti.ru/voloskovyj-permanentnyj-makiyazh-brovey,surface,2,вида бровей,2,1,0.01687463
+https://facultetkrasoti.ru/voloskovyj-permanentnyj-makiyazh-brovey,surface,2,волосковая аппаратная,2,1,0.01687463
+https://facultetkrasoti.ru/voloskovyj-permanentnyj-makiyazh-brovey,surface,2,удаление татуажа,2,1,0.01687463
+https://facultetkrasoti.ru/voloskovyj-permanentnyj-makiyazh-brovey,surface,2,процедуры бесплатно,2,1,0.01687463
+https://facultetkrasoti.ru/voloskovyj-permanentnyj-makiyazh-brovey,surface,2,техники волоскового,2,1,0.01687463
+https://facultetkrasoti.ru/voloskovyj-permanentnyj-makiyazh-brovey,surface,2,восточная техника,2,1,0.01687463
+https://dobryakovastudio.ru/tatuazh-brovey/voloskovy,surface,1,бровей,15,6,0.02946955
+https://dobryakovastudio.ru/tatuazh-brovey/voloskovy,surface,3,перманентный макияж бровей,4,1,0.02747272
+https://dobryakovastudio.ru/tatuazh-brovey/voloskovy,surface,2,макияж бровей,4,1,0.02689866
+https://dobryakovastudio.ru/tatuazh-brovey/voloskovy,surface,1,татуажа,7,3,0.02144855
+https://dobryakovastudio.ru/tatuazh-brovey/voloskovy,surface,2,перманентный макияж,6,5,0.02067136
+https://dobryakovastudio.ru/tatuazh-brovey/voloskovy,surface,2,перманентного макияжа,6,6,0.01791045
+https://dobryakovastudio.ru/tatuazh-brovey/voloskovy,surface,3,волосковый перманентный макияж,3,2,0.01689602
+https://dobryakovastudio.ru/tatuazh-brovey/voloskovy,surface,2,волосковый перманентный,3,2,0.01654297
+https://dobryakovastudio.ru/tatuazh-brovey/voloskovy,surface,1,татуаж,7,5,0.01587241
+https://dobryakovastudio.ru/tatuazh-brovey/voloskovy,surface,1,волосковый,6,4,0.01575409
+https://dobryakovastudio.ru/tatuazh-brovey/voloskovy,surface,2,волосковый татуаж,3,3,0.01396671
+https://dobryakovastudio.ru/tatuazh-brovey/voloskovy,surface,1,мастер,7,6,0.01375246
+https://dobryakovastudio.ru/tatuazh-brovey/voloskovy,surface,3,мастер вводит пигмент,2,1,0.01373636
+https://dobryakovastudio.ru/tatuazh-brovey/voloskovy,surface,3,волосковой технике способен,2,1,0.01373636
+https://dobryakovastudio.ru/tatuazh-brovey/voloskovy,surface,3,кожи в области,2,1,0.01373636
+https://dobryakovastudio.ru/tatuazh-brovey/voloskovy,surface,1,перманентный,6,5,0.01360492
+https://dobryakovastudio.ru/tatuazh-brovey/voloskovy,surface,1,макияж,6,5,0.01360492
+https://dobryakovastudio.ru/tatuazh-brovey/voloskovy,surface,1,форму,6,5,0.01360492
+https://dobryakovastudio.ru/tatuazh-brovey/voloskovy,surface,2,мастер вводит,2,1,0.01344933
+https://dobryakovastudio.ru/tatuazh-brovey/voloskovy,surface,2,вводит пигмент,2,1,0.01344933
+https://dobryakovastudio.ru/tatuazh-brovey/voloskovy,surface,2,технике способен,2,1,0.01344933
+https://dobryakovastudio.ru/tatuazh-brovey/voloskovy,surface,2,обработка кожи,2,1,0.01344933
+https://dobryakovastudio.ru/tatuazh-brovey/voloskovy,surface,1,недостатки,3,1,0.01327758
+https://dobryakovastudio.ru/tatuazh-brovey/voloskovy,surface,1,период,3,1,0.01327758
+https://dobryakovastudio.ru/tatuazh-brovey/voloskovy,surface,1,исправить,3,1,0.01327758
+https://dobryakovastudio.ru/tatuazh-brovey/voloskovy,surface,1,средства,3,1,0.01327758
+https://dobryakovastudio.ru/tatuazh-brovey/voloskovy,surface,2,волосковой технике,3,4,0.01196841
+https://dobryakovastudio.ru/tatuazh-brovey/voloskovy,surface,2,татуаж бровей,3,4,0.01196841
+https://dobryakovastudio.ru/tatuazh-brovey/voloskovy,surface,1,перманентного,6,6,0.01178782
+https://dobryakovastudio.ru/tatuazh-brovey/voloskovy,surface,1,макияжа,6,6,0.01178782
+local://own-public,surface,3,аппаратная волосковая техника,4,1,0.05269621
+local://own-public,surface,2,аппаратная волосковая,4,1,0.04793113
+local://own-public,surface,1,byn,8,3,0.0427292
+local://own-public,surface,2,волосковая техника,6,5,0.0368346
+local://own-public,surface,3,волосковая техника бровей,3,2,0.03240873
+local://own-public,surface,1,технику,7,4,0.03203872
+local://own-public,surface,2,техника бровей,3,2,0.02947816
+local://own-public,surface,2,стоит byn,3,2,0.02947816
+local://own-public,surface,3,записаться на консультацию,2,1,0.0263481
+local://own-public,surface,3,микроблейдингом обычно называют,2,1,0.0263481
+local://own-public,surface,3,обычно называют ручную,2,1,0.0263481
+local://own-public,surface,3,называют ручную технику,2,1,0.0263481
+local://own-public,surface,3,технику с лезвием,2,1,0.0263481
+local://own-public,surface,3,продолжительность около часа,2,1,0.0263481
+local://own-public,surface,3,отдельно и требуется,2,1,0.0263481
+local://own-public,surface,3,входит в стоимость,2,1,0.0263481
+local://own-public,surface,1,аппаратом,4,2,0.02530545
+local://own-public,surface,1,екатерина,4,2,0.02530545
+local://own-public,surface,1,эскиз,4,2,0.02530545
+local://own-public,surface,1,часа,4,2,0.02530545
+local://own-public,surface,2,волосковую технику,3,3,0.02488749
+local://own-public,surface,2,отдельная процедура,2,1,0.02396556
+local://own-public,surface,2,кнопка записаться,2,1,0.02396556
+local://own-public,surface,2,выполняют аппаратом,2,1,0.02396556
+local://own-public,surface,2,микроблейдингом обычно,2,1,0.02396556
+local://own-public,surface,2,обычно называют,2,1,0.02396556
+local://own-public,surface,2,называют ручную,2,1,0.02396556
+local://own-public,surface,2,ручную технику,2,1,0.02396556
+local://own-public,surface,2,byn отдельно,2,1,0.02396556
+local://own-public,surface,2,коррекция byn,2,1,0.02396556
+https://permanent-barishni.by/uslugi/voloskovaya,lemma,2,волосковый техника,19,6,0.05688623
+https://permanent-barishni.by/uslugi/voloskovaya,lemma,1,бровь,27,6,0.0498155
+https://permanent-barishni.by/uslugi/voloskovaya,lemma,1,техника,24,6,0.04428044
+https://permanent-barishni.by/uslugi/voloskovaya,lemma,3,коррекция через неделя,6,1,0.04250496
+https://permanent-barishni.by/uslugi/voloskovaya,lemma,1,волосковый,22,6,0.04059041
+https://permanent-barishni.by/uslugi/voloskovaya,lemma,1,неделя,7,1,0.02909472
+https://permanent-barishni.by/uslugi/voloskovaya,lemma,3,волосковый техника бровь,5,2,0.02904556
+https://permanent-barishni.by/uslugi/voloskovaya,lemma,1,byn,10,3,0.0287752
+https://permanent-barishni.by/uslugi/voloskovaya,lemma,2,техника бровь,5,2,0.02765416
+https://permanent-barishni.by/uslugi/voloskovaya,lemma,2,пудровой напыление,5,2,0.02765416
+https://permanent-barishni.by/uslugi/voloskovaya,lemma,1,год,11,4,0.02712398
+https://permanent-barishni.by/uslugi/voloskovaya,lemma,2,жирный кожа,4,1,0.0269792
+https://permanent-barishni.by/uslugi/voloskovaya,lemma,1,минск,6,1,0.02493834
+https://permanent-barishni.by/uslugi/voloskovaya,lemma,1,штрих,10,4,0.02465816
+https://permanent-barishni.by/uslugi/voloskovaya,lemma,1,кожа,13,6,0.02398524
+https://permanent-barishni.by/uslugi/voloskovaya,lemma,3,день без корочка,3,1,0.02125248
+https://permanent-barishni.by/uslugi/voloskovaya,lemma,1,нормальный,5,1,0.02078195
+https://permanent-barishni.by/uslugi/voloskovaya,lemma,1,хороший,5,1,0.02078195
+https://permanent-barishni.by/uslugi/voloskovaya,lemma,1,напыление,6,2,0.02044979
+https://permanent-barishni.by/uslugi/voloskovaya,lemma,1,коррекция,11,6,0.0202952
+https://permanent-barishni.by/uslugi/voloskovaya,lemma,2,бровь пробел,3,1,0.0202344
+https://permanent-barishni.by/uslugi/voloskovaya,lemma,2,сухой кожа,3,1,0.0202344
+https://permanent-barishni.by/uslugi/voloskovaya,lemma,2,держаться год,3,1,0.0202344
+https://permanent-barishni.by/uslugi/voloskovaya,lemma,2,гомель byn,3,1,0.0202344
+https://permanent-barishni.by/uslugi/voloskovaya,lemma,1,день,6,3,0.01726512
+https://permanent-barishni.by/uslugi/voloskovaya,lemma,1,жирный,5,2,0.01704149
+https://permanent-barishni.by/uslugi/voloskovaya,lemma,1,пудровой,5,2,0.01704149
+https://permanent-barishni.by/uslugi/voloskovaya,lemma,1,сухой,4,1,0.01662556
+https://permanent-barishni.by/uslugi/voloskovaya,lemma,1,держаться,4,1,0.01662556
+https://permanent-barishni.by/uslugi/voloskovaya,lemma,1,гомель,4,1,0.01662556
+https://permanent-gudlab.by/permanentnyj-makiyazh/tatuazh-brovej-v-voloskovoj-tehnike/,lemma,3,смешанный и пудровый,4,1,0.05967584
+https://permanent-gudlab.by/permanentnyj-makiyazh/tatuazh-brovej-v-voloskovoj-tehnike/,lemma,2,гиперреализм смешанный,4,1,0.05889576
+https://permanent-gudlab.by/permanentnyj-makiyazh/tatuazh-brovej-v-voloskovoj-tehnike/,lemma,1,гиперреализм,6,1,0.05139383
+https://permanent-gudlab.by/permanentnyj-makiyazh/tatuazh-brovej-v-voloskovoj-tehnike/,lemma,3,осветление и удаление,3,1,0.04475688
+https://permanent-gudlab.by/permanentnyj-makiyazh/tatuazh-brovej-v-voloskovoj-tehnike/,lemma,2,удаление перманент,3,1,0.04417182
+https://permanent-gudlab.by/permanentnyj-makiyazh/tatuazh-brovej-v-voloskovoj-tehnike/,lemma,1,техника,11,6,0.0418251
+https://permanent-gudlab.by/permanentnyj-makiyazh/tatuazh-brovej-v-voloskovoj-tehnike/,lemma,1,топ-мастер,6,3,0.03558059
+https://permanent-gudlab.by/permanentnyj-makiyazh/tatuazh-brovej-v-voloskovoj-tehnike/,lemma,1,смешанный,4,1,0.03426255
+https://permanent-gudlab.by/permanentnyj-makiyazh/tatuazh-brovej-v-voloskovoj-tehnike/,lemma,1,естественный,6,4,0.03048986
+https://permanent-gudlab.by/permanentnyj-makiyazh/tatuazh-brovej-v-voloskovoj-tehnike/,lemma,3,волосковый гиперреализм смешанный,2,1,0.02983792
+https://permanent-gudlab.by/permanentnyj-makiyazh/tatuazh-brovej-v-voloskovoj-tehnike/,lemma,3,работа в техника,2,1,0.02983792
+https://permanent-gudlab.by/permanentnyj-makiyazh/tatuazh-brovej-v-voloskovoj-tehnike/,lemma,3,техника гиперреализм смешанный,2,1,0.02983792
+https://permanent-gudlab.by/permanentnyj-makiyazh/tatuazh-brovej-v-voloskovoj-tehnike/,lemma,2,живой бровь,2,1,0.02944788
+https://permanent-gudlab.by/permanentnyj-makiyazh/tatuazh-brovej-v-voloskovoj-tehnike/,lemma,2,топ-мастер студия,2,1,0.02944788
+https://permanent-gudlab.by/permanentnyj-makiyazh/tatuazh-brovej-v-voloskovoj-tehnike/,lemma,2,повышение квалификация,2,1,0.02944788
+https://permanent-gudlab.by/permanentnyj-makiyazh/tatuazh-brovej-v-voloskovoj-tehnike/,lemma,2,волосковый гиперреализм,2,1,0.02944788
+https://permanent-gudlab.by/permanentnyj-makiyazh/tatuazh-brovej-v-voloskovoj-tehnike/,lemma,2,пудровый техника,2,1,0.02944788
+https://permanent-gudlab.by/permanentnyj-makiyazh/tatuazh-brovej-v-voloskovoj-tehnike/,lemma,2,коррекция осветление,2,1,0.02944788
+https://permanent-gudlab.by/permanentnyj-makiyazh/tatuazh-brovej-v-voloskovoj-tehnike/,lemma,2,техника гиперреализм,2,1,0.02944788
+https://permanent-gudlab.by/permanentnyj-makiyazh/tatuazh-brovej-v-voloskovoj-tehnike/,lemma,1,идеальный,4,2,0.02809578
+https://permanent-gudlab.by/permanentnyj-makiyazh/tatuazh-brovej-v-voloskovoj-tehnike/,lemma,1,пудровый,4,2,0.02809578
+https://permanent-gudlab.by/permanentnyj-makiyazh/tatuazh-brovej-v-voloskovoj-tehnike/,lemma,1,бровь,7,6,0.02661597
+https://permanent-gudlab.by/permanentnyj-makiyazh/tatuazh-brovej-v-voloskovoj-tehnike/,lemma,1,безупречный,3,1,0.02569692
+https://permanent-gudlab.by/permanentnyj-makiyazh/tatuazh-brovej-v-voloskovoj-tehnike/,lemma,1,осветление,3,1,0.02569692
+https://permanent-gudlab.by/permanentnyj-makiyazh/tatuazh-brovej-v-voloskovoj-tehnike/,lemma,1,студия,5,4,0.02540822
+https://permanent-gudlab.by/permanentnyj-makiyazh/tatuazh-brovej-v-voloskovoj-tehnike/,lemma,2,естественный результат,2,2,0.02414768
+https://permanent-gudlab.by/permanentnyj-makiyazh/tatuazh-brovej-v-voloskovoj-tehnike/,lemma,1,выполнять,3,2,0.02107184
+https://permanent-gudlab.by/permanentnyj-makiyazh/tatuazh-brovej-v-voloskovoj-tehnike/,lemma,2,перманентный макияж,3,6,0.01960784
+https://permanent-gudlab.by/permanentnyj-makiyazh/tatuazh-brovej-v-voloskovoj-tehnike/,lemma,1,живой,2,1,0.01713128
+https://permanent-gudlab.by/permanentnyj-makiyazh/tatuazh-brovej-v-voloskovoj-tehnike/,lemma,1,стиль,2,1,0.01713128
+https://enibrow.ru/tatuazh-brovei/voloskovyj-tatuazh-brovej/,lemma,1,акция,5,1,0.05119916
+https://enibrow.ru/tatuazh-brovei/voloskovyj-tatuazh-brovej/,lemma,2,волосковый татуаж,4,3,0.04621084
+https://enibrow.ru/tatuazh-brovei/voloskovyj-tatuazh-brovej/,lemma,1,волосковый,10,6,0.04545455
+https://enibrow.ru/tatuazh-brovei/voloskovyj-tatuazh-brovej/,lemma,1,бровь,10,6,0.04545455
+https://enibrow.ru/tatuazh-brovei/voloskovyj-tatuazh-brovej/,lemma,1,техника,8,6,0.03636364
+https://enibrow.ru/tatuazh-brovei/voloskovyj-tatuazh-brovej/,lemma,3,бровь в москва,2,1,0.03604421
+https://enibrow.ru/tatuazh-brovei/voloskovyj-tatuazh-brovej/,lemma,2,натуральный рост,2,1,0.03337427
+https://enibrow.ru/tatuazh-brovei/voloskovyj-tatuazh-brovej/,lemma,1,плюс,3,1,0.0307195
+https://enibrow.ru/tatuazh-brovei/voloskovyj-tatuazh-brovej/,lemma,1,скидка,3,1,0.0307195
+https://enibrow.ru/tatuazh-brovei/voloskovyj-tatuazh-brovej/,lemma,2,волосковый техника,4,6,0.02962963
+https://enibrow.ru/tatuazh-brovei/voloskovyj-tatuazh-brovej/,lemma,1,рост,3,2,0.02519043
+https://enibrow.ru/tatuazh-brovei/voloskovyj-tatuazh-brovej/,lemma,1,мочь,3,2,0.02519043
+https://enibrow.ru/tatuazh-brovei/voloskovyj-tatuazh-brovej/,lemma,1,особенно,3,2,0.02519043
+https://enibrow.ru/tatuazh-brovei/voloskovyj-tatuazh-brovej/,lemma,3,волосковый татуаж бровь,2,3,0.02495385
+https://enibrow.ru/tatuazh-brovei/voloskovyj-tatuazh-brovej/,lemma,1,мастер,5,6,0.02272727
+https://enibrow.ru/tatuazh-brovei/voloskovyj-tatuazh-brovej/,lemma,1,татуаж,4,5,0.02098456
+https://enibrow.ru/tatuazh-brovei/voloskovyj-tatuazh-brovej/,lemma,1,вручную,2,1,0.02047966
+https://enibrow.ru/tatuazh-brovei/voloskovyj-tatuazh-brovej/,lemma,1,заливка,2,1,0.02047966
+https://enibrow.ru/tatuazh-brovei/voloskovyj-tatuazh-brovej/,lemma,2,татуаж бровь,2,4,0.01979959
+https://enibrow.ru/tatuazh-brovei/voloskovyj-tatuazh-brovej/,lemma,1,зона,3,4,0.01822462
+https://enibrow.ru/tatuazh-brovei/voloskovyj-tatuazh-brovej/,lemma,1,кожа,4,6,0.01818182
+https://enibrow.ru/tatuazh-brovei/voloskovyj-tatuazh-brovej/,lemma,3,москва особенность метод,1,1,0.0180221
+https://enibrow.ru/tatuazh-brovei/voloskovyj-tatuazh-brovej/,lemma,3,метод в имитация,1,1,0.0180221
+https://enibrow.ru/tatuazh-brovei/voloskovyj-tatuazh-brovej/,lemma,3,имитация настоящий волосок,1,1,0.0180221
+https://enibrow.ru/tatuazh-brovei/voloskovyj-tatuazh-brovej/,lemma,3,волосок каждый линия,1,1,0.0180221
+https://enibrow.ru/tatuazh-brovei/voloskovyj-tatuazh-brovej/,lemma,3,линия прорисовываться вручную,1,1,0.0180221
+https://enibrow.ru/tatuazh-brovei/voloskovyj-tatuazh-brovej/,lemma,3,вручную с учет,1,1,0.0180221
+https://enibrow.ru/tatuazh-brovei/voloskovyj-tatuazh-brovej/,lemma,3,рост ваш бровь,1,1,0.0180221
+https://enibrow.ru/tatuazh-brovei/voloskovyj-tatuazh-brovej/,lemma,3,стоимость от руб,1,1,0.0180221
+https://enibrow.ru/tatuazh-brovei/voloskovyj-tatuazh-brovej/,lemma,3,стойкость от месяц,1,1,0.0180221
+https://facultetkrasoti.ru/voloskovyj-permanentnyj-makiyazh-brovey,lemma,1,бровь,27,6,0.06521739
+https://facultetkrasoti.ru/voloskovyj-permanentnyj-makiyazh-brovey,lemma,1,техника,21,6,0.05072464
+https://facultetkrasoti.ru/voloskovyj-permanentnyj-makiyazh-brovey,lemma,1,волосковый,18,6,0.04347826
+https://facultetkrasoti.ru/voloskovyj-permanentnyj-makiyazh-brovey,lemma,2,техника волосковый,5,1,0.04315638
+https://facultetkrasoti.ru/voloskovyj-permanentnyj-makiyazh-brovey,lemma,2,бровь руб,4,1,0.0345251
+https://facultetkrasoti.ru/voloskovyj-permanentnyj-makiyazh-brovey,lemma,1,руб,10,4,0.03228194
+https://facultetkrasoti.ru/voloskovyj-permanentnyj-makiyazh-brovey,lemma,2,волосковый техника,8,6,0.03065134
+https://facultetkrasoti.ru/voloskovyj-permanentnyj-makiyazh-brovey,lemma,3,техника волосковый татуажа,3,1,0.02650309
+https://facultetkrasoti.ru/voloskovyj-permanentnyj-makiyazh-brovey,lemma,1,татуажа,7,3,0.02637032
+https://facultetkrasoti.ru/voloskovyj-permanentnyj-makiyazh-brovey,lemma,2,руб удаление,3,1,0.02589383
+https://facultetkrasoti.ru/voloskovyj-permanentnyj-makiyazh-brovey,lemma,2,процедура бесплатно,3,1,0.02589383
+https://facultetkrasoti.ru/voloskovyj-permanentnyj-makiyazh-brovey,lemma,2,аппаратный метод,3,1,0.02589383
+https://facultetkrasoti.ru/voloskovyj-permanentnyj-makiyazh-brovey,lemma,2,волосковый татуаж,4,3,0.02390216
+https://facultetkrasoti.ru/voloskovyj-permanentnyj-makiyazh-brovey,lemma,1,процедура,9,6,0.02173913
+https://facultetkrasoti.ru/voloskovyj-permanentnyj-makiyazh-brovey,lemma,3,перманентный макияж бровь,3,2,0.02173292
+https://facultetkrasoti.ru/voloskovyj-permanentnyj-makiyazh-brovey,lemma,2,макияж бровь,3,2,0.02123331
+https://facultetkrasoti.ru/voloskovyj-permanentnyj-makiyazh-brovey,lemma,2,татуаж бровь,4,4,0.02048233
+https://facultetkrasoti.ru/voloskovyj-permanentnyj-makiyazh-brovey,lemma,1,метод,8,6,0.01932367
+https://facultetkrasoti.ru/voloskovyj-permanentnyj-makiyazh-brovey,lemma,2,перманентный макияж,5,6,0.01915709
+https://facultetkrasoti.ru/voloskovyj-permanentnyj-makiyazh-brovey,lemma,3,волосковый татуаж бровь,3,3,0.01834842
+https://facultetkrasoti.ru/voloskovyj-permanentnyj-makiyazh-brovey,lemma,3,бровь в волосковый,3,3,0.01834842
+https://facultetkrasoti.ru/voloskovyj-permanentnyj-makiyazh-brovey,lemma,2,волосковый татуажа,3,3,0.01792662
+https://facultetkrasoti.ru/voloskovyj-permanentnyj-makiyazh-brovey,lemma,1,бесплатно,4,2,0.01784829
+https://facultetkrasoti.ru/voloskovyj-permanentnyj-makiyazh-brovey,lemma,3,естественный и аккуратный,2,1,0.01766873
+https://facultetkrasoti.ru/voloskovyj-permanentnyj-makiyazh-brovey,lemma,3,аккуратный вид бровь,2,1,0.01766873
+https://facultetkrasoti.ru/voloskovyj-permanentnyj-makiyazh-brovey,lemma,3,волосковый аппаратный техника,2,1,0.01766873
+https://facultetkrasoti.ru/voloskovyj-permanentnyj-makiyazh-brovey,lemma,3,тот кто хотеть,2,1,0.01766873
+https://facultetkrasoti.ru/voloskovyj-permanentnyj-makiyazh-brovey,lemma,3,руб удаление татуажа,2,1,0.01766873
+https://facultetkrasoti.ru/voloskovyj-permanentnyj-makiyazh-brovey,lemma,2,аккуратный вид,2,1,0.01726255
+https://facultetkrasoti.ru/voloskovyj-permanentnyj-makiyazh-brovey,lemma,2,вид бровь,2,1,0.01726255
+https://dobryakovastudio.ru/tatuazh-brovey/voloskovy,lemma,1,бровь,24,6,0.04651163
+https://dobryakovastudio.ru/tatuazh-brovey/voloskovy,lemma,1,волосковый,19,6,0.03682171
+https://dobryakovastudio.ru/tatuazh-brovey/voloskovy,lemma,2,перманентный макияж,12,6,0.03448276
+https://dobryakovastudio.ru/tatuazh-brovey/voloskovy,lemma,3,перманентный макияж бровь,5,2,0.02716615
+https://dobryakovastudio.ru/tatuazh-brovey/voloskovy,lemma,1,техника,14,6,0.02713178
+https://dobryakovastudio.ru/tatuazh-brovey/voloskovy,lemma,2,макияж бровь,5,2,0.02654164
+https://dobryakovastudio.ru/tatuazh-brovey/voloskovy,lemma,1,перманентный,12,6,0.02325581
+https://dobryakovastudio.ru/tatuazh-brovey/voloskovy,lemma,1,макияж,12,6,0.02325581
+https://dobryakovastudio.ru/tatuazh-brovey/voloskovy,lemma,1,следовать,5,1,0.0218291
+https://dobryakovastudio.ru/tatuazh-brovey/voloskovy,lemma,3,волосковый перманентный макияж,4,2,0.02173292
+https://dobryakovastudio.ru/tatuazh-brovey/voloskovy,lemma,2,волосковый перманентный,4,2,0.02123331
+https://dobryakovastudio.ru/tatuazh-brovey/voloskovy,lemma,1,татуажа,7,3,0.02115758
+https://dobryakovastudio.ru/tatuazh-brovey/voloskovy,lemma,1,мастер,10,6,0.01937984
+https://dobryakovastudio.ru/tatuazh-brovey/voloskovy,lemma,1,средство,5,2,0.01790017
+https://dobryakovastudio.ru/tatuazh-brovey/voloskovy,lemma,1,татуаж,8,5,0.01789381
+https://dobryakovastudio.ru/tatuazh-brovey/voloskovy,lemma,1,преимущество,4,1,0.01746328
+https://dobryakovastudio.ru/tatuazh-brovey/voloskovy,lemma,1,процедура,9,6,0.01744186
+https://dobryakovastudio.ru/tatuazh-brovey/voloskovy,lemma,1,форма,9,6,0.01744186
+https://dobryakovastudio.ru/tatuazh-brovey/voloskovy,lemma,2,волосковый техника,6,6,0.01724138
+https://dobryakovastudio.ru/tatuazh-brovey/voloskovy,lemma,1,день,5,3,0.01511256
+https://dobryakovastudio.ru/tatuazh-brovey/voloskovy,lemma,1,помощь,4,2,0.01432014
+https://dobryakovastudio.ru/tatuazh-brovey/voloskovy,lemma,1,недостаток,4,2,0.01432014
+https://dobryakovastudio.ru/tatuazh-brovey/voloskovy,lemma,1,метод,7,6,0.01356589
+https://dobryakovastudio.ru/tatuazh-brovey/voloskovy,lemma,2,татуажа бровь,3,3,0.01344496
+https://dobryakovastudio.ru/tatuazh-brovey/voloskovy,lemma,2,бровь волосковый,3,3,0.01344496
+https://dobryakovastudio.ru/tatuazh-brovey/voloskovy,lemma,2,волосковый татуаж,3,3,0.01344496
+https://dobryakovastudio.ru/tatuazh-brovey/voloskovy,lemma,2,волосковый метод,3,3,0.01344496
+https://dobryakovastudio.ru/tatuazh-brovey/voloskovy,lemma,1,волосок,6,5,0.01342036
+https://dobryakovastudio.ru/tatuazh-brovey/voloskovy,lemma,3,мастер вводить пигмент,2,1,0.01325155
+https://dobryakovastudio.ru/tatuazh-brovey/voloskovy,lemma,3,татуажа бровь волосковый,2,1,0.01325155
+local://own-public,lemma,3,аппаратный волосковый техника,5,1,0.06826554
+local://own-public,lemma,2,аппаратный волосковый,5,1,0.06257675
+local://own-public,lemma,2,волосковый техника,11,6,0.06111111
+local://own-public,lemma,1,техника,15,6,0.05263158
+local://own-public,lemma,3,волосковый техника бровь,4,2,0.04478298
+local://own-public,lemma,1,byn,8,3,0.04377869
+local://own-public,lemma,2,техника бровь,4,2,0.04105106
+local://own-public,lemma,1,волосковый,11,6,0.03859649
+local://own-public,lemma,1,пожелание,4,1,0.03161773
+local://own-public,lemma,1,процедура,9,6,0.03157895
+local://own-public,lemma,2,стоить byn,3,2,0.0307883
+local://own-public,lemma,3,записаться на консультация,2,1,0.02730622
+local://own-public,lemma,3,микроблейдинг обычно называть,2,1,0.02730622
+local://own-public,lemma,3,обычно называть ручной,2,1,0.02730622
+local://own-public,lemma,3,называть ручной техника,2,1,0.02730622
+local://own-public,lemma,3,техника с лезвие,2,1,0.02730622
+local://own-public,lemma,3,продолжительность около час,2,1,0.02730622
+local://own-public,lemma,3,отдельно и требоваться,2,1,0.02730622
+local://own-public,lemma,1,екатерина,4,2,0.02592699
+local://own-public,lemma,1,выполнять,4,2,0.02592699
+local://own-public,lemma,2,отдельный процедура,2,1,0.0250307
+local://own-public,lemma,2,кнопка записаться,2,1,0.0250307
+local://own-public,lemma,2,выполнять аппарат,2,1,0.0250307
+local://own-public,lemma,2,микроблейдинг обычно,2,1,0.0250307
+local://own-public,lemma,2,обычно называть,2,1,0.0250307
+local://own-public,lemma,2,называть ручной,2,1,0.0250307
+local://own-public,lemma,2,ручной техника,2,1,0.0250307
+local://own-public,lemma,2,byn отдельно,2,1,0.0250307
+local://own-public,lemma,2,коррекция byn,2,1,0.0250307
+local://own-public,lemma,2,длиться заживление,2,1,0.0250307

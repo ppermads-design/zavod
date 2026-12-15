@@ -1,0 +1,5 @@
+# Core Russian linguistic baseline
+pymorphy3>=2.0.6
+pymorphy3-dicts-ru
+razdel>=0.5.0
+natasha>=1.6.0
