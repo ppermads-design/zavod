@@ -240,6 +240,8 @@ def main() -> int:
     parser.add_argument("--date", default=None, help="дата папки (по умолчанию берётся из --tag)")
     parser.add_argument("--compare", default=None, help="папка прошлой принятой выгрузки для сравнения")
     parser.add_argument("--dry-run", action="store_true", help="только проверить, ничего не копировать")
+    parser.add_argument("--text-only", action="store_true",
+                        help="не копировать HTML (когда выгрузка больше 5 МБ: в git идут только тексты, манифест и метрики)")
     args = parser.parse_args()
 
     source = pathlib.Path(args.source).expanduser().resolve()
@@ -254,6 +256,21 @@ def main() -> int:
 
     previous = pathlib.Path(args.compare).expanduser().resolve() if args.compare else None
     rows = [check_page(entry, base, previous) for entry in entries]
+
+    # Две страницы одного сайта не должны указывать на один файл: при выгрузке по имени домена
+    # вторая страница затирает первую, и в корпус попадает одна страница вместо двух.
+    by_file: dict[pathlib.Path, list[dict]] = {}
+    for row in rows:
+        if row["html"].exists():
+            by_file.setdefault(row["html"].resolve(), []).append(row)
+    for path, group in by_file.items():
+        if len(group) > 1:
+            urls = " и ".join(r["url"] for r in group)
+            for row in group:
+                row["issues"].append(
+                    f"на один файл `{path.name}` приходится несколько страниц ({urls}) — "
+                    "при выгрузке они перезаписали друг друга, нужна повторная выгрузка с именами по номеру"
+                )
 
     if all("файла HTML нет в папке выгрузки" in r["issues"] for r in rows):
         print("Ни одного файла HTML на месте — принимать нечего", file=sys.stderr)
@@ -273,7 +290,8 @@ def main() -> int:
     target.mkdir(parents=True, exist_ok=True)
     copied = 0
     for row in rows:
-        for path in (row["html"], row["md"]):
+        files = (row["md"],) if args.text_only else (row["html"], row["md"])
+        for path in files:
             if path.exists() and path.is_file():
                 try:
                     relative = path.relative_to(base)
@@ -287,7 +305,8 @@ def main() -> int:
     (target / "ПРИЁМКА.md").write_text(report, encoding="utf-8")
 
     size_kb = sum(p.stat().st_size for p in target.rglob("*") if p.is_file()) / 1024
-    print(f"Принято в {target} — файлов {copied + 2}, {size_kb:.0f} КБ")
+    mode = "только тексты (HTML остаётся на Диске)" if args.text_only else "HTML + тексты"
+    print(f"Принято в {target} — файлов {copied + 2}, {size_kb:.0f} КБ, режим: {mode}")
     for row in rows:
         print(f"  {row['domain'] or '—':28} {'ok' if not row['issues'] else 'замечание'}")
     if any(r["issues"] for r in rows):
