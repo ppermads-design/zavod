@@ -1,0 +1,35 @@
+{
+  "run_at": "2026-12-16T14:22:11+00:00",
+  "pages": [
+    {
+      "source_url": "https://yudinastudio.ru/uslugi/tatuazh-brovej-voloskovaya-tehnika/",
+      "final_url": "https://yudinastudio.ru/uslugi/tatuazh-brovej-voloskovaya-tehnika/",
+      "status": "ok",
+      "http_status": 200,
+      "content_type": "text/html; charset=UTF-8",
+      "html_bytes": 121540,
+      "title": "Волосковый татуаж бровей в Москве — цены на перманент бровей волосковым методом",
+      "error": null
+    },
+    {
+      "source_url": "https://enibrow.ru/tatuazh-brovei/voloskovyj-tatuazh-brovej/",
+      "final_url": "https://enibrow.ru/tatuazh-brovei/voloskovyj-tatuazh-brovej/",
+      "status": "ok",
+      "http_status": 200,
+      "content_type": "text/html; charset=UTF-8",
+      "html_bytes": 384646,
+      "title": "Волосковый татуаж бровей в Москве — Натуральный эффект",
+      "error": null
+    },
+    {
+      "source_url": "https://face-art.ru/tatuazh_brovej/voloskovyj_tatuazh/",
+      "final_url": "https://face-art.ru/tatuazh_brovej/voloskovyj_tatuazh/",
+      "status": "ok",
+      "http_status": 200,
+      "content_type": "text/html; charset=UTF-8",
+      "html_bytes": 155255,
+      "title": "Волосковая техника татуажа бровей в СПб: цена на волосковую технику",
+      "error": null
+    }
+  ]
+}
