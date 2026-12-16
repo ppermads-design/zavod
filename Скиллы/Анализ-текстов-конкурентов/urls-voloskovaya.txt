@@ -1,8 +1,28 @@
-# Проверочный список: три страницы конкурентов по «волосковой технике»
-# Формат: один URL в строке, строки с # — комментарии.
-# Эти три страницы уже разобраны вручную (карточки 01, 07, 13 в папке исследования),
-# поэтому выгрузку удобно сверять с тем, что мы уже знаем.
+# Список страниц конкурентов для количественного анализа — «волосковая техника бровей»
+# Выбор владельца 14.12.2026: 13 страниц услуг (№ 1, 2, 4, 7, 9, 10, 11, 12, 13, 15, 16, 17, 18).
+# Полное обоснование — Страницы-сайта/Волосковая-техника-бровей/03-Исследование/Список-конкурентов.md
+#
+# Формат: один URL в строке, строки с # — комментарии. Скачивание делается в сессии с открытой сетью
+# (см. Промпт-для-выгрузки.md), метрики считаются в сессии завода по принятым файлам.
+#
+# Две страницы из списка (№ 4 и № 13) раньше отдавали роботу ошибку сервера: сайт блокирует
+# зарубежные дата-центры. Если снова ошибка — фиксировать в манифесте, не выдумывать содержимое.
 
+# --- Москва ---
 https://yudinastudio.ru/uslugi/tatuazh-brovej-voloskovaya-tehnika/
+https://facultetkrasoti.ru/voloskovyj-permanentnyj-makiyazh-brovey
+https://sm-estetica.ru/services/beauty/permanent_makeup/tatuazh-brovey/voloskovy/
 https://enibrow.ru/tatuazh-brovei/voloskovyj-tatuazh-brovej/
+
+# --- Санкт-Петербург ---
+https://dobryakovastudio.ru/tatuazh-brovey/voloskovy
+https://permanent-makeup.ru/tatuaj-brovey/voloskovaya-tekhnika/
+https://brovi.spb.ru/service/brovi/voloskovaya-tekhnika/
+https://e-rusina.ru/imitaciya-naturalnyh-voloskov/
 https://face-art.ru/tatuazh_brovej/voloskovyj_tatuazh/
+https://yudinastudio.ru/sankt-peterburg/s-uslugi/s-tatuazh-brovej-voloskovaya-tehnika/
+
+# --- Минск ---
+https://permanentkizino.by/voloskovaya_tehnika
+https://permanent-barishni.by/uslugi/voloskovaya
+https://permanent-gudlab.by/permanentnyj-makiyazh/tatuazh-brovej-v-voloskovoj-tehnike/
