@@ -11,6 +11,7 @@ import csv
 import json
 import math
 import re
+import sys
 from collections import Counter
 from datetime import datetime, timezone
 from importlib import metadata as importlib_metadata
@@ -261,6 +262,35 @@ def build_tfidf_vectors(docs: list[Counter]) -> tuple[list[dict], Counter]:
     return vectors, df
 
 
+def manifest_entries(manifest: dict) -> list[dict]:
+    """Поддерживаются обе формы манифеста: `results` (наш download_pages) и `pages` (ручная выгрузка)."""
+    for key in ("results", "pages"):
+        if isinstance(manifest.get(key), list):
+            return manifest[key]
+    return []
+
+
+def entry_ok(entry: dict) -> bool:
+    return str(entry.get("status", "")).lower() in {"success", "ok", "200"}
+
+
+def resolve_markdown(root: Path, entry: dict) -> Path | None:
+    """Ищет markdown страницы: по полю манифеста, затем по домену и типовым именам."""
+    for key in ("markdown_file", "md_file"):
+        rel = entry.get(key)
+        if rel and (root / rel).is_file():
+            return root / rel
+    url = entry.get("source_url") or entry.get("url") or ""
+    domain = re.sub(r"^https?://", "", url).split("/")[0]
+    if not domain:
+        return None
+    for candidate in (root / f"{domain}.md", root / domain / "home.md", root / domain / "index.md"):
+        if candidate.is_file():
+            return candidate
+    hits = sorted(path for path in root.rglob("*.md") if domain in path.name)
+    return hits[0] if hits else None
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--manifest", required=True, help="Download-run manifest.json")
@@ -277,13 +307,19 @@ def main() -> int:
     out_dir.mkdir(parents=True, exist_ok=True)
     lemmatizer = Lemmatizer()
 
-    pages, surface_docs, lemma_docs = [], [], []
-    for result in manifest.get("results", []):
-        if result.get("status") != "success":
+    entries = manifest_entries(manifest)
+    if not entries:
+        print("В манифесте нет списка страниц (`results` или `pages`) — считать нечего", file=sys.stderr)
+        return 2
+
+    pages, surface_docs, lemma_docs, missing = [], [], [], []
+    for result in entries:
+        if not entry_ok(result):
             continue
-        md_path = root / result["markdown_file"]
-        if not md_path.is_file():
-            raise FileNotFoundError(md_path)
+        md_path = resolve_markdown(root, result)
+        if md_path is None:
+            missing.append(result.get("source_url") or result.get("url") or "без URL")
+            continue
         md = md_path.read_text(encoding="utf-8")
         text, artifacts = plain_text(md)
         raw_words = word_tokens(text)
@@ -298,7 +334,7 @@ def main() -> int:
             "source_url": result["source_url"],
             "title": result.get("title"),
             "http_status": result.get("http_status"),
-            "markdown_file": result["markdown_file"],
+            "markdown_file": md_path.relative_to(root).as_posix(),
             "html_bytes_in_manifest": result.get("html_bytes"),
             "text_chars_after_cleaning": len(text),
             "sentence_count_after_cleaning": len(sentence_segments(text)),
@@ -382,9 +418,11 @@ def main() -> int:
             from sklearn.metrics.pairwise import cosine_similarity
             model = SentenceTransformer(args.embedding_model, device="cpu")
             source_texts = []
-            for result in manifest.get("results", []):
-                if result.get("status") == "success":
-                    source_texts.append(plain_text((root / result["markdown_file"]).read_text(encoding="utf-8"))[0])
+            for result in entries:
+                if entry_ok(result):
+                    path = resolve_markdown(root, result)
+                    if path is not None:
+                        source_texts.append(plain_text(path.read_text(encoding="utf-8"))[0])
             vectors = model.encode(source_texts, normalize_embeddings=True)
             sims = cosine_similarity(vectors)
             embedding_result = {
@@ -423,6 +461,14 @@ def main() -> int:
         "pairwise_lexical_similarity": pairwise,
         "shared_lemma_ngrams": shared,
     }
+    if not pages:
+        print("Ни одной разобранной страницы: у всех записей статус не ok или не найден markdown", file=sys.stderr)
+        for item in missing:
+            print(f"  нет markdown: {item}", file=sys.stderr)
+        return 2
+    if missing:
+        print("Пропущены страницы без markdown: " + ", ".join(missing), file=sys.stderr)
+
     (out_dir / "metrics.json").write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(json.dumps({
         "metrics": str(out_dir / "metrics.json"),
