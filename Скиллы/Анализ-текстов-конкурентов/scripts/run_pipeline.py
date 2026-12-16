@@ -9,6 +9,15 @@
 в Google Colab или на своей машине. В окружении агента с белым списком шаг 1
 упадёт с TLS-ошибкой — это не ошибка скрипта, а закрытая сеть.
 
+Коды выхода:
+  0 — выгрузка и метрики готовы
+  2 — неверные исходные данные (нет файла URL, нет библиотек, не создан manifest)
+  3 — ни одна страница не скачалась (обычно закрытая сеть)
+  4 — страницы скачались, но метрики не посчитались
+
+Папка результата всегда получает README.md — даже если всё упало. Иначе
+следующая сессия видит пустой каталог и не понимает, что произошло.
+
 Пример:
   python scripts/run_pipeline.py --urls urls.txt --out Выгрузки/2026-12-16-voloskovaya
 """
@@ -40,7 +49,10 @@ def check_deps() -> bool:
         return True
     print("Не хватает библиотек: " + ", ".join(missing))
     print("Поставить одной командой:")
-    print(f"  {sys.executable} -m pip install -r {HERE.parent / 'requirements.txt'} -r {HERE.parent / 'requirements-download.txt'}")
+    print(
+        f"  {sys.executable} -m pip install -r {HERE.parent / 'requirements.txt'} "
+        f"-r {HERE.parent / 'requirements-download.txt'}"
+    )
     return False
 
 
@@ -48,8 +60,51 @@ def run(cmd: list[str], title: str) -> int:
     print(f"\n=== {title} ===")
     print(" ".join(cmd))
     sys.stdout.flush()
-    proc = subprocess.run(cmd, text=True)
-    return proc.returncode
+    return subprocess.run(cmd, text=True).returncode
+
+
+def write_readme(
+    out: Path,
+    urls: Path,
+    list_count: int,
+    manifest_path: Path,
+    metrics: Path | None,
+    ngrams: Path | None,
+    delay: float,
+    ok: int,
+    failed: int,
+    errors: list[str],
+) -> None:
+    now = datetime.now().strftime("%Y-%m-%d %H:%M")
+    if ok == 0:
+        status = "ни одна страница не скачалась"
+        hint = (
+            "Похоже на закрытую сеть: если причина TLS/SSL или таймаут, "
+            "запускайте в сессии с открытым интернетом, в Colab или на своей машине."
+        )
+    elif failed:
+        status = f"скачано {ok}, не удалось {failed}"
+        hint = "Провалившиеся адреса — в manifest.json, поле results."
+    else:
+        status = f"скачано {ok} из {list_count}"
+        hint = "Дальше: разбор метрик по скиллу `Анализ-текстов-конкурентов`, требования к странице — на одобрение владельцу."
+
+    lines = [
+        f"# Выгрузка и анализ · {now}",
+        "",
+        f"- Итог: **{status}**",
+        f"- Список URL: `{urls}` ({list_count})",
+        f"- Манифест выгрузки: `{manifest_path}`",
+        f"- Метрики: `{metrics}`" if metrics else "- Метрики: не считались",
+        f"- N-граммы: `{ngrams}`" if ngrams else "- N-граммы: не считались",
+        f"- Пауза между запросами: {delay} с",
+        "",
+        hint,
+    ]
+    if errors:
+        lines += ["", "## Ошибки выгрузки", ""]
+        lines += [f"- `{e}`" for e in errors]
+    (out / "README.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
 def main() -> int:
@@ -64,7 +119,8 @@ def main() -> int:
     if not urls.exists():
         print(f"Нет файла со списком URL: {urls}")
         return 2
-    list_count = len([l for l in urls.read_text(encoding="utf-8").splitlines() if l.strip() and not l.strip().startswith("#")])
+    lines = [l for l in urls.read_text(encoding="utf-8").splitlines() if l.strip() and not l.strip().startswith("#")]
+    list_count = len(lines)
     if list_count == 0:
         print(f"В {urls} нет ни одного URL")
         return 2
@@ -77,7 +133,7 @@ def main() -> int:
     an_dir = out / "analysis"
     out.mkdir(parents=True, exist_ok=True)
 
-    code = run(
+    run(
         [sys.executable, str(DOWNLOAD), "--urls-file", str(urls), "--out", str(dl_dir), "--delay", str(args.delay)],
         f"Шаг 1. Выгрузка страниц (в списке: {list_count})",
     )
@@ -89,15 +145,17 @@ def main() -> int:
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
     ok = manifest.get("pages_succeeded", 0)
     failed = manifest.get("pages_failed", 0)
+    errors = [r.get("error") for r in manifest.get("results", []) if r.get("error")]
 
     if ok == 0:
-        errors = [r.get("error") for r in manifest.get("results", []) if r.get("error")]
+        write_readme(out, urls, list_count, manifest_path, None, None, args.delay, ok, failed, errors)
         print("\nНи одна страница не скачалась.")
         for e in errors[:3]:
             print(f"  причина: {e}")
         print(
             "Если в причинах TLS/SSL или таймаут — сеть в этой сессии закрыта.\n"
-            "Скрипт тут не виноват: запускайте в сессии с открытым интернетом, в Colab или на своей машине."
+            "Скрипт тут не виноват: запускайте в сессии с открытым интернетом, в Colab или на своей машине.\n"
+            f"Объяснение записано в {out / 'README.md'}"
         )
         return 3
 
@@ -112,23 +170,23 @@ def main() -> int:
 
     metrics = an_dir / "metrics.json"
     ngrams = an_dir / "top_ngrams.csv"
-    summary = [
-        f"# Выгрузка и анализ · {datetime.now().strftime('%Y-%m-%d %H:%M')}",
-        "",
-        f"- Список URL: `{urls}` ({list_count})",
-        f"- Скачано: {ok}, не удалось: {failed}",
-        f"- Манифест выгрузки: `{manifest_path}`",
-        f"- Метрики: `{metrics}`" + ("" if metrics.exists() else " (не создались)"),
-        f"- N-граммы: `{ngrams}`" + ("" if ngrams.exists() else " (не создались)"),
-        f"- Пауза между запросами: {args.delay} с",
-        "",
-        "Дальше: разбор метрик — в скилле `Анализ-текстов-конкурентов`, требования к странице — на одобрение владельцу.",
-    ]
-    (out / "README.md").write_text("\n".join(summary) + "\n", encoding="utf-8")
+    write_readme(
+        out,
+        urls,
+        list_count,
+        manifest_path,
+        metrics if metrics.exists() else None,
+        ngrams if ngrams.exists() else None,
+        args.delay,
+        ok,
+        failed,
+        errors,
+    )
 
     print("\n=== Готово ===")
-    for line in summary[2:]:
-        print(line)
+    print(f"Страниц: {ok}, ошибок: {failed}")
+    print(f"Метрики: {metrics if metrics.exists() else 'не создались'}")
+    print(f"Сводка: {out / 'README.md'}")
     return 0 if metrics.exists() else 4
 
 
