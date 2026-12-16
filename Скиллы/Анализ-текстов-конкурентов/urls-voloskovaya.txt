@@ -1,0 +1,8 @@
+# Проверочный список: три страницы конкурентов по «волосковой технике»
+# Формат: один URL в строке, строки с # — комментарии.
+# Эти три страницы уже разобраны вручную (карточки 01, 07, 13 в папке исследования),
+# поэтому выгрузку удобно сверять с тем, что мы уже знаем.
+
+https://yudinastudio.ru/uslugi/tatuazh-brovej-voloskovaya-tehnika/
+https://enibrow.ru/tatuazh-brovei/voloskovyj-tatuazh-brovej/
+https://face-art.ru/tatuazh_brovej/voloskovyj_tatuazh/
