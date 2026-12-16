@@ -312,14 +312,19 @@ def main() -> int:
         print("В манифесте нет списка страниц (`results` или `pages`) — считать нечего", file=sys.stderr)
         return 2
 
-    pages, surface_docs, lemma_docs, missing = [], [], [], []
+    pages, surface_docs, lemma_docs, missing, used_md = [], [], [], [], {}
     for result in entries:
         if not entry_ok(result):
             continue
+        url = result.get("source_url") or result.get("url") or "без URL"
         md_path = resolve_markdown(root, result)
         if md_path is None:
-            missing.append(result.get("source_url") or result.get("url") or "без URL")
+            missing.append(url)
             continue
+        if md_path in used_md:
+            missing.append(f"{url} (тот же файл, что у {used_md[md_path]} — страница потеряна при выгрузке)")
+            continue
+        used_md[md_path] = url
         md = md_path.read_text(encoding="utf-8")
         text, artifacts = plain_text(md)
         raw_words = word_tokens(text)
