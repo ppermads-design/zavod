@@ -1,0 +1,674 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Контент-завод — канва прогона</title>
+<style>
+:root{
+  --bg:#0f1115; --panel:#161a21; --panel2:#1b2029; --line:#28303c; --ink:#e6e9ef; --muted:#8b94a3;
+  --ok:#3ecf8e; --bad:#ff5d5d; --warn:#ffb84d; --loop:#c084fc; --skip:#6b7280; --accent:#5aa9ff;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font:14px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;display:flex;flex-direction:column;overflow:hidden}
+button,select,input{font:inherit;color:inherit}
+button{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:6px 11px;cursor:pointer}
+button:hover{border-color:#3a4658}
+button.primary{background:#23405f;border-color:#2f5c8a}
+button:disabled{opacity:.45;cursor:default}
+
+header{display:flex;gap:16px;align-items:center;flex-wrap:wrap;padding:10px 16px;border-bottom:1px solid var(--line);background:var(--panel)}
+header h1{font-size:15px;margin:0;font-weight:650;letter-spacing:.2px}
+.badge{display:inline-flex;align-items:center;gap:6px;padding:3px 9px;border:1px solid var(--line);border-radius:999px;font-size:12px;color:var(--muted);background:var(--panel2)}
+.badge b{color:var(--ink);font-weight:600}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--muted);flex:none}
+.dot.ok{background:var(--ok)} .dot.bad{background:var(--bad)} .dot.warn{background:var(--warn)}
+.dot.run{background:var(--accent);animation:pulse 1.1s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(.8)}}
+
+.controls{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:8px 16px;border-bottom:1px solid var(--line);background:#12161c;font-size:13px}
+.controls label{color:var(--muted);display:flex;align-items:center;gap:6px}
+input[type=range]{accent-color:var(--accent);width:260px}
+.sep{width:1px;height:22px;background:var(--line)}
+
+main{flex:1;display:flex;min-height:0}
+#canvasWrap{flex:1;overflow:auto;position:relative;background:
+  radial-gradient(circle at 20% 0%,rgba(90,169,255,.07),transparent 55%),
+  radial-gradient(circle at 85% 10%,rgba(192,132,252,.06),transparent 50%),#0c0e12}
+#scene{position:relative;width:2960px;height:480px;transform-origin:0 0}
+#edges{position:absolute;left:0;top:0;width:2960px;height:480px;overflow:visible}
+.edge{fill:none;stroke:#313a49;stroke-width:2;marker-end:url(#arrow)}
+.edge.main{stroke:#3b4759}
+.edge.loop{stroke-dasharray:7 6}
+.edge.exit{stroke-dasharray:3 6}
+.edge.traveled-pass{stroke:var(--ok);marker-end:url(#arrowOk)}
+.edge.traveled-fail{stroke:var(--bad);marker-end:url(#arrowBad)}
+.edge.traveled-skip{stroke:var(--skip);marker-end:url(#arrowSkip)}
+.edge.active{stroke-width:3.4;filter:drop-shadow(0 0 6px currentColor)}
+.edge-label{font:11px system-ui;fill:#7f8a9b;paint-order:stroke;stroke:#0c0e12;stroke-width:4px;stroke-linejoin:round}
+
+.node{position:absolute;border:1px solid var(--line);border-radius:12px;background:linear-gradient(180deg,#1a1f28,#151920);
+  padding:9px 10px;display:flex;flex-direction:column;gap:4px;transition:border-color .2s,box-shadow .2s,opacity .2s;cursor:pointer}
+.node:hover{border-color:#3f4c60}
+.node .top{display:flex;align-items:center;gap:7px}
+.node .icon{font-size:15px;line-height:1}
+.node .name{font-weight:600;font-size:13px;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.node .kind{font-size:10.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.6px}
+.node .meta{font-size:11px;color:var(--muted);display:flex;gap:8px;flex-wrap:wrap;margin-top:auto}
+.node .loops{color:var(--loop);font-weight:600}
+.node.passed{border-color:rgba(62,207,142,.55)}
+.node.failed{border-color:rgba(255,93,93,.75);box-shadow:0 0 0 1px rgba(255,93,93,.25)}
+.node.blocked{border-color:rgba(255,93,93,.9);background:linear-gradient(180deg,#2a1a1c,#1b1416)}
+.node.skipped{border-style:dashed;border-color:#4b5563;opacity:.55}
+.node.waiting{border-color:rgba(255,184,77,.8);box-shadow:0 0 0 1px rgba(255,184,77,.2)}
+.node.running{box-shadow:0 0 0 2px rgba(90,169,255,.28),0 0 18px rgba(90,169,255,.18)}
+.node.selected{outline:2px solid rgba(90,169,255,.6);outline-offset:2px}
+.node .statusline{position:absolute;right:-6px;top:-6px;width:12px;height:12px;border-radius:50%;border:2px solid #0c0e12}
+.node .statusline.passed{background:var(--ok)} .node .statusline.failed{background:var(--bad)}
+.node .statusline.blocked{background:#a11d1d} .node .statusline.skipped{background:var(--skip)}
+.node .statusline.waiting{background:var(--warn);animation:pulse 1.1s infinite}
+.node .statusline.running{background:var(--accent);animation:pulse 1s infinite}
+.node .statusline.idle{background:#3b4657}
+
+#runner{position:absolute;width:16px;height:16px;border-radius:50%;background:#fff;
+  box-shadow:0 0 0 4px rgba(90,169,255,.35),0 0 22px 6px rgba(90,169,255,.55);
+  transform:translate(-50%,-50%);pointer-events:none;transition:background .2s;z-index:5}
+#runner.skip{background:#9ca3af;box-shadow:0 0 0 4px rgba(107,114,128,.3),0 0 16px 4px rgba(107,114,128,.4)}
+#runner.bad{background:#ff8a8a;box-shadow:0 0 0 4px rgba(255,93,93,.35),0 0 20px 6px rgba(255,93,93,.45)}
+
+aside{width:min(560px,42vw);border-left:1px solid var(--line);background:var(--panel);display:flex;flex-direction:column;min-height:0}
+.tabs{display:flex;flex-wrap:wrap;gap:4px;padding:8px;border-bottom:1px solid var(--line)}
+.tabs button{padding:5px 10px;font-size:12.5px;border-radius:999px;background:transparent;border-color:transparent;color:var(--muted)}
+.tabs button.active{background:var(--panel2);border-color:var(--line);color:var(--ink)}
+.panel{flex:1;overflow:auto;padding:12px 14px;min-height:0}
+.panel h3{margin:0 0 8px;font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.7px;font-weight:600}
+.row{border:1px solid var(--line);border-radius:9px;padding:8px 10px;margin-bottom:8px;background:var(--panel2)}
+.row.err{border-color:rgba(255,93,93,.5)} .row.ok{border-color:rgba(62,207,142,.4)}
+.row.warn{border-color:rgba(255,184,77,.45)}
+.row .line1{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:13px}
+.row .t{color:var(--muted);font-variant-numeric:tabular-nums;font-size:12px}
+.row .msg{white-space:pre-wrap;word-break:break-word}
+.chip{font-size:11px;padding:1px 7px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+.chip.guard{color:#a78bfa;border-color:#4c3a75} .chip.command{color:#7dd3fc;border-color:#2b5a72}
+.chip.success{color:var(--ok);border-color:#1f5c43} .chip.error{color:var(--bad);border-color:#6b2a2a}
+.chip.warn{color:var(--warn);border-color:#6b532a} .chip.skip{color:#9ca3af}
+.chip.system{color:#93c5fd;border-color:#2c4a72} .chip.info{color:#9aa5b4}
+details{margin-top:6px}
+summary{cursor:pointer;color:var(--muted);font-size:12px}
+pre{margin:6px 0 0;padding:8px;background:#0d1015;border:1px solid var(--line);border-radius:7px;
+  font:12px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace;white-space:pre-wrap;word-break:break-word;color:#cfd6e2}
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+th,td{border-bottom:1px solid var(--line);padding:5px 6px;text-align:left;vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:11.5px;text-transform:uppercase;letter-spacing:.5px}
+td.ok{color:var(--ok)} td.bad{color:var(--bad)}
+.empty{color:var(--muted);font-size:13px;padding:6px 2px}
+.runbtn{display:flex;gap:8px;align-items:center;width:100%;text-align:left;margin-bottom:6px;font-size:12.5px}
+.runbtn.active{border-color:var(--accent)}
+.cmdline{display:flex;gap:6px;align-items:center;margin-top:6px}
+.cmdline code{flex:1;background:#0d1015;border:1px solid var(--line);border-radius:7px;padding:6px 8px;font:12px ui-monospace,monospace;overflow:auto;white-space:nowrap;color:#cbd5e1}
+iframe{width:100%;height:520px;border:1px solid var(--line);border-radius:9px;background:#fff}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:5px}
+.hint{font-size:12px;color:var(--muted)}
+.kv{display:grid;grid-template-columns:150px 1fr;gap:4px 10px;font-size:12.5px;margin-bottom:8px}
+.kv div:nth-child(odd){color:var(--muted)}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Контент-завод · канва прогона</h1>
+  <span class="badge" id="runBadge"><span class="dot"></span> <b>—</b></span>
+  <span class="badge" id="policyBadge">политика <b>—</b></span>
+  <span class="badge" id="engineBadge">движок <b>локальный</b></span>
+  <span class="badge" id="metricsBadge">—</span>
+  <span style="flex:1"></span>
+  <span class="hint" id="dataHint"></span>
+  <button id="reloadBtn" title="Перечитать данные.js">Обновить данные</button>
+</header>
+
+<div class="controls">
+  <label>Прогон <select id="runSelect" style="max-width:250px"></select></label>
+  <span class="sep"></span>
+  <button id="playBtn">▶︎ Пуск</button>
+  <input type="range" id="timeSlider" min="0" max="1000" value="0">
+  <span id="timeLabel" class="hint" style="min-width:96px">0,0 с</span>
+  <span class="sep"></span>
+  <button id="zoomOut">−</button>
+  <span id="zoomLabel" class="hint">100%</span>
+  <button id="zoomIn">+</button>
+  <button id="zoomFit">По размеру</button>
+  <span class="sep"></span>
+  <span class="legend">
+    <span><i class="dot ok"></i>пройдено</span>
+    <span><i class="dot bad"></i>нарушение</span>
+    <span><i class="dot warn"></i>ждём человека</span>
+    <span><i class="dot" style="background:#6b7280"></i>пропущено</span>
+    <span><i class="dot" style="background:#c084fc"></i>петля</span>
+  </span>
+</div>
+
+<main>
+  <section id="canvasWrap">
+    <div id="scene">
+      <svg id="edges">
+        <defs>
+          <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#3b4759"/></marker>
+          <marker id="arrowOk" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#3ecf8e"/></marker>
+          <marker id="arrowBad" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ff5d5d"/></marker>
+          <marker id="arrowSkip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/></marker>
+        </defs>
+      </svg>
+      <div id="nodes"></div>
+      <div id="runner"></div>
+    </div>
+  </section>
+
+  <aside>
+    <div class="tabs">
+      <button data-tab="log" class="active">Лог</button>
+      <button data-tab="steps">Шаги</button>
+      <button data-tab="guards">Гарды</button>
+      <button data-tab="commands">Команды</button>
+      <button data-tab="policy">Политика</button>
+      <button data-tab="artifact">Артефакт</button>
+      <button data-tab="runs">Прогоны</button>
+    </div>
+    <div class="panel" id="panel"></div>
+  </aside>
+</main>
+
+<script src="данные.js"></script>
+<script>
+(() => {
+  const DATA = window.ZAVOD || { graph: { nodes: [], edges: [], policies: {} }, runs: [], pages: [] };
+  const GRAPH = DATA.graph;
+  const NODE = new Map(GRAPH.nodes.map(n => [n.id, n]));
+  const EDGE = new Map(GRAPH.edges.map(e => [e.id, e]));
+  const CORRIDOR = 424;
+
+  const state = {
+    runs: DATA.runs.slice(),
+    idx: 0,
+    tab: "log",
+    playing: false,
+    t: 0,
+    zoom: 1,
+    selectedNode: null,
+  };
+
+  const $ = s => document.querySelector(s);
+  const scene = $("#scene"), nodesLayer = $("#nodes"), svg = $("#edges"), runner = $("#runner");
+  const panel = $("#panel"), slider = $("#timeSlider"), timeLabel = $("#timeLabel");
+
+  // ---------------------------------------------------------------- утилиты
+  const fmtDur = ms => ms == null ? "—" : (ms < 1000 ? Math.round(ms) + " мс" : (ms / 1000).toFixed(1) + " с");
+  const fmtClock = (ms, t0) => {
+    const d = Math.max(0, Math.round((ms - t0) / 100) / 10);
+    return d.toFixed(1).replace(".", ",") + " с";
+  };
+  const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const STATUS_RU = { queued: "в очереди", running: "идёт", waiting_approval: "ждём решения", succeeded: "опубликовано", failed: "отклонено", canceled: "отменён", passed: "пройден", failed_step: "нарушение", skipped: "пропущен", blocked: "блок", waiting: "ждём человека", idle: "не начат" };
+  const stRu = s => STATUS_RU[s] || s;
+
+  function current() { return state.runs[state.idx]; }
+  function run() { return current()?.run || {}; }
+  function steps() { return current()?.steps || []; }
+  function events() { return current()?.events || []; }
+  function t0() { const r = run(); return r.startedAt || steps()[0]?.startedAt || Date.now(); }
+  function duration() {
+    const r = run(), ss = steps();
+    if (!ss.length) return 0;
+    const end = r.finishedAt || Math.max(...ss.map(s => s.finishedAt || s.startedAt));
+    return Math.max(1, end - t0());
+  }
+
+  // ---------------------------------------------------------------- геометрия
+  function center(n) { return { x: n.x + n.w / 2, y: n.y + n.h / 2 }; }
+
+  function bezierPoint(p0, p1, p2, p3, t) {
+    const mt = 1 - t;
+    return {
+      x: mt * mt * mt * p0.x + 3 * mt * mt * t * p1.x + 3 * mt * t * t * p2.x + t * t * t * p3.x,
+      y: mt * mt * mt * p0.y + 3 * mt * mt * t * p1.y + 3 * mt * t * t * p2.y + t * t * t * p3.y,
+    };
+  }
+
+  function edgeGeometry(edge) {
+    const a = NODE.get(edge.from), b = NODE.get(edge.to);
+    if (!a || !b) return { d: "", samples: [] };
+    const forward = b.x > a.x + a.w - 20;
+    if (forward) {
+      const p0 = { x: a.x + a.w, y: a.y + a.h / 2 };
+      const p3 = { x: b.x, y: b.y + b.h / 2 };
+      const dx = Math.max(40, (p3.x - p0.x) * 0.45);
+      const p1 = { x: p0.x + dx, y: p0.y }, p2 = { x: p3.x - dx, y: p3.y };
+      const samples = [];
+      for (let i = 0; i <= 24; i++) samples.push(bezierPoint(p0, p1, p2, p3, i / 24));
+      const d = `M${p0.x},${p0.y} C${p1.x},${p1.y} ${p2.x},${p2.y} ${p3.x},${p3.y}`;
+      const label = { x: (p0.x + p3.x) / 2, y: (p0.y + p3.y) / 2 - 9 };
+      return { d, samples, label };
+    }
+    // обратное ребро — коридор снизу
+    const start = { x: a.x + a.w / 2, y: a.y + a.h };
+    const end = { x: b.x + b.w / 2, y: b.y + b.h };
+    const corner = 26;
+    const pts = [
+      start,
+      { x: start.x, y: CORRIDOR },
+      { x: end.x, y: CORRIDOR },
+      end,
+    ];
+    const samples = [];
+    for (let i = 0; i < pts.length - 1; i++) {
+      const p = pts[i], q = pts[i + 1];
+      const steps = Math.max(2, Math.round(Math.hypot(q.x - p.x, q.y - p.y) / 12));
+      for (let k = 0; k < steps; k++) samples.push({ x: p.x + (q.x - p.x) * (k / steps), y: p.y + (q.y - p.y) * (k / steps) });
+    }
+    samples.push(end);
+    const d = `M${start.x},${start.y} L${start.x},${CORRIDOR - corner} Q${start.x},${CORRIDOR} ${start.x + corner},${CORRIDOR} L${end.x - corner},${CORRIDOR} Q${end.x},${CORRIDOR} ${end.x},${CORRIDOR - corner} L${end.x},${end.y}`;
+    return { d, samples, label: { x: (start.x + end.x) / 2, y: CORRIDOR + 13 } };
+  }
+
+  // ---------------------------------------------------------------- таймлайн
+  function buildTimeline() {
+    const ss = steps(), items = [];
+    ss.forEach((s, i) => {
+      const prev = ss[i - 1];
+      if (prev) {
+        items.push({ type: "travel", from: prev.nodeId, to: s.nodeId, edgeId: s.edgeId, status: prev.status, t0: prev.finishedAt || prev.startedAt, t1: s.startedAt, step: s });
+      }
+      items.push({ type: "dwell", nodeId: s.nodeId, t0: s.startedAt, t1: s.finishedAt || s.startedAt + (s.durationMs || 1), status: s.status, step: s });
+    });
+    return items;
+  }
+
+  function dotAt(items, absT) {
+    if (!items.length) return { x: 0, y: 0, mode: "idle" };
+    const base = t0();
+    if (absT <= items[0].t0) {
+      const n = NODE.get(items[0].nodeId); const c = center(n); return { ...c, mode: "dwell" };
+    }
+    for (const it of items) {
+      if (absT >= it.t0 && absT <= it.t1) {
+        if (it.type === "dwell") {
+          const n = NODE.get(it.nodeId); const c = center(n);
+          return { ...c, mode: "dwell", nodeId: it.nodeId };
+        }
+        const geo = it.edgeId ? edgeGeometry(EDGE.get(it.edgeId)) : null;
+        const p = Math.min(1, Math.max(0, (absT - it.t0) / Math.max(1, it.t1 - it.t0)));
+        const e = p < .5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
+        if (geo && geo.samples.length) {
+          const idx = Math.min(geo.samples.length - 1, Math.round(e * (geo.samples.length - 1)));
+          return { ...geo.samples[idx], mode: "travel", edgeId: it.edgeId, status: it.status };
+        }
+        const a = center(NODE.get(it.from)), b = center(NODE.get(it.to));
+        return { x: a.x + (b.x - a.x) * e, y: a.y + (b.y - a.y) * e, mode: "travel" };
+      }
+    }
+    const last = items[items.length - 1];
+    const n = NODE.get(last.nodeId || last.to); const c = center(n);
+    return { ...c, mode: "dwell", nodeId: n.id, atEnd: true };
+  }
+
+  // ---------------------------------------------------------------- отрисовка графа
+  function nodeStatus(nodeId) {
+    const ss = steps().filter(s => s.nodeId === nodeId);
+    if (!ss.length) return "idle";
+    return ss[ss.length - 1].status;
+  }
+
+  function edgeStatus(edgeId) {
+    const ss = steps().filter(s => s.edgeId === edgeId);
+    if (!ss.length) return null;
+    return ss[ss.length - 1].status;
+  }
+
+  function renderGraph() {
+    // рёбра
+    const frag = [];
+    for (const e of GRAPH.edges) {
+      const geo = edgeGeometry(e);
+      const st = edgeStatus(e.id);
+      const cls = ["edge", e.kind];
+      if (st === "passed") cls.push("traveled-pass");
+      else if (st === "failed" || st === "blocked") cls.push("traveled-fail");
+      else if (st === "skipped") cls.push("traveled-skip");
+      frag.push(`<path id="edge-${e.id}" class="${cls.join(" ")}" d="${geo.d}" marker-end="url(#${st === "passed" ? "arrowOk" : st === "failed" || st === "blocked" ? "arrowBad" : st === "skipped" ? "arrowSkip" : "arrow"})"></path>`);
+      if (e.label) frag.push(`<text class="edge-label" x="${geo.label.x}" y="${geo.label.y}" text-anchor="middle">${esc(e.label)}</text>`);
+    }
+    svg.innerHTML = `<defs>
+      <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#3b4759"/></marker>
+      <marker id="arrowOk" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#3ecf8e"/></marker>
+      <marker id="arrowBad" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ff5d5d"/></marker>
+      <marker id="arrowSkip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/></marker>
+    </defs>` + frag.join("");
+
+    // узлы
+    nodesLayer.innerHTML = GRAPH.nodes.map(n => {
+      const st = nodeStatus(n.id);
+      const ss = steps().filter(s => s.nodeId === n.id);
+      const last = ss[ss.length - 1];
+      const loops = ss.filter(s => s.status === "failed" || s.status === "blocked").length;
+      const kindRu = { input: "вход", agent: "агент", tool: "инструмент", guard: "гард", approval: "апрув", terminal: "терминал" }[n.kind] || n.kind;
+      return `<div class="node ${st} ${state.selectedNode === n.id ? "selected" : ""}" data-node="${n.id}" style="left:${n.x}px;top:${n.y}px;width:${n.w}px;height:${n.h}px">
+        <span class="statusline ${st}"></span>
+        <div class="top"><span class="icon">${n.icon || "•"}</span><span class="name" title="${esc(n.name)}">${esc(n.name)}</span></div>
+        <div class="kind">${kindRu}${n.agent ? " · " + esc(n.agent) : ""}</div>
+        <div class="meta">
+          ${loops ? `<span class="loops">↻${loops}</span>` : ""}
+          ${last ? `<span>#${last.attempt}</span><span>${fmtDur(last.durationMs)}</span>` : ""}
+          ${st === "skipped" ? `<span>пропущено</span>` : ""}
+        </div>
+      </div>`;
+    }).join("");
+
+    nodesLayer.querySelectorAll(".node").forEach(el => {
+      el.addEventListener("click", () => {
+        state.selectedNode = el.dataset.node;
+        renderGraph();
+        if (state.tab === "steps" || state.tab === "guards" || state.tab === "commands") renderPanel();
+      });
+    });
+
+    // подсветка активного ребра
+    const it = timelineItemAt(state.live ? Date.now() : t0() + state.t);
+    document.querySelectorAll(".edge.active").forEach(p => p.classList.remove("active"));
+    if (it && it.type === "travel" && it.edgeId) {
+      const p = document.getElementById("edge-" + it.edgeId);
+      if (p) p.classList.add("active");
+    }
+  }
+
+  let TIMELINE = [];
+  function timelineItemAt(absT) {
+    const it = TIMELINE.find(it => absT >= it.t0 && absT <= it.t1);
+    if (it) return it;
+    const last = TIMELINE[TIMELINE.length - 1];
+    return absT > (last?.t1 || 0) ? last : null;
+  }
+
+  // ---------------------------------------------------------------- шапка
+  function renderHeader() {
+    const r = run();
+    const badgeCls = r.status === "succeeded" ? "ok" : r.status === "failed" ? "bad" : r.status === "waiting_approval" ? "warn" : "run";
+    $("#runBadge").innerHTML = `<span class="dot ${badgeCls}"></span> <b>${esc(stRu(r.status))}</b> <span style="color:#6b7280">${esc(r.id || "")}</span>`;
+    const pol = GRAPH.policies[r.pipelineSlug] || {};
+    $("#policyBadge").innerHTML = `политика <b>${esc(pol.title || r.pipelineSlug || "—")}</b> · ключ ≥ ${pol.keyMin ?? "—"} · объём ≥ ${pol.wordsMin ?? "—"} · SEO ≥ ${pol.seoMin ?? "—"} · петель ${pol.repairLoops ?? "—"}`;
+    $("#engineBadge").innerHTML = `движок <b>${esc(r.provider === "llm" ? "LLM" : "локальный")}</b>`;
+    const m = r.metrics;
+    $("#metricsBadge").innerHTML = m
+      ? `шагов <b>${m.steps}</b> · петель <b>${m.repairLoops}</b> · пропусков <b>${m.skipped}</b> · <b>${(m.durationMs / 1000).toFixed(1)} с</b>`
+      : `шагов <b>${steps().length}</b> · прогон не завершён`;
+    const sel = $("#runSelect");
+    sel.innerHTML = state.runs.map((x, i) => `<option value="${i}" ${i === state.idx ? "selected" : ""}>${esc(stRu(x.run.status))} · ${esc((x.run.topic || "").slice(0, 42))} · ${esc(x.run.id)}</option>`).join("");
+    $("#dataHint").textContent = location.protocol === "http:" || location.protocol === "https:" ? "живые данные: обновляются" : "файл открыт локально — после нового прогона нажмите «Обновить данные»";
+  }
+
+  // ---------------------------------------------------------------- панели
+  function renderPanel() {
+    const r = run(), ss = steps(), ev = events();
+    if (state.tab === "log") {
+      panel.innerHTML = `<h3>События прогона</h3>` + (ev.length ? ev.map(e => `
+        <div class="row ${e.level === "error" ? "err" : e.level === "success" ? "ok" : e.level === "warn" || e.level === "guard" ? "warn" : ""}">
+          <div class="line1"><span class="t">+${fmtClock(e.at, t0())}</span>
+            <span class="chip ${esc(e.level)}">${esc(e.level)}</span>
+            ${e.nodeId ? `<span class="chip">${esc(NODE.get(e.nodeId)?.name || e.nodeId)}</span>` : ""}
+            <span class="msg">${esc(e.message)}</span></div>
+          ${e.data ? `<details><summary>данные</summary><pre>${esc(JSON.stringify(e.data, null, 2))}</pre></details>` : ""}
+        </div>`).join("") : `<div class="empty">Событий нет</div>`);
+    }
+
+    if (state.tab === "steps") {
+      const list = state.selectedNode ? ss.filter(s => s.nodeId === state.selectedNode) : ss;
+      panel.innerHTML = `<h3>Шаги ${state.selectedNode ? "· " + esc(NODE.get(state.selectedNode)?.name) : "(" + ss.length + ")"}</h3>` +
+        (list.length ? list.map(s => `
+        <div class="row ${s.status === "passed" ? "ok" : s.status === "failed" || s.status === "blocked" ? "err" : s.status === "waiting" ? "warn" : ""}">
+          <div class="line1">
+            <span class="chip">#${s.seq}</span>
+            <b>${esc(s.nodeName)}</b>
+            <span class="chip">${esc(stRu(s.status))}</span>
+            <span class="t">попытка ${s.attempt}/${s.maxAttempts}</span>
+            <span class="t">${fmtDur(s.durationMs)}</span>
+            ${s.edgeLabel ? `<span class="chip">${esc(s.edgeLabel)}</span>` : ""}
+          </div>
+          <div class="msg" style="color:#aab3c0;font-size:12.5px">${esc(s.note || "")}</div>
+          ${s.diagnostics?.checks?.length ? `<details open><summary>проверки гарда</summary>${checksTable(s.diagnostics.checks)}</details>` : ""}
+          ${s.command ? `<details><summary>команда агенту</summary><pre>${esc(s.command.prompt)}</pre>${s.command.patch ? `<pre>ПАТЧ: ${esc(s.command.patch.map(v => `[${v.id}] ${v.label}: факт ${v.fact}, норма ${v.norm} → ${v.remedy}`).join("\n"))}</pre>` : ""}</details>` : ""}
+          ${s.output ? `<details><summary>выход этапа</summary><pre>${esc(JSON.stringify(s.output, null, 2))}</pre></details>` : ""}
+        </div>`).join("") : `<div class="empty">Нет шагов</div>`);
+    }
+
+    if (state.tab === "guards") {
+      const guardSteps = ss.filter(s => s.diagnostics?.checks?.length && (!state.selectedNode || s.nodeId === state.selectedNode));
+      const repairs = ss.filter(s => s.nodeId === "repair" && s.command?.patch);
+      panel.innerHTML = `<h3>Проверки гардов</h3>` +
+        (guardSteps.length ? guardSteps.map(s => `
+          <div class="row ${s.status === "passed" ? "ok" : "err"}">
+            <div class="line1"><span class="chip">#${s.seq}</span><b>${esc(s.nodeName)}</b>
+              <span class="chip">${esc(stRu(s.status))}</span>
+              <span class="t">${s.diagnostics.violations.length} нарушени${s.diagnostics.violations.length === 1 ? "е" : "й"}</span></div>
+            ${checksTable(s.diagnostics.checks)}
+          </div>`).join("") : `<div class="empty">Гарды ещё не выполнялись</div>`) +
+        `<h3 style="margin-top:16px">Патчи в команду ремонта</h3>` +
+        (repairs.length ? repairs.map(s => `<div class="row"><div class="line1"><span class="chip">#${s.seq}</span><b>ремонт</b><span class="chip">${esc(s.output?.route || "")}</span></div>
+          <pre>${esc((s.command.patch || []).map(v => `[${v.id}] ${v.label}\n  факт: ${v.fact}\n  норма: ${v.norm}\n  что делать: ${v.remedy}`).join("\n\n"))}</pre></div>`).join("") : `<div class="empty">Патчей не было — нарушений нет</div>`);
+    }
+
+    if (state.tab === "commands") {
+      const agentNodes = GRAPH.nodes.filter(n => n.command && (n.kind === "agent" || n.kind === "input" || n.kind === "approval" || n.kind === "tool"));
+      panel.innerHTML = `<h3>Инспектор команд</h3>` + agentNodes.map(n => {
+        const sts = ss.filter(s => s.nodeId === n.id);
+        const last = sts[sts.length - 1];
+        const cmd = last?.command;
+        return `<div class="row">
+          <div class="line1"><span class="icon">${n.icon || ""}</span><b>${esc(n.name)}</b><span class="chip">${esc(n.command.role)}</span>
+            ${sts.length ? `<span class="t">вызовов: ${sts.length}</span>` : `<span class="t">ещё не вызывался</span>`}</div>
+          <div class="kv" style="margin-top:8px">
+            <div>Роль</div><div>${esc(n.command.role)}</div>
+            <div>Задача</div><div>${esc(n.command.objective)}</div>
+            <div>Ограничения</div><div>${n.command.constraints.map(c => esc(c)).join("<br>")}</div>
+            <div>Контракт выхода</div><div><code>${esc(n.command.output)}</code></div>
+            <div>Провайдер</div><div>${cmd ? esc(cmd.provider + " · " + cmd.model + " · токены: " + (cmd.tokens ?? "не считаются")) : "локальный движок"}</div>
+          </div>
+          ${cmd?.patch ? `<div class="chip" style="color:#c084fc;border-color:#4c3a75">патч после нарушения: ${cmd.patch.length}</div>
+            <pre>${esc(cmd.patch.map(v => `[${v.id}] ${v.label}: факт ${v.fact} / норма ${v.norm} → ${v.remedy}`).join("\n"))}</pre>` : ""}
+          ${cmd ? `<details><summary>фактический prompt этапа</summary><pre>${esc(cmd.prompt)}</pre></details>` : ""}
+        </div>`;
+      }).join("");
+    }
+
+    if (state.tab === "policy") {
+      const pol = GRAPH.policies[r.pipelineSlug] || {};
+      panel.innerHTML = `<h3>Политика «${esc(pol.title || "—")}»</h3>
+        <div class="kv">
+          <div>Ключ, минимум</div><div>${pol.keyMin ?? "—"} вхождений «${esc(GRAPH.keyPhrase)}»</div>
+          <div>Объём</div><div>от ${pol.wordsMin ?? "—"} до ${pol.wordsMax ?? "—"} слов</div>
+          <div>SEO-балл</div><div>не ниже ${pol.seoMin ?? "—"}</div>
+          <div>Петель ремонта</div><div>${pol.repairLoops ?? "—"}</div>
+          <div>Бюджет шагов</div><div>${pol.maxSteps ?? "—"}</div>
+          <div>Исследование</div><div>${pol.skipResearch ? "пропускается" : "выполняется"}</div>
+          <div>Тон</div><div>${esc(pol.tone || "—")}</div>
+          <div>Цитирование</div><div>${esc(pol.citationRule || "—")}</div>
+        </div>
+        <h3 style="margin-top:14px">Стоп-лист обещаний</h3>
+        <div class="row">${GRAPH.stopList.map(w => `<span class="chip">${esc(w)}</span>`).join(" ")}</div>
+        <h3 style="margin-top:14px">Обязательные разделы</h3>
+        <div class="row">${GRAPH.requiredSections.map(w => `<span class="chip">${esc(w)}</span>`).join(" ")}</div>
+        <h3 style="margin-top:14px">Все политики</h3>
+        <table><tr><th>Политика</th><th>Ключ</th><th>Объём</th><th>SEO</th><th>Петель</th></tr>
+        ${Object.entries(GRAPH.policies).map(([k, p]) => `<tr><td>${esc(p.title)}${k === r.pipelineSlug ? " ←" : ""}</td><td>${p.keyMin}</td><td>${p.wordsMin}</td><td>${p.seoMin}</td><td>${p.repairLoops}</td></tr>`).join("")}
+        </table>`;
+    }
+
+    if (state.tab === "artifact") {
+      const page = current()?.page;
+      const html = page?.html || run()?.ctx?.html;
+      panel.innerHTML = `<h3>Артефакт</h3>` + (html
+        ? `<div class="line1" style="margin-bottom:8px"><span class="chip ${page ? "success" : "warn"}">${page ? "опубликовано" : "черновой предпросмотр"}</span>
+             <span class="t">${page ? "/p/" + esc(page.slug) : "ещё не публиковалось"}</span></div>
+           <iframe srcdoc="${esc(html)}"></iframe>`
+        : `<div class="empty">HTML ещё не собран</div>`);
+    }
+
+    if (state.tab === "runs") {
+      panel.innerHTML = `<h3>Последние прогоны</h3>` + state.runs.map((x, i) => {
+        const cls = x.run.status === "succeeded" ? "ok" : x.run.status === "failed" ? "bad" : "warn";
+        return `<button class="runbtn ${i === state.idx ? "active" : ""}" data-run="${i}">
+          <span class="dot ${cls}"></span>
+          <span style="flex:1"><b>${esc(stRu(x.run.status))}</b> · ${esc(x.run.pipelineSlug)} · ${esc((x.run.topic || "").slice(0, 40))}</span>
+          <span class="t">${x.steps.length} шагов</span></button>`;
+      }).join("") +
+        `<h3 style="margin-top:16px">Опубликованные страницы</h3>` +
+        (DATA.pages.length ? DATA.pages.map(p => `<div class="row"><a href="публикации/${esc(p.slug)}.html" target="_blank" style="color:#7dd3fc">/p/${esc(p.slug)}</a> <span class="t">${(p.size / 1024).toFixed(0)} КБ</span></div>`).join("") : `<div class="empty">Пока ничего не опубликовано</div>`) +
+        `<h3 style="margin-top:16px">Запуск нового прогона</h3>
+         <div class="row">
+           <div class="hint">Запуск из терминала в корне репозитория:</div>
+           <div class="cmdline"><code id="cmd">node Инструменты/Канва-прогона/движок.mjs --policy strict --pace 2</code><button id="copyCmd">копировать</button></div>
+           <div class="hint" style="margin-top:8px">Пропустить исследование: <code>--skip-research</code> · ждать вашего решения: без <code>--auto-approve</code> · политики: strict / balanced / fast</div>
+         </div>`;
+      panel.querySelectorAll("[data-run]").forEach(b => b.addEventListener("click", () => selectRun(Number(b.dataset.run))));
+      const cp = panel.querySelector("#copyCmd");
+      if (cp) cp.addEventListener("click", () => {
+        const txt = panel.querySelector("#cmd").textContent;
+        navigator.clipboard?.writeText(txt);
+        cp.textContent = "скопировано";
+        setTimeout(() => (cp.textContent = "копировать"), 1400);
+      });
+    }
+  }
+
+  function checksTable(checks) {
+    return `<table><tr><th></th><th>Проверка</th><th>Факт</th><th>Норма</th><th>Подсказка</th></tr>
+      ${checks.map(c => `<tr>
+        <td class="${c.ok ? "ok" : "bad"}">${c.ok ? "✓" : "✗"}</td>
+        <td>${esc(c.label)}<div class="hint">${esc(c.path)}</div></td>
+        <td class="${c.ok ? "" : "bad"}">${esc(c.fact)}</td>
+        <td>${esc(c.norm)}${c.policyDriven ? ' <span class="chip">политика</span>' : ""}</td>
+        <td class="hint">${c.ok ? "" : esc(c.remedy || "")}</td></tr>`).join("")}</table>`;
+  }
+
+  // ---------------------------------------------------------------- выбор прогона / плеер
+  function selectRun(i) {
+    state.idx = Math.max(0, Math.min(state.runs.length - 1, i));
+    state.selectedNode = null;
+    TIMELINE = buildTimeline();
+    state.t = 0;
+    state.playing = false;
+    state.live = run().status === "running";
+    $("#playBtn").textContent = "▶︎ Пуск";
+    slider.max = String(Math.max(1, duration()));
+    slider.value = "0";
+    renderAll();
+  }
+
+  function renderAll() {
+    renderHeader();
+    renderGraph();
+    renderPanel();
+    updateDot();
+  }
+
+  function updateDot() {
+    const absT = state.live ? Date.now() : t0() + state.t;
+    const p = dotAt(TIMELINE, absT);
+    runner.style.left = p.x + "px";
+    runner.style.top = p.y + "px";
+    runner.className = p.status === "skipped" ? "skip" : p.status === "failed" || p.status === "blocked" ? "bad" : "";
+    timeLabel.textContent = fmtClock(absT, t0());
+    if (!state.playing) {
+      slider.value = String(Math.min(duration(), Math.max(0, absT - t0())));
+    }
+  }
+
+  function frame() {
+    if (state.playing) {
+      state.t += 16;
+      if (state.t >= duration()) { state.t = duration(); state.playing = false; $("#playBtn").textContent = "▶︎ Пуск"; }
+      slider.value = String(state.t);
+    }
+    if (state.live && run().status === "running") state.t = Date.now() - t0();
+    const it = timelineItemAt(state.live ? Date.now() : t0() + state.t);
+    const prev = state.activeItem;
+    if (it !== prev) {
+      state.activeItem = it;
+      document.querySelectorAll(".edge.active").forEach(p => p.classList.remove("active"));
+      if (it && it.type === "travel" && it.edgeId) document.getElementById("edge-" + it.edgeId)?.classList.add("active");
+    }
+    updateDot();
+    requestAnimationFrame(frame);
+  }
+
+  // ---------------------------------------------------------------- события UI
+  $("#playBtn").addEventListener("click", () => {
+    if (state.live) { state.live = false; state.t = 0; }
+    state.playing = !state.playing;
+    if (state.playing && state.t >= duration()) state.t = 0;
+    $("#playBtn").textContent = state.playing ? "⏸ Пауза" : "▶︎ Пуск";
+  });
+  slider.addEventListener("input", () => {
+    state.playing = false; state.live = false;
+    $("#playBtn").textContent = "▶︎ Пуск";
+    state.t = Number(slider.value);
+    updateDot();
+  });
+  $("#runSelect").addEventListener("change", e => selectRun(Number(e.target.value)));
+  document.querySelectorAll(".tabs button").forEach(b => b.addEventListener("click", () => {
+    document.querySelectorAll(".tabs button").forEach(x => x.classList.remove("active"));
+    b.classList.add("active");
+    state.tab = b.dataset.tab;
+    renderPanel();
+  }));
+
+  function setZoom(z) {
+    state.zoom = Math.max(0.25, Math.min(1.6, z));
+    scene.style.transform = `scale(${state.zoom})`;
+    $("#zoomLabel").textContent = Math.round(state.zoom * 100) + "%";
+  }
+  $("#zoomIn").addEventListener("click", () => setZoom(state.zoom * 1.15));
+  $("#zoomOut").addEventListener("click", () => setZoom(state.zoom / 1.15));
+  $("#zoomFit").addEventListener("click", () => {
+    const w = $("#canvasWrap").clientWidth - 24;
+    setZoom(Math.min(1, w / 2960));
+  });
+  $("#reloadBtn").addEventListener("click", () => location.reload());
+
+  // автообновление данных, если открыто по http
+  let pollTimer = null;
+  function startPolling() {
+    if (!/^https?:$/.test(location.protocol)) return;
+    pollTimer = setInterval(async () => {
+      try {
+        const res = await fetch("данные.js?ts=" + Date.now(), { cache: "no-store" });
+        const txt = await res.text();
+        const json = JSON.parse(txt.replace(/^window\.ZAVOD = /, "").replace(/;\s*$/, ""));
+        const prevCount = state.runs.length;
+        state.runs = json.runs;
+        if (json.runs.length !== prevCount) {
+          selectRun(0);
+        } else {
+          TIMELINE = buildTimeline();
+          renderHeader();
+          renderGraph();
+          if (state.tab !== "artifact") renderPanel();
+        }
+      } catch (e) { /* тихо: файл может быть занят записью */ }
+    }, 2000);
+  }
+
+  // ---------------------------------------------------------------- старт
+  const firstGood = state.runs.findIndex(r => r.run.status === "succeeded");
+  if (!state.runs.length) {
+    panel.innerHTML = `<div class="empty">Данных ещё нет. Запустите прогон:<pre>node Инструменты/Канва-прогона/движок.mjs --policy strict --pace 2</pre>и обновите страницу.</div>`;
+    renderGraph();
+  } else {
+    selectRun(firstGood >= 0 ? firstGood : 0);
+  }
+  setZoom(0.72);
+  requestAnimationFrame(frame);
+  startPolling();
+})();
+</script>
+</body>
+</html>
