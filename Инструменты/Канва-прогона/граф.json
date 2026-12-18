@@ -1,0 +1,739 @@
+{
+  "version": 1,
+  "title": "Контент-завод: статья для студии перманентного макияжа",
+  "keyPhrase": "волосковая техника бровей",
+  "city": "Брест",
+  "startNode": "brief",
+  "stopList": [
+    "гарантируем",
+    "навсегда",
+    "100%",
+    "без боли",
+    "идеально",
+    "лучший",
+    "самый лучший"
+  ],
+  "requiredSections": [
+    "Цена",
+    "Вопросы",
+    "Отзывы",
+    "Мастер"
+  ],
+  "policies": {
+    "strict": {
+      "title": "Строгая",
+      "keyMin": 6,
+      "wordsMin": 700,
+      "wordsMax": 6000,
+      "seoMin": 80,
+      "repairLoops": 3,
+      "maxSteps": 40,
+      "skipResearch": false,
+      "tone": "сдержанный, без обещаний и медицинских гарантий",
+      "citationRule": "только факты студии; чужие тексты не цитировать дословно"
+    },
+    "balanced": {
+      "title": "Сбалансированная",
+      "keyMin": 5,
+      "wordsMin": 600,
+      "wordsMax": 6000,
+      "seoMin": 72,
+      "repairLoops": 2,
+      "maxSteps": 40,
+      "skipResearch": false,
+      "tone": "сдержанный, без обещаний и медицинских гарантий",
+      "citationRule": "только факты студии; чужие тексты не цитировать дословно"
+    },
+    "fast": {
+      "title": "Быстрая",
+      "keyMin": 3,
+      "wordsMin": 450,
+      "wordsMax": 6000,
+      "seoMin": 60,
+      "repairLoops": 1,
+      "maxSteps": 40,
+      "skipResearch": true,
+      "tone": "сдержанный, без обещаний и медицинских гарантий",
+      "citationRule": "только факты студии; чужие тексты не цитировать дословно"
+    }
+  },
+  "nodes": [
+    {
+      "id": "brief",
+      "name": "Бриф",
+      "kind": "input",
+      "icon": "📋",
+      "x": 40,
+      "y": 30,
+      "w": 200,
+      "h": 100,
+      "typicalMs": 700,
+      "maxAttempts": 1,
+      "command": {
+        "role": "Завод",
+        "system": "Ты принимаешь заявку на статью и раскладываешь её на поля.",
+        "objective": "Проверить тему, город, услугу, цену и собрать вход прогона.",
+        "constraints": [
+          "тема не короче 8 символов",
+          "факты только из папки студии"
+        ],
+        "output": "{ topic, slug, city, skipResearch }"
+      }
+    },
+    {
+      "id": "research",
+      "name": "Исследование фактов",
+      "kind": "agent",
+      "agent": "research",
+      "icon": "🔎",
+      "x": 280,
+      "y": 30,
+      "w": 200,
+      "h": 100,
+      "typicalMs": 1400,
+      "maxAttempts": 1,
+      "skipIf": "brief.skipResearch",
+      "skipReason": "Режим «без исследования»: факты уже лежат в папке студии, добор не нужен",
+      "command": {
+        "role": "Исследователь",
+        "system": "Ты собираешь только проверяемые факты: цена, длительность, адрес, мастер, услуги.",
+        "objective": "Собрать факты студии и отметить, чего не хватает.",
+        "constraints": [
+          "не выдумывать",
+          "не переносить сроки и обещания конкурентов",
+          "спорное — в список пробелов"
+        ],
+        "output": "{ facts: [], gaps: [] }"
+      }
+    },
+    {
+      "id": "outline",
+      "name": "Структура страницы",
+      "kind": "agent",
+      "agent": "outline",
+      "icon": "🧩",
+      "x": 520,
+      "y": 30,
+      "w": 200,
+      "h": 100,
+      "typicalMs": 1100,
+      "maxAttempts": 4,
+      "command": {
+        "role": "Редактор структуры",
+        "system": "Ты собираешь каркас коммерческой страницы услуги.",
+        "objective": "Разложить разделы по порядку: первый экран, что это, кому подходит, как проходит, цена, вопросы, мастер, запись.",
+        "constraints": [
+          "обязательные разделы: Цена, Вопросы, Отзывы, Мастер",
+          "не меньше 4 разделов",
+          "H1 с ключом"
+        ],
+        "output": "{ sections: [{ title, required }], h1 }"
+      }
+    },
+    {
+      "id": "guard_structure",
+      "name": "Гард структуры",
+      "kind": "guard",
+      "icon": "🧱",
+      "x": 760,
+      "y": 30,
+      "w": 200,
+      "h": 112,
+      "typicalMs": 480,
+      "maxAttempts": 4,
+      "route": "outline",
+      "checks": [
+        {
+          "id": "sections-count",
+          "label": "Секций не меньше 4",
+          "op": "lengthGte",
+          "path": "structure.sections",
+          "params": {
+            "value": 4
+          },
+          "remedy": "Добавить разделы в структуру: цена, вопросы, мастер, отзывы."
+        },
+        {
+          "id": "required-sections",
+          "label": "Обязательные разделы на месте",
+          "op": "lengthLte",
+          "path": "structure.missingSections",
+          "params": {
+            "value": 0
+          },
+          "remedy": "Вернуть отсутствующие обязательные разделы (Цена, Вопросы, Отзывы, Мастер)."
+        },
+        {
+          "id": "h1-length",
+          "label": "H1 не длиннее 90 символов",
+          "op": "lte",
+          "path": "structure.h1Length",
+          "params": {
+            "value": 90
+          },
+          "remedy": "Сократить H1 до 90 символов, ключ сохранить."
+        },
+        {
+          "id": "h1-key",
+          "label": "H1 содержит ключ",
+          "op": "eq",
+          "path": "structure.h1HasKey",
+          "params": {
+            "value": true
+          },
+          "remedy": "Переписать H1 так, чтобы в нём был ключ «волосковая техника бровей»."
+        }
+      ]
+    },
+    {
+      "id": "draft",
+      "name": "Черновик",
+      "kind": "agent",
+      "agent": "draft",
+      "icon": "✍️",
+      "x": 1000,
+      "y": 30,
+      "w": 200,
+      "h": 100,
+      "typicalMs": 2600,
+      "maxAttempts": 4,
+      "command": {
+        "role": "Автор",
+        "system": "Ты пишешь коммерческую страницу услуги простым языком, без технического тумана.",
+        "objective": "Собрать черновик по структуре и фактам, с ключом в заголовке и первом экране.",
+        "constraints": [
+          "без обещаний и гарантий, которых нет",
+          "не копировать формулировки конкурентов",
+          "плейсхолдеры вместо выдуманных фактов",
+          "ключ не реже порога политики"
+        ],
+        "output": "{ markdown, h1, wordCount }"
+      }
+    },
+    {
+      "id": "guard_content",
+      "name": "Гард контента",
+      "kind": "guard",
+      "icon": "🛡️",
+      "x": 1240,
+      "y": 30,
+      "w": 200,
+      "h": 112,
+      "typicalMs": 500,
+      "maxAttempts": 4,
+      "route": "content",
+      "checks": [
+        {
+          "id": "volume-min",
+          "label": "Объём не ниже порога политики",
+          "op": "gte",
+          "path": "draft.wordCount",
+          "params": {
+            "value": "@wordsMin"
+          },
+          "remedy": "Дописать абзацы: не хватает объёма, шаг ~40 слов на абзац."
+        },
+        {
+          "id": "volume-max",
+          "label": "Объём не выше 6000 слов",
+          "op": "lte",
+          "path": "draft.wordCount",
+          "params": {
+            "value": 6000
+          },
+          "remedy": "Убрать повторы: текст распух, читатель устанет."
+        },
+        {
+          "id": "key-count",
+          "label": "Ключ не реже порога политики",
+          "op": "gte",
+          "path": "draft.keyCount",
+          "params": {
+            "value": "@keyMin"
+          },
+          "remedy": "Добавить вхождения ключа в текст (абзац итога и цена), без набивки."
+        },
+        {
+          "id": "key-density",
+          "label": "Плотность ключа не выше 3%",
+          "op": "lte",
+          "path": "draft.keyDensityPct",
+          "params": {
+            "value": 3
+          },
+          "remedy": "Разбавить ключ синонимами: плотность выше нормы, это набивка."
+        },
+        {
+          "id": "stoplist",
+          "label": "Стоп-лист обещаний пуст",
+          "op": "lengthLte",
+          "path": "draft.stopWords",
+          "params": {
+            "value": 0
+          },
+          "remedy": "Убрать обещания из стоп-листа (гарантируем, навсегда, 100%, без боли)."
+        },
+        {
+          "id": "duplicates",
+          "label": "Дублей абзацев нет",
+          "op": "lengthLte",
+          "path": "draft.duplicateParagraphs",
+          "params": {
+            "value": 0
+          },
+          "remedy": "Удалить повторяющиеся абзацы (сравнение по полному тексту)."
+        }
+      ]
+    },
+    {
+      "id": "seo",
+      "name": "SEO-упаковка",
+      "kind": "agent",
+      "agent": "seo",
+      "icon": "🔖",
+      "x": 1480,
+      "y": 30,
+      "w": 200,
+      "h": 100,
+      "typicalMs": 900,
+      "maxAttempts": 4,
+      "command": {
+        "role": "SEO-редактор",
+        "system": "Ты собираешь title, description и лид под запрос, не ломая текст.",
+        "objective": "Вынести ключ в title, description, H1 и первые 100 слов.",
+        "constraints": [
+          "title 30–70 символов",
+          "description 70–200",
+          "ключ в первых 100 словах",
+          "средняя длина предложения не более 22 слов"
+        ],
+        "output": "{ title, description, keyInLead, score }"
+      }
+    },
+    {
+      "id": "guard_seo",
+      "name": "Гард SEO",
+      "kind": "guard",
+      "icon": "📐",
+      "x": 1720,
+      "y": 30,
+      "w": 200,
+      "h": 112,
+      "typicalMs": 450,
+      "maxAttempts": 4,
+      "route": "seo",
+      "checks": [
+        {
+          "id": "seo-score",
+          "label": "SEO-балл не ниже порога",
+          "op": "gte",
+          "path": "seo.score",
+          "params": {
+            "value": "@seoMin"
+          },
+          "remedy": "Добрать баллы: ключ в лид, короче предложения, title и description в норме."
+        },
+        {
+          "id": "key-in-lead",
+          "label": "Ключ в первых 100 словах",
+          "op": "eq",
+          "path": "seo.keyInLead",
+          "params": {
+            "value": true
+          },
+          "remedy": "Вставить вводный абзац с ключом в начало текста."
+        },
+        {
+          "id": "avg-sentence",
+          "label": "Средняя длина предложения ≤ 22",
+          "op": "lte",
+          "path": "seo.avgSentenceWords",
+          "params": {
+            "value": 22
+          },
+          "remedy": "Разбить длинные предложения на короткие."
+        },
+        {
+          "id": "title-length",
+          "label": "Title 30–70 символов",
+          "op": "inRange",
+          "path": "seo.titleLength",
+          "params": {
+            "min": 30,
+            "max": 70
+          },
+          "remedy": "Переписать title в диапазон 30–70 символов."
+        },
+        {
+          "id": "description-length",
+          "label": "Description 70–200 символов",
+          "op": "inRange",
+          "path": "seo.descriptionLength",
+          "params": {
+            "min": 70,
+            "max": 200
+          },
+          "remedy": "Переписать description в диапазон 70–200 символов."
+        }
+      ]
+    },
+    {
+      "id": "build",
+      "name": "Сборка HTML",
+      "kind": "tool",
+      "icon": "🧱",
+      "x": 1960,
+      "y": 30,
+      "w": 200,
+      "h": 100,
+      "typicalMs": 700,
+      "maxAttempts": 1,
+      "command": {
+        "role": "Сборщик",
+        "system": "Ты превращаешь markdown в готовый HTML страницы.",
+        "objective": "Собрать страницу: один h1, кнопки-ссылки, таблицы, стили.",
+        "constraints": [
+          "ровно один h1",
+          "у img есть alt",
+          "у a есть href",
+          "без инлайнового JS"
+        ],
+        "output": "{ html, bytes }"
+      }
+    },
+    {
+      "id": "qa",
+      "name": "QA-линт",
+      "kind": "guard",
+      "icon": "🔬",
+      "x": 2200,
+      "y": 30,
+      "w": 200,
+      "h": 112,
+      "typicalMs": 500,
+      "maxAttempts": 4,
+      "route": "layout",
+      "checks": [
+        {
+          "id": "one-h1",
+          "label": "Ровно один <h1>",
+          "op": "eq",
+          "path": "qa.h1Count",
+          "params": {
+            "value": 1
+          },
+          "remedy": "Оставить один h1, остальные заголовки — h2/h3."
+        },
+        {
+          "id": "img-alt",
+          "label": "У всех img есть alt",
+          "op": "eq",
+          "path": "qa.imgWithoutAlt",
+          "params": {
+            "value": 0
+          },
+          "remedy": "Добавить alt всем изображениям."
+        },
+        {
+          "id": "link-href",
+          "label": "У всех a есть href",
+          "op": "eq",
+          "path": "qa.linksWithoutHref",
+          "params": {
+            "value": 0
+          },
+          "remedy": "Добавить href ссылкам (проверка должна ловить <a, а не <article)."
+        },
+        {
+          "id": "inline-js",
+          "label": "Нет инлайнового JS",
+          "op": "eq",
+          "path": "qa.inlineJsCount",
+          "params": {
+            "value": 0
+          },
+          "remedy": "Убрать обработчики on* и теги script."
+        },
+        {
+          "id": "html-size",
+          "label": "HTML не меньше 2 КБ",
+          "op": "gte",
+          "path": "qa.bytes",
+          "params": {
+            "value": 2048
+          },
+          "remedy": "Проверить сборку: страница подозрительно короткая."
+        }
+      ]
+    },
+    {
+      "id": "approval",
+      "name": "Апрув человека",
+      "kind": "approval",
+      "icon": "🙋",
+      "x": 2440,
+      "y": 30,
+      "w": 200,
+      "h": 100,
+      "typicalMs": 400,
+      "maxAttempts": 1,
+      "command": {
+        "role": "Владелец",
+        "system": "Решение принимает человек, не завод.",
+        "objective": "Прочитать текст и решить: публиковать или вернуть в ремонт.",
+        "constraints": [
+          "без одобрения публикации нет",
+          "комментарий сохраняется в журнале"
+        ],
+        "output": "{ decision: approve | reject, comment }"
+      }
+    },
+    {
+      "id": "publish",
+      "name": "Публикация",
+      "kind": "terminal",
+      "icon": "🚀",
+      "x": 2680,
+      "y": 30,
+      "w": 200,
+      "h": 100,
+      "typicalMs": 600,
+      "maxAttempts": 1,
+      "accent": "ok"
+    },
+    {
+      "id": "repair",
+      "name": "Ремонт",
+      "kind": "agent",
+      "agent": "repair",
+      "icon": "🔧",
+      "x": 1240,
+      "y": 240,
+      "w": 200,
+      "h": 112,
+      "typicalMs": 1200,
+      "maxAttempts": 4,
+      "command": {
+        "role": "Ремонтный агент",
+        "system": "Ты чинишь только то, что назвал гард, и ничего больше.",
+        "objective": "Получить нарушения гарда с фактом и нормой и внести минимальную правку.",
+        "constraints": [
+          "менять только указанное",
+          "не ломать H1",
+          "не создавать новых дублей",
+          "после правки вернуть текст в тот же этап"
+        ],
+        "output": "{ patchedMarkdown | patchedSeo | patchedHtml, changes: [] }"
+      }
+    },
+    {
+      "id": "rejected",
+      "name": "Отклонено",
+      "kind": "terminal",
+      "icon": "⛔",
+      "x": 2440,
+      "y": 240,
+      "w": 200,
+      "h": 100,
+      "typicalMs": 300,
+      "maxAttempts": 1,
+      "accent": "bad"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "from": "brief",
+      "to": "research",
+      "when": "pass",
+      "kind": "main"
+    },
+    {
+      "id": "e2",
+      "from": "research",
+      "to": "outline",
+      "when": "pass",
+      "kind": "main"
+    },
+    {
+      "id": "e3",
+      "from": "outline",
+      "to": "guard_structure",
+      "when": "pass",
+      "kind": "main"
+    },
+    {
+      "id": "e4",
+      "from": "guard_structure",
+      "to": "draft",
+      "when": "pass",
+      "kind": "main",
+      "label": "структура ок"
+    },
+    {
+      "id": "e5",
+      "from": "guard_structure",
+      "to": "repair",
+      "when": "fail",
+      "kind": "loop",
+      "route": "outline",
+      "label": "нарушена структура"
+    },
+    {
+      "id": "e24",
+      "from": "guard_structure",
+      "to": "rejected",
+      "when": "fail",
+      "kind": "exit",
+      "label": "лимит петель"
+    },
+    {
+      "id": "e6",
+      "from": "draft",
+      "to": "guard_content",
+      "when": "pass",
+      "kind": "main"
+    },
+    {
+      "id": "e7",
+      "from": "guard_content",
+      "to": "seo",
+      "when": "pass",
+      "kind": "main",
+      "label": "все проверки ✓"
+    },
+    {
+      "id": "e8",
+      "from": "guard_content",
+      "to": "repair",
+      "when": "fail",
+      "kind": "loop",
+      "route": "content",
+      "label": "нарушен контент"
+    },
+    {
+      "id": "e9",
+      "from": "guard_content",
+      "to": "rejected",
+      "when": "fail",
+      "kind": "exit",
+      "label": "лимит петель"
+    },
+    {
+      "id": "e10",
+      "from": "seo",
+      "to": "guard_seo",
+      "when": "pass",
+      "kind": "main"
+    },
+    {
+      "id": "e11",
+      "from": "guard_seo",
+      "to": "build",
+      "when": "pass",
+      "kind": "main",
+      "label": "SEO ок"
+    },
+    {
+      "id": "e12",
+      "from": "guard_seo",
+      "to": "repair",
+      "when": "fail",
+      "kind": "loop",
+      "route": "seo",
+      "label": "нарушено SEO"
+    },
+    {
+      "id": "e13",
+      "from": "guard_seo",
+      "to": "rejected",
+      "when": "fail",
+      "kind": "exit",
+      "label": "лимит петель"
+    },
+    {
+      "id": "e14",
+      "from": "repair",
+      "to": "outline",
+      "when": "pass",
+      "kind": "loop",
+      "route": "outline",
+      "label": "патч: структура"
+    },
+    {
+      "id": "e15",
+      "from": "repair",
+      "to": "draft",
+      "when": "pass",
+      "kind": "loop",
+      "route": "content",
+      "label": "патч: контент"
+    },
+    {
+      "id": "e16",
+      "from": "repair",
+      "to": "seo",
+      "when": "pass",
+      "kind": "loop",
+      "route": "seo",
+      "label": "патч: SEO"
+    },
+    {
+      "id": "e17",
+      "from": "repair",
+      "to": "build",
+      "when": "pass",
+      "kind": "loop",
+      "route": "layout",
+      "label": "патч: разметка"
+    },
+    {
+      "id": "e18",
+      "from": "build",
+      "to": "qa",
+      "when": "pass",
+      "kind": "main"
+    },
+    {
+      "id": "e19",
+      "from": "qa",
+      "to": "approval",
+      "when": "pass",
+      "kind": "main",
+      "label": "QA чист"
+    },
+    {
+      "id": "e20",
+      "from": "qa",
+      "to": "repair",
+      "when": "fail",
+      "kind": "loop",
+      "route": "layout",
+      "label": "брак разметки"
+    },
+    {
+      "id": "e21",
+      "from": "qa",
+      "to": "rejected",
+      "when": "fail",
+      "kind": "exit",
+      "label": "лимит петель"
+    },
+    {
+      "id": "e22",
+      "from": "approval",
+      "to": "publish",
+      "when": "pass",
+      "kind": "main",
+      "label": "одобрено"
+    },
+    {
+      "id": "e23",
+      "from": "approval",
+      "to": "rejected",
+      "when": "fail",
+      "kind": "exit",
+      "label": "возврат"
+    }
+  ]
+}
